@@ -129,8 +129,12 @@ void speakerStop() {
   currentRequest = SOUND_NONE;
 }
 
+static bool shouldEmitFeedback(bool byVoice) {
+  return !(SPEAKER_FEEDBACK_VOICE_ONLY && !byVoice);
+}
+
 void notifyWindowMotionCompleted(bool wasUp, bool byVoice) {
-  if (SPEAKER_FEEDBACK_VOICE_ONLY && !byVoice) {
+  if (!shouldEmitFeedback(byVoice)) {
     return;
   }
 
@@ -141,4 +145,13 @@ void notifyWindowMotionCompleted(bool wasUp, bool byVoice) {
     logEvent("[SPEAKER] Hoan tat ha kinh -> Phat tieng: \"Đã hạ kính\"");
     speakerPlay(SOUND_DOWN_DONE);
   }
+}
+
+void notifyWindowAntiPinch(bool byVoice) {
+  if (!shouldEmitFeedback(byVoice)) {
+    return;
+  }
+
+  logEvent("[SPEAKER] Phat canh bao: \"Kẹt kính, đã hạ kính\"");
+  speakerPlay(SOUND_ANTI_PINCH);
 }

@@ -64,6 +64,7 @@ void monitorAntiPinch() {
                String(ANTI_PINCH_MARGIN_MV) + "mV trong " +
                String(ACS_STALL_CONFIRM_MS) + "ms. DUNG MOTOR. (UNVALIDATED)");
 
+      bool wasVoice = isVoiceDriven;
       motorStop();
       currentRunMode = MODE_MANUAL;
 
@@ -71,11 +72,14 @@ void monitorAntiPinch() {
       // Cho motor ha kinh 1s xong -> Dung han -> Loa moi phat "Canh bao ket kinh, da ha kinh"
 
       if (ENABLE_EXPERIMENTAL_REVERSE && !bottomReached()) {
-        motorRun(false, MODE_ANTI_PINCH_REVERSE);
-        logEvent("[CHONG KET] Bat dau ha kinh toi da 1s.");
+        if (motorRun(false, MODE_ANTI_PINCH_REVERSE, wasVoice)) {
+          logEvent("[CHONG KET] Bat dau ha kinh toi da 1s.");
+        } else {
+          notifyWindowAntiPinch(wasVoice);
+        }
       } else {
         // Neu khong dao chieu (hoac da cham day), phat canh bao ngay
-        speakerPlay(SOUND_ANTI_PINCH);
+        notifyWindowAntiPinch(wasVoice);
       }
 
       acsHighDetected = false;
@@ -94,11 +98,12 @@ void monitorAntiPinchReverse() {
   }
 
   if (millis() - motorStartMs >= ANTI_PINCH_REVERSE_MS) {
+    bool wasVoice = isVoiceDriven;
     motorStop();
     currentRunMode = MODE_MANUAL;
     logEvent("[CHONG KET] Da ha kinh 1s sau khi ket - DUNG MOTOR.");
 
     // Motor da dung han, nguon dien on dinh 100% -> Phat loa thong bao:
-    speakerPlay(SOUND_ANTI_PINCH);
+    notifyWindowAntiPinch(wasVoice);
   }
 }

@@ -51,7 +51,7 @@ void motorStop() {
   acsHighSince = 0;
 }
 
-bool motorRun(bool up, RunMode requestedMode) {
+bool motorRun(bool up, RunMode requestedMode, bool voiceDriven) {
   // Dung truoc khi thay doi chieu chay de dam bao an toan
   motorStop();
   delay(MOTOR_DIRECTION_DEADTIME_MS);
@@ -104,6 +104,8 @@ bool motorRun(bool up, RunMode requestedMode) {
 
   currentRunMode = requestedMode;
   motorStartMs = millis();
+  // Gan sau motorStop() de tranh co bi xoa ngay khi bat dau lenh giong noi
+  isVoiceDriven = voiceDriven;
 
   // Reset bo dem ACS712
   acsHighDetected = false;
@@ -111,8 +113,8 @@ bool motorRun(bool up, RunMode requestedMode) {
   return true;
 }
 
-bool motorRunTimed(bool up, unsigned long durationMs) {
-  bool ok = motorRun(up, MODE_TIMED_STEP);
+bool motorRunTimed(bool up, unsigned long durationMs, bool voiceDriven) {
+  bool ok = motorRun(up, MODE_TIMED_STEP, voiceDriven);
   if (ok) {
     motorTimedTargetMs = durationMs;
   }
@@ -151,7 +153,7 @@ void monitorLimits() {
     motorStop();
     if (wasReverse) {
       logEvent("[CHONG KET] Da cham day trong khi dao chieu ha kinh - DUNG MOTOR.");
-      speakerPlay(SOUND_ANTI_PINCH);
+      notifyWindowAntiPinch(wasVoice);
     } else {
       notifyWindowMotionCompleted(false, wasVoice);
     }

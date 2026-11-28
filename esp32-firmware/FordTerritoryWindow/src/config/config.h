@@ -140,5 +140,5 @@ const unsigned long STEP_TIME_DOWN_TWO_THIRDS_MS = (FULL_TRAVEL_TIME_DOWN_MS * 2
 // --- CAU HINH LOA THONG MINH MAX98357A ---
 // false: Phat tieng thong bao cho ca lenh giong noi & nut bam / web khi hoan tat hanh trinh
 // true:  Chi phat tieng thong bao khi duoc dieu khien bang giong noi
-const bool SPEAKER_FEEDBACK_VOICE_ONLY = false;
+const bool SPEAKER_FEEDBACK_VOICE_ONLY = true;
 const float SPEAKER_VOLUME = 0.75f; // Muc am luong toi uu (75% am luong van rat to ro, tiet kiem 40% dong dien nguon)

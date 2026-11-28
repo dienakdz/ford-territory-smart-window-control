@@ -17,10 +17,10 @@ void motorInit();
 void motorStop();
 
 // Chay motor theo chieu nang/ha voi deadtime bao ve va kiem tra cong tac hanh trinh
-bool motorRun(bool up, RunMode requestedMode);
+bool motorRun(bool up, RunMode requestedMode, bool voiceDriven = false);
 
 // Chay motor theo buoc thoi gian xac dinh (1/2, 1/3) roi tu dong ngat
-bool motorRunTimed(bool up, unsigned long durationMs);
+bool motorRunTimed(bool up, unsigned long durationMs, bool voiceDriven = false);
 
 // Kiem tra trang thai cong tac hanh trinh vi co (NC)
 bool topReached();

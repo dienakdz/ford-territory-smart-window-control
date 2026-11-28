@@ -41,3 +41,9 @@ void speakerStop();
  * @param byVoice True neu do lenh giong noi kich hoat
  */
 void notifyWindowMotionCompleted(bool wasUp, bool byVoice);
+
+/**
+ * @brief Ham callback khi phat hien ket kinh (chong ket)
+ * @param byVoice True neu hanh trinh nang kinh truoc do do lenh giong noi kich hoat
+ */
+void notifyWindowAntiPinch(bool byVoice);

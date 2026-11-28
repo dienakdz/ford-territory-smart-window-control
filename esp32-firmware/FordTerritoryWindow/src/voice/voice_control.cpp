@@ -334,6 +334,23 @@ void monitorVoiceButton() {
   }
 }
 
+// Khoi chay lenh giong noi qua duong motorRun/motorRunTimed co co voiceDriven=true
+static void executeVoiceWindowCommand(bool up, bool isTimed, unsigned long durationMs,
+                                      const char *lockLabel, const String &startLog) {
+  if (up && !baselineValid) {
+    logEvent(String("[SAFE] ") + lockLabel + " bi khoa: Chua co baseline hop le. Hay CAL truoc.");
+    motorStop();
+    currentRunMode = MODE_MANUAL;
+    return;
+  }
+
+  bool started = isTimed ? motorRunTimed(up, durationMs, true)
+                         : motorRun(up, MODE_AUTO, true);
+  if (started) {
+    logEvent(startLog);
+  }
+}
+
 // ==============================================================================
 // HÀM KIỂM TRA VÀ THỰC THI LỆNH TRÊN CORE 1 (Gọi trong loop)
 // ==============================================================================
@@ -357,61 +374,38 @@ void checkVoicePendingReq() {
   unsigned long stepDownThird = timeDown / 3;
   unsigned long stepDownTwoThirds = (timeDown * 2) / 3;
 
-  if (req == VOICE_REQ_AUTO_UP) {
-    if (!baselineValid) {
-      logEvent("[SAFE] AUTO UP bi khoa: Chua co baseline hop le. Hay CAL truoc.");
-      motorStop();
-      currentRunMode = MODE_MANUAL;
-    } else {
-      isVoiceDriven = true;
-      motorRun(true, MODE_AUTO);
-      logEvent("[VOICE -> MOTOR] AUTO UP (Nang het kinh) kich hoat!");
-    }
-  } else if (req == VOICE_REQ_AUTO_DOWN) {
-    isVoiceDriven = true;
-    motorRun(false, MODE_AUTO);
-    logEvent("[VOICE -> MOTOR] AUTO DOWN (Ha het kinh) kich hoat!");
-  } else if (req == VOICE_REQ_UP_HALF) {
-    if (!baselineValid) {
-      logEvent("[SAFE] NANG 1/2 bi khoa: Chua co baseline hop le. Hay CAL truoc.");
-      motorStop();
-      currentRunMode = MODE_MANUAL;
-    } else {
-      isVoiceDriven = true;
-      motorRunTimed(true, stepUpHalf);
-      logEvent(String("[VOICE -> MOTOR] NANG 1/2 KINH (") + String(stepUpHalf) + "ms) kich hoat!");
-    }
-  } else if (req == VOICE_REQ_UP_THIRD) {
-    if (!baselineValid) {
-      logEvent("[SAFE] NANG 1/3 bi khoa: Chua co baseline hop le. Hay CAL truoc.");
-      motorStop();
-      currentRunMode = MODE_MANUAL;
-    } else {
-      isVoiceDriven = true;
-      motorRunTimed(true, stepUpThird);
-      logEvent(String("[VOICE -> MOTOR] NANG 1/3 KINH (") + String(stepUpThird) + "ms) kich hoat!");
-    }
-  } else if (req == VOICE_REQ_UP_TWO_THIRDS) {
-    if (!baselineValid) {
-      logEvent("[SAFE] NANG 2/3 bi khoa: Chua co baseline hop le. Hay CAL truoc.");
-      motorStop();
-      currentRunMode = MODE_MANUAL;
-    } else {
-      isVoiceDriven = true;
-      motorRunTimed(true, stepUpTwoThirds);
-      logEvent(String("[VOICE -> MOTOR] NANG 2/3 KINH (") + String(stepUpTwoThirds) + "ms) kich hoat!");
-    }
-  } else if (req == VOICE_REQ_DOWN_HALF) {
-    isVoiceDriven = true;
-    motorRunTimed(false, stepDownHalf);
-    logEvent(String("[VOICE -> MOTOR] HA 1/2 KINH (") + String(stepDownHalf) + "ms) kich hoat!");
-  } else if (req == VOICE_REQ_DOWN_THIRD) {
-    isVoiceDriven = true;
-    motorRunTimed(false, stepDownThird);
-    logEvent(String("[VOICE -> MOTOR] HA 1/3 KINH (") + String(stepDownThird) + "ms) kich hoat!");
-  } else if (req == VOICE_REQ_DOWN_TWO_THIRDS) {
-    isVoiceDriven = true;
-    motorRunTimed(false, stepDownTwoThirds);
-    logEvent(String("[VOICE -> MOTOR] HA 2/3 KINH (") + String(stepDownTwoThirds) + "ms) kich hoat!");
+  switch (req) {
+    case VOICE_REQ_AUTO_UP:
+      executeVoiceWindowCommand(true, false, 0, "AUTO UP", "[VOICE -> MOTOR] AUTO UP (Nang het kinh) kich hoat!");
+      break;
+    case VOICE_REQ_AUTO_DOWN:
+      executeVoiceWindowCommand(false, false, 0, "AUTO DOWN", "[VOICE -> MOTOR] AUTO DOWN (Ha het kinh) kich hoat!");
+      break;
+    case VOICE_REQ_UP_HALF:
+      executeVoiceWindowCommand(true, true, stepUpHalf, "NANG 1/2",
+                                String("[VOICE -> MOTOR] NANG 1/2 KINH (") + String(stepUpHalf) + "ms) kich hoat!");
+      break;
+    case VOICE_REQ_UP_THIRD:
+      executeVoiceWindowCommand(true, true, stepUpThird, "NANG 1/3",
+                                String("[VOICE -> MOTOR] NANG 1/3 KINH (") + String(stepUpThird) + "ms) kich hoat!");
+      break;
+    case VOICE_REQ_UP_TWO_THIRDS:
+      executeVoiceWindowCommand(true, true, stepUpTwoThirds, "NANG 2/3",
+                                String("[VOICE -> MOTOR] NANG 2/3 KINH (") + String(stepUpTwoThirds) + "ms) kich hoat!");
+      break;
+    case VOICE_REQ_DOWN_HALF:
+      executeVoiceWindowCommand(false, true, stepDownHalf, "HA 1/2",
+                                String("[VOICE -> MOTOR] HA 1/2 KINH (") + String(stepDownHalf) + "ms) kich hoat!");
+      break;
+    case VOICE_REQ_DOWN_THIRD:
+      executeVoiceWindowCommand(false, true, stepDownThird, "HA 1/3",
+                                String("[VOICE -> MOTOR] HA 1/3 KINH (") + String(stepDownThird) + "ms) kich hoat!");
+      break;
+    case VOICE_REQ_DOWN_TWO_THIRDS:
+      executeVoiceWindowCommand(false, true, stepDownTwoThirds, "HA 2/3",
+                                String("[VOICE -> MOTOR] HA 2/3 KINH (") + String(stepDownTwoThirds) + "ms) kich hoat!");
+      break;
+    default:
+      break;
   }
 }
