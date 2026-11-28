@@ -1,239 +1,197 @@
 # ANTIGRAVITY HANDOFF — Ford Territory Window Control / Adaptive Anti-Pinch
 
-> **Ngôn ngữ trao đổi:** Tiếng Việt. **Ngày tổng hợp:** 07/11/2026.  
-> **Mục đích:** Dán/gửi file này cho Antigravity và để trong thư mục dự án, để agent đọc source thực tế, tự kiểm tra/biên dịch/chạy test phần mềm và tiếp tục phát triển.  
-> **Quan trọng:** Các kết quả về điện áp bên dưới là **người dùng đo bằng VOM**; các bản firmware mới chỉ được kiểm tra bằng **mô phỏng/stub C++ trong phiên ChatGPT**, **chưa được xác thực trên ESP32-S3 và cơ cấu kính thật**. Đừng coi mọi tính năng mô tả là đã chạy thành công trên phần cứng.
+> **Ngôn ngữ trao đổi:** Tiếng Việt. **Đồng bộ theo source code thực tế ngày:** `28/11/2026` (nhánh `main`, commit `eb58bb4`).  
+> **Quan trọng:** Tài liệu này tóm tắt cấu trúc, tham số và logic hiện có trong source code. Các số liệu VOM ở mục 3 là **dữ liệu đo lịch sử từ 07/11/2026**; mọi ngưỡng anti-pinch (`+20 mV`), thời gian hành trình và cơ chế đảo chiều **cần tiếp tục được kiểm chứng an toàn trên đồ gá và cơ cấu kính thật**.
 
-## 1. Mục tiêu đồ án và phạm vi công việc
+---
 
-Đề tài: điều khiển kính điện **ghế phụ Ford Territory**, gồm:
-- Nâng/hạ **thủ công** (giữ UP/DOWN), **AUTO UP/AUTO DOWN**.
-- **Chống kẹt (anti-pinch)** khi AUTO UP, dựa trên dòng motor đo bằng ACS712.
-- Chức năng hiệu chuẩn tải bình thường (**CALIBRATION / baseline**) để tránh phụ thuộc ngưỡng điện áp tuyệt đối khi đổi motor/cơ cấu/dây/nguồn.
-- Wi-Fi AP và dashboard để xem trạng thái/log từ điện thoại mà **không cắm USB khi ESP32 đang dùng nguồn ngoài**.
-- Phần điều khiển giọng nói tiếng Việt qua INMP441 → ESP32 → Wi-Fi LAN → Python Flask/STT là **nhánh tích hợp khác**, chưa ghép vào firmware kính hiện tại; **không làm phát sinh thêm chức năng voice khi chỉ được yêu cầu sửa anti-pinch**.
+## 1. Mục tiêu đồ án và phạm vi code hiện hành
 
-**Ưu tiên của người dùng:** KISS / không over-engineer; mỗi bước ít thay đổi, dễ kiểm chứng, giữ nguyên chức năng chạy ổn định. Người dùng có agent Antigravity trên máy Windows; muốn giao cho agent truy cập source trong workspace, sửa code, build, kiểm tra log/test, so sánh phiên bản nhanh hơn việc copy code qua chat.
+Đề tài: điều khiển kính điện thông minh **ghế phụ Ford Territory**, hiện đã tích hợp đầy đủ các phân hệ vào chung một firmware tại [FordTerritoryWindow.ino](esp32-firmware/FordTerritoryWindow/FordTerritoryWindow.ino) kết hợp server Python tại [server_voice.py](voice-processing-server/server_voice.py):
 
-## 2. Phần cứng và wiring đã dùng trong sketch
+1. **Nâng/hạ thủ công** (giữ `UP` / `DOWN`) và **AUTO UP / AUTO DOWN** qua công tắc analog 4 nấc (`GPIO1`).
+2. **Chống kẹt thích ứng (Adaptive Anti-Pinch)** khi `AUTO UP` và nâng theo bước thời gian (`MODE_TIMED_STEP`), dựa trên cảm biến dòng `ACS712` (`GPIO10`) so với `baseline + ANTI_PINCH_MARGIN_MV`. Trong source hiện tại, `ANTI_PINCH_MARGIN_MV = 20` và `ENABLE_EXPERIMENTAL_REVERSE = true` (tự động đảo chiều hạ kính tối đa `1000 ms`).
+3. **Hiệu chuẩn baseline (`CAL`)** lưu NVS Flash (`Preferences` namespace `fordwin`, key `cal_v1`) bằng tổ hợp công tắc (lúc boot hoặc bất kỳ lúc nào trong `NORMAL`) hoặc qua nút trên Web Dashboard.
+4. **Hiệu chuẩn thời gian hành trình (`TIMING`)** đo tự động chiều lên/xuống toàn phần (`time_up`, `time_down` lưu NVS) để phục vụ các lệnh mở/đóng `1/2`, `1/3`, `2/3`.
+5. **Điều khiển giọng nói tiếng Việt (Click-to-Talk):** Bấm nút `PTT` (`GPIO2`) hoặc nút trên Web → `INMP441` thu 3 giây trên Core 0 → gửi qua Wi-Fi (`WIFI_AP_STA`) sang Flask Server (`172.20.10.2:5000`) → Google STT (`vi-VN`) + NLP (`nlp/matcher.py`) → điều khiển motor trên Core 1.
+6. **Phản hồi giọng nói bằng loa (`MAX98357A`):** Phát các đoạn PCM16 nhúng sẵn ("Đã nâng kính", "Đã hạ kính", "Kẹt kính, đã hạ kính"). Hiện đang đặt `SPEAKER_FEEDBACK_VOICE_ONLY = true` (chỉ phát khi điều khiển bằng giọng nói).
+7. **Wi-Fi chế độ kép (`WIFI_AP_STA`) & Web Dashboard:** Vừa kết nối Hotspot iPhone (`172.20.10.3`) để gọi Flask Server, vừa duy trì SoftAP dự phòng (`192.168.4.1`) để xem thông số/log và kích hoạt CAL / Timing / Voice / Test loa không cần cắm USB.
 
-| Thiết bị | ESP32-S3 / ghi chú |
-|---|---|
-| ESP32-S3 | N16R8 — 16 MB Flash, 8 MB PSRAM |
-| Driver motor BTS7960 | RPWM GPIO4; LPWM GPIO5; R_EN GPIO6; L_EN GPIO7 |
-| Hành trình trên | GPIO8 (`LIMIT_TOP`) |
-| Hành trình dưới | GPIO9 (`LIMIT_BOTTOM`) |
-| Công tắc kính 4 mức analog | GPIO1 (`SWITCH_ADC_PIN`) |
-| Cảm biến dòng ACS712 | Ngõ OUT **qua mạch chia áp** → GPIO10 (`ACS_ADC_PIN`) |
-| Thiết bị bổ sung cho voice | Mic INMP441 I²S (SCK GPIO14, WS GPIO15, SD GPIO16, L/R GND), MAX98357A, loa 4Ω 3W |
+---
 
-- Logic limit switch hiện tại **giả định NC, bình thường LOW, khi chạm/mạch mở HIGH** (`topReached()/bottomReached()`). **Phải xác nhận trên phần cứng**. Không suy ra trạng thái an toàn chỉ từ tên pin.
-- Công tắc analog trong source gốc có mức: RELEASED >=2900 mV; UP 2300–2750 mV; AUTO UP 1450–2000 mV; DOWN 600–1100 mV; AUTO DOWN <=250 mV. Đây là ngưỡng của **ADC GPIO1**, cần kiểm tra theo wiring thực tế.
-- ACS712 đã từng được đảo **chiều qua hai đầu đo dòng IP+/IP−**, khiến điện áp OUT chuyển từ giảm theo tải sang **tăng theo tải**. Không đảo VCC/GND cảm biến, không đảo nguồn motor; cần xác nhận vị trí cảm biến ở đường cấp BTS7960 hay đường motor.
-- Model/độ nhạy ACS712 (5A/20A/30A), giá trị mạch chia áp, điện áp nguồn cảm biến, sơ đồ nguồn cấp ESP32 **chưa được xác nhận**. Không tự suy ra dòng (A) chỉ từ điện áp VOM.
+## 2. Phần cứng và GPIO trong source code (`src/config/config.h`)
 
-## 3. Số liệu thực tế người dùng đo bằng VOM
+| Thiết bị | Chân ESP32-S3 | Chi tiết cấu hình trong firmware |
+|---|---|---|
+| **ESP32-S3** | N16R8 | 16 MB Flash, 8 MB OPI PSRAM (`psramFound()`); ADC 12-bit (`0..4095`) |
+| **Driver motor BTS7960** | `RPWM=GPIO4`, `LPWM=GPIO5`, `R_EN=GPIO6`, `L_EN=GPIO7` | `MOTOR_SPEED_PWM = 180` (~70% PWM), `MOTOR_DIRECTION_DEADTIME_MS = 150` |
+| **Hành trình trên / dưới** | `LIMIT_TOP=GPIO8`, `LIMIT_BOTTOM=GPIO9` | `INPUT_PULLUP`, logic NC (`LOW` bình thường, `HIGH` khi chạm/hở mạch); chạm đồng thời 2 limit → khóa motor |
+| **Công tắc kính 4 nấc analog** | `SWITCH_ADC_PIN=GPIO1` | `ADC_11db`, trung bình 4 mẫu, debounce `40 ms` |
+| **Cảm biến dòng ACS712** | `ACS_ADC_PIN=GPIO10` | `ADC_11db`, trung bình 10 mẫu **qua mạch chia áp**; chiều dòng đã đảo để tải UP tăng thì áp tăng |
+| **Micro số I²S INMP441** | `SCK/BCLK=GPIO14`, `WS=GPIO15`, `SD/DIN=GPIO16` | `16 kHz`, 32-bit mono kênh trái (`L/R` nối `GND`) |
+| **Nút bấm Voice PTT** | `VOICE_BUTTON_PIN=GPIO2` | `INPUT_PULLUP` nội (1 chân vào `GPIO2`, 1 chân nối `GND`), debounce `50 ms` |
+| **Loa I²S MAX98357A** | `BCLK=GPIO17`, `LRC/WS=GPIO18`, `DIN=GPIO21` | `16 kHz`, 16-bit Stereo (nhân đôi mẫu mono sang L/R), `SPEAKER_VOLUME = 0.75f` |
 
-### 3.1. Trước khi đảo chiều dòng qua ACS712
+### Ngưỡng đọc công tắc analog (`src/switch/switch_control.cpp`)
+- `SW_RELEASED`: `>= 2850 mV` (nominal ~3.13 V)
+- `SW_UP` (thủ công): `2250 – 2800 mV` (nominal ~2.52 V)
+- `SW_AUTO_UP`: `1400 – 2050 mV` (nominal ~1.70 V)
+- `SW_DOWN` (thủ công): `550 – 1150 mV` (nominal ~0.85 V)
+- `SW_AUTO_DOWN`: `<= 280 mV` (nominal ~0 V)
+- Ngoài các dải trên → `SW_UNKNOWN` (dừng motor an toàn).
 
-| Trạng thái | Điện áp VOM |
-|---|---:|
-| Motor dừng | 1,67 V |
-| Motor nâng/hạ bình thường | 1,57–1,58 V |
-| Motor bị cản khi AUTO UP | 1,53–1,55 V |
+### Kiến trúc nguồn & đấu dây tổng quan (Chủ dự án xác nhận ngày 28/11/2026)
+- Chi tiết đầy đủ xem tại [HARDWARE_WIRING_REFERENCE.md](HARDWARE_WIRING_REFERENCE.md).
+- **Nguồn 12V DC từ bình** → dây dương qua **công tắc chìa khóa**, sau công tắc rẽ 2 nhánh dùng chung **Common GND**:
+  1. **Nhánh Logic (`LM2596`):** `+12V sau khóa` → mạch hạ áp `LM2596` cấp nguồn cho `ESP32-S3`, `ACS712`, `BTS7960` (logic) và `MAX98357A` kéo loa `4Ω 3W` (`INMP441` dùng nguồn `3.3V` từ ESP32-S3).
+  2. **Nhánh Động lực (`ACS712` → `BTS7960`):** `+12V sau khóa` → nối tiếp qua `ACS712` (`IP+/IP-`) → cấp vào chân nguồn động lực `BTS7960` → xuất ra motor kính. Nhờ đặt trước cầu H, dòng qua ACS712 giữ nguyên 1 chiều cho cả nâng/hạ kính.
 
-Vì điện áp giảm khi tải tăng, logic phát hiện *dạng này* sẽ so sánh điện áp giảm (chỉ khi đo đúng chân và đã hiệu chuẩn). Đây là dữ liệu lịch sử, **không còn dùng cho hướng hiện tại**.
+### Điểm phần cứng chi tiết còn bỏ ngỏ (chưa ghi giá trị linh kiện thụ động)
+- Điện áp chỉnh thực tế của `LM2596` (~5V), cầu chì/E-stop nhánh 12V, và sơ đồ cách ly/diode khi cắm USB song song với nguồn ngoài.
+- Giá trị điện trở cụ thể trong cầu chia áp của công tắc 4 nấc (`GPIO1`) và của `ACS712` (`GPIO10`).
+- Model `ACS712` (`5A`/`20A`/`30A`).
+- Cấu hình chân `GAIN`, `SD` trên module `MAX98357A`.
 
-### 3.2. Sau khi đảo chiều dòng qua ACS712 — hướng đang dùng
+---
 
-| Trạng thái | Điện áp VOM |
-|---|---:|
-| Motor dừng | khoảng **1,67 V** |
-| AUTO UP lúc khởi động | **1,93–1,94 V** |
-| AUTO UP chạy ổn định | **1,87–1,89 V** |
-| Bị cản/kẹt trong thử nghiệm AUTO UP | **1,97–1,98 V** |
+## 3. Số liệu VOM lịch sử (đo ngày 07/11/2026)
 
-- Điện áp VOM **chưa chắc bằng** `analogReadMilliVolts(GPIO10)` nếu VOM đo ở OUT ACS712 **trước** chia áp còn ESP32 đọc **sau** chia áp. Hãy hỏi/đối chiếu vị trí đo trước khi kết luận ngưỡng.
-- VOM có thể lấy trung bình; ESP32 ADC thấy nhiễu/gợn dòng PWM nhanh hơn. Chưa có dữ liệu log ADC thực nghiệm dùng để chọn ngưỡng.
-- Baseline ước tính theo số liệu VOM = **1,88 V = 1880 mV**.
-- Chênh lệch giữa mức ổn định ~1,88 V và mức bị cản ~1,975 V ≈ **95 mV**. **Không đồng nghĩa +90 mV đã là ngưỡng anti-pinch an toàn**, do rất gần mức tăng khi kẹt, có thể phát hiện trễ hoặc sai.
+> Dữ liệu bên dưới được giữ lại để đối chiếu lịch sử đo bằng VOM trước đây; **không tự đồng nhất số đo VOM ngoài chia áp với giá trị `analogReadMilliVolts(GPIO10)`**.
 
-## 4. Thuật toán đã thống nhất: baseline + margin
+### 3.1. Trước khi đảo chiều dòng qua ACS712 (không còn dùng)
+- Motor dừng: `1,67 V` | Nâng/hạ bình thường: `1,57–1,58 V` | Bị cản khi AUTO UP: `1,53–1,55 V`.
 
-Khái niệm:
+### 3.2. Sau khi đảo chiều cặp dây dòng `IP+/IP−` (áp tăng theo tải — hướng đang dùng)
+- Motor dừng: `~1,67 V`
+- AUTO UP lúc khởi động: `1,93–1,94 V`
+- AUTO UP chạy ổn định: `1,87–1,89 V`
+- Bị cản/kẹt trong thử nghiệm AUTO UP: `1,97–1,98 V`
 
-```text
-BASELINE_MV = điện áp ADC đại diện khi nâng kính bình thường, được đo trong CAL hợp lệ
-ANTI_PINCH_MARGIN_MV = 90   // thông số thử nghiệm dễ thay đổi
-THRESHOLD_MV = BASELINE_MV + ANTI_PINCH_MARGIN_MV
+> Lưu ý: Từ mức ổn định ~1,88 V lên mức kẹt ~1,975 V chênh ~95 mV (đo bằng VOM). Trong code hiện tại `ANTI_PINCH_MARGIN_MV` đang đặt là **`20 mV`** (nhạy hơn nhiều so với +90 mV trước đây), nên cần theo dõi log `[ACS]` thực tế để tránh kẹt giả (false trigger) do gợn PWM hoặc ma sát gioăng kính.
 
-Ví dụ minh họa (KHÔNG phải kết quả đã đo bằng ESP32):
-BASELINE_MV = 1880 → THRESHOLD_MV = 1970
-```
+---
 
-- Không dùng ngưỡng tuyệt đối `1705 mV` từ sketch gốc: sau khi đảo chiều, mức nâng bình thường đã là khoảng 1870–1890 mV (theo VOM).
-- **Không cập nhật baseline liên tục trong khi nghi ngờ kẹt**: nếu điện áp tăng vì vật cản mà baseline cũng tăng, ngưỡng sẽ chạy theo và bỏ sót.
-- Hướng được chọn: người dùng **chủ động chạy CAL khi lắp lần đầu/đổi phần cứng/cần hiệu chuẩn lại**; sau khi hiệu chuẩn hợp lệ, lưu baseline NVS/Flash; những lần bình thường sử dụng lại, không học mỗi lần AUTO UP.
-- `+90 mV` là **biên độ hiện người dùng muốn cố định để kiểm thử thuật toán**, dễ chỉnh tại **một hằng số**. Agent có thể đề xuất hiệu chuẩn margin về sau nhưng **đừng âm thầm đổi yêu cầu hoặc tự động bật đảo chiều**.
-- Baseline một số cho cả hành trình chỉ là mô hình đơn giản. Ma sát thay đổi theo vị trí, nguồn, nhiệt độ, tải, PWM. Để kết luận an toàn cần đo nhiều chu kỳ + kiểm tra lực và thời gian phản ứng bằng đồ gá.
+## 4. Tổ chức source code hiện tại (đã tách module)
 
-## 5. UX mong muốn — ngắn gọn, không cần USB hay dashboard thao tác
+Thay cho các file đơn lẻ trước đây (`sketch_oct19b.ino`, `FordWindow_Calibration_Stage2.ino`, `FordWindow_CAL_Normal_WiFi.ino`), firmware hiện nằm hoàn toàn trong thư mục `esp32-firmware/FordTerritoryWindow/`:
 
-### NORMAL MODE
-- Bình thường cấp nguồn và thả công tắc → **NORMAL**.
-- Nhấn giữ UP/DOWN thủ công → motor chạy đến khi nhả hoặc chạm limit; AUTO DOWN bình thường.
-- AUTO UP chỉ được cho phép sau khi baseline hợp lệ được lưu (theo phiên bản code mới).
-- Trong quá trình AUTO UP, so sánh ACS712 với `baseline + 90 mV`; **phiên bản hiện tại chỉ DỪNG MOTOR + LOG khi nghi ngờ vượt ngưỡng**, **KHÔNG tự đảo chiều** vì chưa chứng minh an toàn.
+- [FordTerritoryWindow.ino](esp32-firmware/FordTerritoryWindow/FordTerritoryWindow.ino): Khởi tạo (`setup()`), `loop()` điều phối PTT/Voice, đọc công tắc, `handleTimingMeasure()` / `handleCal()` / `NORMAL`, lệnh debug Serial (`R`, `P`, `S`, `D`, `A`), polling `latestAcsMv` mỗi `50 ms` và `handleWebClient()`.
+- `src/config/`:
+  - [config.h](esp32-firmware/FordTerritoryWindow/src/config/config.h): Chân GPIO, hằng số thời gian/ngưỡng, thông tin Wi-Fi, PWM, Voice & Speaker.
+  - [types.h](esp32-firmware/FordTerritoryWindow/src/config/types.h): `MotorState`, `SwitchMode`, `RunMode`, `CalPhase`, `MeasurePhase`, `CalGestureState`, `VoiceCommandReq`, `CalibrationRecord`.
+- `src/motor/` ([motor_control.h](esp32-firmware/FordTerritoryWindow/src/motor/motor_control.h) / [.cpp](esp32-firmware/FordTerritoryWindow/src/motor/motor_control.cpp)): `motorInit()`, `motorStop()`, `motorRun(up, requestedMode, voiceDriven)`, `motorRunTimed(up, durationMs, voiceDriven)`, `monitorLimits()`, `monitorRunTimeout()`.
+- `src/switch/` ([switch_control.cpp](esp32-firmware/FordTerritoryWindow/src/switch/switch_control.cpp)): `switchInit()`, `readSwitchMode()`, `handleSwitchModeChange()`.
+- `src/anti_pinch/` ([anti_pinch.cpp](esp32-firmware/FordTerritoryWindow/src/anti_pinch/anti_pinch.cpp)): `antiPinchInit()`, `readAcsVoltageMv()`, `monitorAntiPinch()`, `monitorAntiPinchReverse()`.
+- `src/calibration/` ([calibration.cpp](esp32-firmware/FordTerritoryWindow/src/calibration/calibration.cpp)): `checkBootCal()`, `trackCalGesture()`, `startCal()`, `handleCal()`, `computeAndSaveCal()`, `exitCal()`, `abortCal()`.
+- `src/timing/` ([timing_calibration.cpp](esp32-firmware/FordTerritoryWindow/src/timing/timing_calibration.cpp)): `startMeasureUp()`, `startMeasureDown()`, `abortMeasure()`, `handleTimingMeasure()`.
+- `src/storage/` ([nvs_storage.cpp](esp32-firmware/FordTerritoryWindow/src/storage/nvs_storage.cpp)): Đọc/ghi `cal_v1`, `time_up`, `time_down` trong NVS `"fordwin"`.
+- `src/voice/` ([voice_control.cpp](esp32-firmware/FordTerritoryWindow/src/voice/voice_control.cpp)): `VoiceTaskCore0` (Core 0, stack `10240`), `monitorVoiceButton()`, `checkVoicePendingReq()`, `testVoiceServerPing()`.
+- `src/speaker/` ([speaker_control.cpp](esp32-firmware/FordTerritoryWindow/src/speaker/speaker_control.cpp), [audio_data.cpp](esp32-firmware/FordTerritoryWindow/src/speaker/audio_data.cpp)): `SpeakerTask` (stack `6144`, `tskNO_AFFINITY`), `speakerPlay()`, `speakerStop()`, `notifyWindowMotionCompleted()`, `notifyWindowAntiPinch()`.
+- `src/web/` ([web_server.cpp](esp32-firmware/FordTerritoryWindow/src/web/web_server.cpp)): `startWiFi()`, `checkWiFiStatus()`, `handleWebClient()`, HTML dashboard & toàn bộ REST endpoints.
+- `src/logger/` ([logger.cpp](esp32-firmware/FordTerritoryWindow/src/logger/logger.cpp)): Ring buffer `90` dòng x `148` ký tự có `portMUX_TYPE` đồng bộ giữa 2 Core.
 
-### Kích hoạt CAL không xung đột với DOWN thủ công
-- **Chỉ nhận chuỗi lúc khởi động/reset**: giữ **AUTO DOWN 2 giây → THẢ → giữ AUTO UP 2 giây → THẢ**.
-- Tuyệt đối **không dùng giữ DOWN thủ công 5 giây** làm phím tắt CAL vì sẽ xung đột với thao tác hạ kính thường ngày.
+---
 
-### CAL MODE — trải nghiệm người dùng mong muốn
-1. Vào CAL bằng chuỗi trên (log từng bước).
-2. Firmware **tự hạ kính đến BOTTOM** (công tắc hành trình dưới), trong điều kiện thử nghiệm đã được xác nhận an toàn; ưu tiên bảo vệ giới hạn và emergency cut độc lập.
-3. Khi đã ở BOTTOM, hiện trạng thái **`CAL: HOLD MANUAL UP`**.
-4. Người dùng **GIỮ UP thủ công liên tục** đến hành trình TOP. **Không phải nhấp một cái**; nếu nhả trước TOP thì dừng/hủy CAL và **không lưu** kết quả mới.
-5. Thu ACS712 khi nâng bình thường, loại đoạn khởi động khỏi việc học baseline, tính baseline, kiểm tra hợp lệ.
-6. Chạm TOP → motor dừng → **tự lưu NVS/Flash nếu hợp lệ** (không yêu cầu REVIEW/SAVE thủ công) → **tự thoát CAL và về NORMAL**, không cần reset/nạp lại firmware. Yêu cầu thả mọi nút trước khi chấp nhận lệnh NORMAL mới.
-7. Nếu lỗi hành trình, timeout, đọc cảm biến bất thường, thiếu mẫu, nhả UP sớm: dừng motor, báo lỗi, giữ nguyên baseline cũ, về NORMAL theo điều kiện an toàn. Khi đổi motor hay muốn học lại, chủ động kích hoạt lại CAL.
+## 5. Tham số & hành vi chi tiết trong firmware hiện tại
 
-**Điểm quan trọng:** Trong CAL, *khóa điều khiển AUTO/thủ công thông thường* nhưng vẫn cho phép hành trình CAL đã định nghĩa; KHÔNG có nghĩa mọi output motor đều bị khóa trong CAL. NORMAL không nên bị khóa toàn bộ như Stage 1/2 chẩn đoán.
-
-## 6. Firmware hiện có và trạng thái thực sự
-
-**Nguồn chân lý là file firmware thực sự nằm trong workspace máy người dùng, không phải một đoạn mô tả trong chat.** Nếu workspace chưa có file, dùng bản `.ino` đính kèm trong gói handoff.
-
-### Phiên bản chính gần nhất được tạo trong ChatGPT
-
-`FordWindow_CAL_Normal_WiFi.ino` — 704 dòng, được tạo 07/11/2026. SHA-256: `13e3f2fac080442cab5c294038fc2683ba62099366fa9e951b881eebd3d99f3b`.
-
-Các file lịch sử để đối chiếu:
-- `sketch_oct19b.ino`: sketch gốc, motor manual/auto, chống kẹt ngưỡng **cố định 1705 mV**, khi vượt thì dừng và đảo chiều xuống tối đa 1 s; 560 dòng. **KHÔNG phù hợp điện áp mới nếu chưa sửa**.
-- `FordWindow_Calibration_Stage2.ino`: bản trung gian CAL + Wi-Fi, vận hành bình thường còn khóa; **không dùng làm final**.
-- `FordWindow_CAL_Normal_WiFi.ino`: bản hợp nhất NORMAL + CAL + Wi-Fi, **bản đang cần agent review/kiểm thử**.
-
-### Đối chiếu code thực tế của bản gần nhất
-
-**Các vị trí cần đọc** (số dòng có thể lệch nếu file local đã chỉnh):
-- `ANTI_PINCH_MARGIN_MV = 90` gần dòng 48.
-- `ENABLE_EXPERIMENTAL_REVERSE = false` gần dòng 49. **Không tự bật `true`**.
-- GPIO pin constants gần dòng 38–45.
-- `loadCalibration()` dòng ~229, `saveCalibration()` ~247: NVS `Preferences`, namespace `fordwin`, key `cal_v1`; record gồm magic, version, idle, baseline, margin khi lưu, p10/p90, số mẫu, checksum.
-- `checkBootCal()` ~298: chuỗi AUTO DOWN → RELEASE → AUTO UP lúc boot.
-- `computeAndSaveCal()` ~343: kiểm tra mẫu, trimmed mean 10%, p10/p90, lưu baseline; không review thủ công.
-- `handleCal()` ~373: `CAL_GO_DOWN`, `CAL_WAIT_UP`, `CAL_COLLECT_UP`; khi chạm TOP sẽ gọi tính/lưu, sau đó `exitCal()`.
-- `onNormalSwitch()` ~444: UP/DOWN/AUTO; AUTO UP đòi baseline valid.
-- `monitorNormal()` ~474: giám sát limits, timeout, manual release, ngưỡng thử AUTO UP.
-- `startAP()` ~632; `setup()` ~649; `loop()` ~671.
-
-### Tham số cụ thể hiện trong code gần nhất
+### 5.1. Thông số đang áp dụng (`src/config/config.h`)
 
 ```cpp
-const int ANTI_PINCH_MARGIN_MV = 90;
-const bool ENABLE_EXPERIMENTAL_REVERSE = false;
+const unsigned long SWITCH_DEBOUNCE_MS = 40;
 const unsigned long MAX_RUN_MS = 8000;
-const unsigned long REVERSE_MS = 1000;
+const unsigned long ANTI_PINCH_REVERSE_MS = 1000;
+const unsigned long MOTOR_DIRECTION_DEADTIME_MS = 150;
 const unsigned long ACS_IGNORE_START_MS = 350;
 const unsigned long ACS_STALL_CONFIRM_MS = 150;
+const unsigned long DEBUG_INTERVAL_MS = 250;
+
+const int ANTI_PINCH_MARGIN_MV = 20;
+const bool ENABLE_EXPERIMENTAL_REVERSE = true;
+
 const unsigned long CAL_BOOT_HOLD_MS = 2000;
 const unsigned long CAL_BOOT_NEXT_MS = 3000;
 const unsigned long CAL_SAMPLE_INTERVAL_MS = 40;
 const unsigned long CAL_IGNORE_SAMPLE_START_MS = 550;
 const unsigned long CAL_HARD_TIMEOUT_MS = 8000;
-const int CAL_MIN_SAMPLES = 25;
+
+const int CAL_MIN_SAMPLES = 20;
 const int CAL_MAX_SAMPLES = 210;
-const int CAL_MIN_SIGNAL_ABOVE_IDLE_MV = 65;
-const int CAL_MAX_P10_P90_SPREAD_MV = 65;
-const int CAL_ABORT_ABOVE_IDLE_MV = 285;
-const unsigned long CAL_ABORT_CONFIRM_MS = 60;
+const int CAL_MIN_SIGNAL_ABOVE_IDLE_MV = 40;
+const int CAL_MAX_P10_P90_SPREAD_MV = 250;
+const int CAL_TOP_STALL_ABOVE_IDLE_MV = 550;
+const unsigned long CAL_TOP_STALL_CONFIRM_MS = 150;
+
+const uint8_t MOTOR_SPEED_PWM = 180;
+const unsigned long FULL_TRAVEL_TIME_UP_MS = 5200;
+const unsigned long FULL_TRAVEL_TIME_DOWN_MS = 4800;
+
+const uint32_t VOICE_SAMPLE_RATE = 16000;
+const size_t VOICE_RECORD_SECONDS = 3;          // 48,000 samples = 96,000 bytes
+const int VOICE_MIC_GAIN = 2;
+const int VOICE_MIN_SPEECH_PEAK = 180;
+
+const bool SPEAKER_FEEDBACK_VOICE_ONLY = true;
+const float SPEAKER_VOLUME = 0.75f;
 ```
 
-- **Lưu ý:** các điều kiện `CAL_*` và thời gian hiện tại là heuristic thử nghiệm trong code, **không phải các thông số an toàn đã hiệu chuẩn**. Đặc biệt `CAL_ABORT_ABOVE_IDLE_MV` không thay thế chống kẹt độc lập; chu kỳ học CAL UP chưa có anti-pinch được chứng minh.
-- Khi AUTO UP nhận `ACS >= saved_baseline + 90 mV` liên tục ~150 ms, sau giai đoạn bỏ qua ~350 ms đầu, firmware gọi `motorStop()` và in log. Tự reverse khi kẹt đang **tắt** dù tên bài đồ án có chống kẹt đảo chiều.
-- Web dashboard đọc dữ liệu bằng HTTP GET, không gửi lệnh motor.
-- Một số nhánh dùng `delay(150)` và WebServer đồng bộ; kiểm tra độ trễ dừng, ưu tiên limit khi thực tế tích hợp.
+### 5.2. Chế độ NORMAL & Chống kẹt (`switch_control.cpp`, `anti_pinch.cpp`)
+- Nếu đang ở `MODE_ANTI_PINCH_REVERSE` mà người dùng bấm công tắc khác `SW_RELEASED` → `motorStop()` ngay để ưu tiên an toàn.
+- `AUTO UP` (từ công tắc) và các lệnh nâng giọng nói (`AUTO_UP`, `UP_HALF`, `UP_THIRD`, `UP_TWO_THIRDS`) **đều bị khóa** nếu `!baselineValid`.
+- `monitorAntiPinch()` chạy khi `motorState == MOVING_UP`, `currentRunMode` là `MODE_AUTO` hoặc `MODE_TIMED_STEP`, và `baselineValid == true`.
+- Sau `ACS_IGNORE_START_MS` (`350 ms`), nếu `acsMv >= savedCal.baselineMv + 20` duy trì đủ `150 ms`:
+  1. `motorStop()` ngay và ghi log `[CHONG KET] ... (UNVALIDATED)`.
+  2. Nếu `ENABLE_EXPERIMENTAL_REVERSE && !bottomReached()`: chạy `motorRun(false, MODE_ANTI_PINCH_REVERSE, wasVoice)` để hạ kính trong `1000 ms` (hoặc đến khi chạm `BOTTOM`).
+  3. Chỉ phát loa `"Kẹt kính, đã hạ kính"` qua `notifyWindowAntiPinch(wasVoice)` **sau khi motor đã dừng hẳn** để tránh sụt áp nguồn khi khởi động đảo chiều.
 
-## 7. Wi-Fi AP và xem log không USB
+### 5.3. Quy trình CAL Baseline (`calibration.cpp`)
+- **Cách kích hoạt:**
+  1. Giữ tổ hợp `AUTO DOWN 2s -> RELEASE (trong 3s) -> AUTO UP 2s` **khi boot** (`checkBootCal()`) hoặc **bất kỳ lúc nào trong `NORMAL`** (`trackCalGesture()`).
+  2. Bấm nút **`BẮT ĐẦU HIỆU CHUẨN (CAL MODE)`** trên Web Dashboard (`POST /api/cal/start`, có thể hủy bằng `POST /api/cal/abort`).
+- **Các bước máy trạng thái `handleCal()`:**
+  1. `CAL_GO_DOWN`: Khi công tắc nhả (`SW_RELEASED`), tự hạ xuống `BOTTOM` (dừng khi `bottomReached()`, khi người dùng bấm `UP`, hoặc hết `8000 ms`).
+  2. `CAL_WAIT_UP`: Chờ người dùng bấm/giữ `UP` hoặc `AUTO UP` (nhấn `DOWN` sẽ hủy CAL). Đọc `calIdleMv`, bắt đầu nâng `MODE_CAL_UP`.
+  3. `CAL_COLLECT_UP`: Sau `550 ms` đầu, lấy mẫu `ACS712` mỗi `40 ms` (tối đa `210` mẫu). Kết thúc và gọi `computeAndSaveCal()` khi:
+     - Chạm `LIMIT_TOP` (`topReached()`), hoặc
+     - Người dùng thả nút về `SW_RELEASED` khi đã đủ `>= 20` mẫu (nếu chưa đủ `20` mẫu thì hủy), hoặc
+     - Phát hiện chạm đỉnh cơ học qua dòng (`sample - calIdleMv >= 550 mV` trong `150 ms`) khi đã đủ `>= 20` mẫu, hoặc
+     - Đạt timeout `8000 ms` khi đã đủ `>= 20` mẫu.
+  4. `computeAndSaveCal()`: Bỏ 5 mẫu cuối nếu `calSampleCount >= 25`, sắp xếp `usable` mẫu, cắt 10% hai đầu (`trim = usable / 10`), tính trung bình làm `baseline`. Kiểm tra `baseline > calIdleMv + 40`, `p90 - p10 <= 250`, `100 <= baseline` và `baseline + margin < 3200` → lưu NVS `"fordwin"` / `"cal_v1"` và thoát về `NORMAL` (`requireReleaseForNormal = true`). Nếu lỗi, **giữ nguyên baseline cũ**.
 
-- ESP32 phát AP: **SSID** `FORD-WINDOW-DEBUG`, **password hiện tại** `FordWindow!26` (chỉ mật khẩu demo; nên đổi trước khi công khai).
-- Điện thoại/laptop kết nối Wi-Fi này và mở **`http://192.168.4.1`**.
-- API đọc: `GET /api/status`, `GET /api/logs`.
-- Dashboard: trạng thái NORMAL/CAL, motor, switch, điện áp GPIO1/GPIO10, limit TOP/BOTTOM, baseline NVS, margin, threshold, số mẫu, log.
-- Log vòng trong RAM 90 dòng; mất sau reset, có thể xem lại các log boot nếu chưa bị ghi đè.
-- Với source hiện tại, web server **chỉ xử lý request khi motor STOPPED**, nên **dashboard có thể không cập nhật trong khi motor đang chạy**. Đây là lựa chọn hiện tại để tránh HTTP đồng bộ làm chậm kiểm tra motor; agent nên giữ ưu tiên an toàn/latency, không tùy tiện thay bằng handler chặn vòng lặp.
-- AP này **không phải** Wi-Fi client kết nối Python Flask cũ; không cần laptop, router hoặc Internet để xem log.
-- Python STT trước đây chạy trên laptop IP `172.20.10.2` (IP có thể đổi). **Hiện firmware anti-pinch không liên lạc với Flask**.
+### 5.4. Quy trình đo thời gian hành trình (`timing_calibration.cpp`)
+- Kích hoạt từ Web Dashboard (`/api/timing/measure_up`, `/api/timing/measure_down`, hủy bằng `/api/timing/abort`; không chạy được khi đang ở `calMode`).
+- Nếu kính chưa ở biên xuất phát, tự chạy về biên đối diện (`BOTTOM` để đo `UP`, `TOP` để đo `DOWN`), nghỉ `500 ms` rồi chạy toàn hành trình đến công tắc giới hạn đối diện, lưu `time_up` / `time_down` vào NVS (`loadTravelTimes()` chấp nhận `1500..12000 ms`).
 
-## 8. Nguồn điện, môi trường build và an toàn thử nghiệm
+---
 
-- ESP32 ở trong hộp/mạch và đang được cấp nguồn ngoài. Người dùng ngại cắm USB laptop để xem Serial Monitor vì có thể xung đột đường nguồn 5V. **Không khẳng định hai nguồn chắc chắn gây cháy**, nhưng phải xem đúng sơ đồ board và cách cấp nguồn trước khi nối đồng thời.
-- Khi nạp code qua USB: ngắt/kiểm tra nguồn ngoài và nguồn động lực motor theo sơ đồ mạch; không nối trực tiếp 12V vào 5V/3V3; không nối các đường cấp nguồn ngược nhau.
-- Phần mềm không thay thế ngắt khẩn cấp độc lập, cầu chì, công tắc hành trình, giới hạn lực/hành trình. Không dùng tay/bộ phận cơ thể làm vật cản để kiểm thử chống kẹt. Đặc biệt **CAL tự hạ và CAL UP khi học baseline chưa được chứng minh có chống kẹt an toàn**; chỉ thực hiện trên đồ gá có che chắn và giám sát.
-- Môi trường: Arduino IDE, ESP32-S3 N16R8, Arduino-ESP32 core (cần xác định phiên bản trên máy). `WiFi.h`, `WebServer.h`, `Preferences.h`, `Arduino.h` là dependencies dự kiến; không cần Python cho AP-dashboard.
-- Các test đã nêu trong chat là mô phỏng C++ stub; **không có chứng cứ firmware build bằng toolchain thật / nạp board thật / đi đủ chu trình CAL+NORMAL thành công**. Agent phải xây dựng và ghi lại bằng chứng của mình.
+## 6. Wi-Fi, Web Dashboard và Voice/Speaker Integration
 
-## 9. Những vấn đề/giả định agent cần ưu tiên kiểm tra (không được âm thầm suy diễn)
+### 6.1. Cấu hình Wi-Fi & API trên ESP32 (`src/web/web_server.cpp`)
+- Chế độ `WIFI_AP_STA`:
+  - **SoftAP:** SSID `FORD-WINDOW-DEBUG`, IP `http://192.168.4.1` (mật khẩu cấu hình trong `src/config/config.h` — không sao chép mật khẩu ra tài liệu).
+  - **STA (Hotspot iPhone):** Kết nối tới `STA_SSID` trong `config.h`, IP tĩnh `172.20.10.3` (subnet `255.255.255.240`, gateway/DNS `172.20.10.1`). *(Lưu ý: comment cũ trong `FordTerritoryWindow.ino` và `web_server.h` vẫn ghi `172.20.10.50`, nhưng code chạy thực tế trong `config.h`, `web_server.cpp` và `server_voice.py` dùng `172.20.10.3`.)*
+- `handleWebClient()` chạy ở **mỗi vòng `loop()`** (kể cả khi motor đang chạy). Frontend tự điều chỉnh chu kỳ gọi `/api/status`: `250 ms` khi đang chạy/CAL/đo thời gian, `1000 ms` khi nghỉ.
+- **Endpoints hiện có:**
+  - `GET /`, `GET /api/status` (kèm 20 dòng log mới nhất), `GET /api/logs` (tối đa 90 dòng).
+  - `POST /api/voice/record`: Kích hoạt Core 0 thu âm 3 giây.
+  - `/api/cal/start`, `/api/cal/abort`: Bật/hủy CAL từ trình duyệt.
+  - `POST /api/timing/measure_up`, `POST /api/timing/measure_down`, `POST /api/timing/abort`.
+  - `POST /api/speaker/test?type=up|down|pinch`: Phát thử âm thanh ra `MAX98357A`.
 
-1. **Nguồn code hiện hành**: tìm file .ino thực tế trong repo, kiểm tra diff với `FordWindow_CAL_Normal_WiFi.ino`; đừng ghi đè bản người dùng đang sửa mà không xem diff.
-2. **Build thật**: xác định board/core version, compile bằng Arduino CLI/IDE nếu máy đã có; báo rõ nếu môi trường thiếu. Lỗi biên dịch cần sửa ít nhất có thể.
-3. **GPIO & công tắc**: xác minh giới hạn switch analog, trạng thái release; điện áp ACS đo tại đúng GPIO10 (sau chia áp); hạn chế giả định VOM=ADC.
-4. **Boot gesture**: chỉ nhận CAL tại boot, không bắt nhầm DOWN thủ công; khi boot không kích motor; trường hợp giữ nhầm/nhả sớm không vào CAL; web hiển thị log đúng.
-5. **CAL state machine**: hạ tới BOTTOM, chỉ nhận UP thủ công để nâng, nhả UP thì dừng/hủy; chạm TOP thì dừng, tính mẫu và SAVE; không lưu khi lỗi/timeout/thiếu mẫu; giữ baseline trước đó nếu thất bại.
-6. **NORMAL behavior**: nút manual phải nhả là dừng; AUTO DOWN vẫn chạy bình thường theo limit; AUTO UP bị chặn nếu chưa có baseline; sau CAL và sau reset đọc baseline NVS và thao tác hoạt động đúng.
-7. **Lỗi có thể xảy ra do logic**: biến `lastHandled` static, `requireReleaseForNormal`, resume sau khi CAL, các cạnh chuyển trạng thái, switch ADC nhiễu; kiểm tra dừng motor khi mất/đứt limit, khi công tắc về UNKNOWN, khi boot/reset, timeout.
-8. **Anti-pinch**: ngưỡng `baseline + 90 mV` hiện tại chỉ là bài test; xác minh 350 ms đầu bỏ qua, yêu cầu 150 ms liên tục, chu kỳ ADC/loop, hiệu ứng PWM, nhiễu và độ trễ stop. Không gắn nhãn đã đáp ứng tiêu chuẩn an toàn.
-9. **Tính hợp lệ thống kê**: yêu cầu tối thiểu 25 mẫu sau bỏ qua 550 ms, tương đương tối thiểu hơn ~1 giây dữ liệu; với hành trình quá ngắn có thể không đủ mẫu. Kiểm tra tải cao gần TOP, số mẫu được trim, p10–p90 tối đa 65 mV; tránh học từ chu kỳ bị vật cản.
-10. **Chế độ CAL chưa an toàn đầy đủ**: code có giới hạn timeout, ACS guard dựa idle (285 mV) và limit; đây không phải hệ thống bảo vệ độc lập. Không tự kiểm thử kẹt bằng người; không tự bật reverse.
-11. **Web dashboard**: kiểm tra AP, endpoint JSON valid, log còn đủ, không lộ điều khiển motor qua HTTP; không để mạng làm trì hoãn dừng motor.
-12. **Không over-engineer**: ưu tiên sửa bug và thực nghiệm có log; không tự thêm framework, database, cloud, WebSocket hay voice vào bản anti-pinch nếu chưa được yêu cầu.
+### 6.2. Luồng Giọng nói & Loa (`voice_control.cpp`, `speaker_control.cpp`, `voice-processing-server/`)
+- **Kích hoạt thu âm:** Nút PTT vật lý `GPIO2` (gọi `speakerStop()` trước để tránh nhiễu mic và sụt nguồn), nút trên Web Dashboard, hoặc ký tự `R`/`r` qua Serial.
+- **Xử lý trên Core 0 (`VoiceTaskCore0`):** Cấp phát `96,000 bytes` (`ps_malloc` trên PSRAM, fallback `malloc`), thu 3s `16 kHz`, dịch bit `>> 16 * 2`, lọc DC-blocker (`dcAlpha = 0.985`), bỏ 200 mẫu đầu, kiểm tra `peak >= 180`, gửi `POST http://172.20.10.2:5000/recognize` rồi `free()` ngay.
+- **Xử lý trên Python Flask Server (`voice-processing-server/`):**
+  - Kiểm tra `len >= 8000 bytes`, lưu `last_voice.wav`, bỏ qua nếu `peak < 45`, tự động tăng gain kỹ thuật số khi `300 < peak < 12000` (tối đa `3.5x`), đệm `400 ms` khoảng lặng cuối, gọi Google STT (`vi-VN`, timeout `10s`).
+  - `nlp/matcher.py` + `nlp/normalizer.py` + `nlp/profiles.py` trả về 1 trong 8 lệnh (`AUTO_UP`, `AUTO_DOWN`, `UP_HALF`, `UP_THIRD`, `UP_TWO_THIRDS`, `DOWN_HALF`, `DOWN_THIRD`, `DOWN_TWO_THIRDS`) hoặc `UNKNOWN`.
+  - **Lưu ý về lệnh `STOP`:** `VOICE_REQ_STOP` có trong enum `types.h`, nhưng `matcher.py` hiện đưa các từ khóa dừng (`"dừng"`, `"ngừng"`, `"ngưng"`, `"stop"`, `"thôi"`, `"đứng lại"`) vào `IGNORE_KEYWORDS` (trả về `UNKNOWN`) và `checkVoicePendingReq()` không xử lý `VOICE_REQ_STOP`.
+- **Phản hồi loa (`speaker_control.cpp`):** Dùng mảng `AUDIO_UP_DATA`, `AUDIO_DOWN_DATA`, `AUDIO_PINCH_DATA`, `AUDIO_BEEP_DATA` được sinh bởi [generate_audio.py](voice-processing-server/generate_audio.py). Với `SPEAKER_FEEDBACK_VOICE_ONLY = true`, loa chỉ phát thông báo hoàn tất/chống kẹt cho các chuyển động có cờ `isVoiceDriven = true`.
 
-## 10. Tiêu chí hoàn thành / hành vi mong đợi để agent tự đánh giá
+---
 
-| Test | Kết quả mong đợi |
-|---|---|
-| Boot không thao tác CAL | vào NORMAL; motor không tự chạy |
-| Giữ DOWN thủ công 5+ giây trong NORMAL | chỉ hạ khi đang giữ; **không vào CAL** |
-| AUTO DOWN → RELEASE → AUTO UP đúng lúc boot | CAL được kích hoạt, log rõ |
-| CAL tự hạ chạm BOTTOM | dừng ở BOTTOM, chuyển WAIT_UP |
-| CAL giữ UP đến TOP | dừng tại TOP, tính và lưu baseline nếu mẫu hợp lệ |
-| CAL thả UP giữa chừng | dừng ngay, hủy CAL, **không ghi đè baseline cũ** |
-| CAL fail timeout/mất mẫu/lỗi limit | STOP, log lý do, không ghi dữ liệu sai |
-| CAL thành công rồi nhả switch | trở lại NORMAL, không yêu cầu reset |
-| Sau power cycle | baseline NVS còn, không phải CAL lại |
-| Thay `ANTI_PINCH_MARGIN_MV` từ 90 | threshold hiện bằng baseline đã lưu + margin mới (nếu NVS chưa xóa) |
-| Chưa có baseline hợp lệ | AUTO UP bị chặn |
-| Điện áp bình thường / vượt threshold (test mô phỏng) | tính đúng ngưỡng; khi vượt đủ thời gian thì STOP + LOG; **reverse = OFF** |
-| Kết nối Wi-Fi AP, web | xem `mode`, `motor`, `acs_mv`, `baseline_mv`, `threshold_mv`, logs; không cần cắm USB |
+## 7. Những điểm cần lưu ý / ưu tiên kiểm tra tiếp theo
 
-## 11. Cách giao việc cho Antigravity ngay sau khi thêm file vào repo
-
-Copy câu lệnh này vào Antigravity:
-
-> Hãy đọc `ANTIGRAVITY_CONTEXT_FordTerritory_AntiPinch.md` trong workspace trước. Sau đó tìm firmware `.ino` hiện hành của đồ án Ford Territory, **đọc source thực tế, không giả định các tính năng đã chạy trên board**. Ưu tiên kiểm tra `FordWindow_CAL_Normal_WiFi.ino`, đối chiếu với sketch gốc nếu có; lập danh sách bug/risk có dẫn vị trí code. Nếu máy có Arduino IDE hoặc `arduino-cli`, hãy **compile thực tế** và chạy các unit/simulation test phần state machine mà không cần kích motor. Hãy sửa lỗi phần mềm thực sự tìm được một cách tối thiểu, giải thích patch/diff. **Không tự nạp firmware, cấp điện, đảo dây, chạy motor, kích CAL tự động, kiểm thử lực kẹp hoặc bật tính năng đảo chiều** nếu chưa được tôi đồng ý và điều kiện phần cứng chưa an toàn. Cuối cùng báo lại trạng thái: đã kiểm tra gì, pass/fail, log lỗi, file đã sửa và bước thử thủ công tiếp theo. Giải thích ngắn gọn bằng tiếng Việt, không over-engineer.
-
-### Cách bố trí workspace gợi ý
-
-```text
-<your-repo>/
-├── ANTIGRAVITY_CONTEXT_FordTerritory_AntiPinch.md
-├── firmware/                           # tùy cấu trúc repo hiện tại
-│   └── FordWindow_CAL_Normal_WiFi.ino
-└── ...                                 # phần Python/voice trong folder riêng nếu có
-```
-
-Không bắt buộc đổi cấu trúc repo nếu người dùng đã có sẵn. Nếu gói handoff có source đi kèm, **so sánh source trước khi copy đè**.
-
-## 12. Những câu hỏi còn bỏ ngỏ, chỉ hỏi khi thực sự cần quyết định/test phần cứng
-
-- Mạch nguồn cụ thể: ESP32 nhận 5V từ buck vào pin 5V, 3.3V, hay USB? Board ESP32-S3 N16R8 chính xác hãng/PCB nào? Có mạch OR-ing/cách ly nguồn không?
-- ACS712 loại 5A/20A/30A? Nối ở dây nguồn BTS7960 hay nối tiếp dây motor? Điện trở chia áp bao nhiêu? VOM đo OUT cảm biến hay chân GPIO10?
-- Công tắc hành trình NC/NO thực tế có đúng giả định LOW/HIGH không? Dữ liệu ADC GPIO1 trong cả 5 trạng thái công tắc?
-- Thời gian hành trình kính thật bao lâu, có đủ >=25 mẫu sau 550 ms không? Mức ADC (không phải VOM) chạy bình thường và khi tải thay đổi?
-- Có E-stop ngắt nguồn motor, cầu chì và đồ gá đo lực bảo vệ khi thử nghiệm chưa?
-
-## 13. Nói ngắn gọn một lần nữa — trạng thái bàn giao
-
-- **Đã thảo luận và có trong source mới:** CAL bằng tổ hợp lúc boot, CAL auto DOWN → giữ UP để học → auto SAVE → NORMAL, NVS, AP/dashboard, `baseline + 90 mV` cho cảnh báo/dừng AUTO UP.
-- **Chưa có trong bản source đang bàn giao:** anti-pinch đã kiểm chứng trên cơ cấu thật; tự đảo chiều được bật; điều khiển giọng nói trong cùng firmware; kết quả đo ADC/force test có log thật.
-- **Mong muốn tiếp theo:** Antigravity kiểm tra/bắt lỗi/compile firmware trên máy người dùng và chỉ sau đó, với người giám sát và hệ thống an toàn, mới đi kiểm thử thực tế; ưu tiên sửa đúng yêu cầu, ít phát sinh thao tác.
+1. **Kiểm chứng ngưỡng anti-pinch (`+20 mV`) & đảo chiều (`true`):** Đây là hai thay đổi rủi ro cao nhất so với giai đoạn đầu (`+90 mV`, `reverse = false`). Cần đo log `[ACS]` thực tế trên cơ cấu kính xe để đánh giá biên độ nhiễu PWM/gợn dòng và thử nghiệm lực kẹp bằng đồ gá an toàn (tuyệt đối không dùng tay/cơ thể).
+2. **Kiểm tra phân biệt `voiceDriven` trên hành trình nút bấm & web:** Xác nhận lại thao tác bằng tay (`SW_AUTO_UP` / `SW_UP`) không bị bật nhầm âm thanh khi `SPEAKER_FEEDBACK_VOICE_ONLY = true`, và mọi đường đi của `motorRun()` / `motorRunTimed()` giữ nguyên ưu tiên công tắc hành trình & công tắc vật lý hủy đảo chiều.
+3. **Biên dịch & kiểm thử thật:** Xác nhận build sạch bằng Arduino IDE / `arduino-cli` cho board ESP32-S3 N16R8 (PSRAM enabled, `ESP_I2S.h` thuộc Arduino-ESP32 Core 3.x), và kiểm tra độ ổn định nguồn 5V/3.3V khi BTS7960, ACS712, INMP441 và MAX98357A hoạt động cùng hệ thống.
+4. **Hoàn thiện thông số phần cứng còn thiếu:** Ghi bổ sung sơ đồ nguồn 12V→5V, giá trị điện trở chia áp ở `GPIO1` và `GPIO10`, model ACS712 (5A/20A/30A) và vị trí mắc nối tiếp để phục vụ sơ đồ nguyên lý tổng thể cho đồ án.
+5. **Bảo mật repo:** Trước khi đẩy code công khai hoặc nộp đồ án, nên tách `STA_SSID` / `STA_PASSWORD` / `AP_PASSWORD` khỏi `config.h` (hoặc thay bằng cấu hình mẫu) và cân nhắc bỏ theo dõi `last_voice.wav` khỏi Git.

@@ -1,169 +1,191 @@
 # Project Context for Antigravity — Ford Territory Smart Power Window
 
-> Use this document as historical project context, not as proof of the current code state. Read the real workspace and source files before editing. All repository paths, pin functions, thresholds, APIs, and hardware behavior must be verified against the checked-out project.
+> Synchronized against the checked-out source code on `2026-11-28` (branch `main`, commit `eb58bb4`). Always treat the actual source files as the primary source of truth, and distinguish **implemented in firmware/server** from **bench-validated on vehicle hardware**.
 >
-> Last summarized: 2026-11-07. Language: communicate with the project owner in Vietnamese; use conventional English names in source code, comments and technical documentation when appropriate.
+> Language preference: communicate with the project owner in **Vietnamese**; use conventional English names in source code, comments, and technical documentation when appropriate.
 
-## 1. Project identity and goal
+---
 
-- Project type: final-year graduation project in Automotive Engineering Technology.
-- Scope: prototype smart electric **front passenger window** control for **Ford Territory** (not every vehicle window).
-- Intended capabilities:
-  1. Physical/manual window UP/DOWN control.
-  2. Automatic window operation (AUTO).
-  3. Anti-pinch protection, including safe handling of upper/lower travel limits.
-  4. Vietnamese speech commands (UP, DOWN, STOP; potentially AUTO later).
-  5. ESP32-S3 controller, a laptop-based voice-processing server over the same Wi-Fi/LAN, and eventual integration with the motor-control state machine.
-- The goal is a safe demonstrator. Do not treat voice control as permission to bypass any physical protection.
+## 1. Project Identity and Goal
 
-## 2. Hardware inventory (previously discussed)
+- **Project type:** Final-year graduation project in Automotive Engineering Technology.
+- **GitHub remote:** `https://github.com/dienakdz/ford-territory-smart-window-control.git` (`origin/main`).
+- **Scope:** Prototype smart electric **front passenger window** control for **Ford Territory**.
+- **Implemented capabilities in current source tree:**
+  1. **Manual & AUTO UP/DOWN control** via 4-mode analog physical switch (`GPIO1`).
+  2. **Adaptive anti-pinch protection** during `AUTO UP` and timed-step `UP` movements using `ACS712` current sensing (`GPIO10`) against an NVS-stored baseline + experimental 1-second reversal (`ENABLE_EXPERIMENTAL_REVERSE = true`, `ANTI_PINCH_MARGIN_MV = 20`).
+  3. **Baseline calibration (`CAL`)** via boot/runtime switch gesture (`AUTO DOWN 2s -> RELEASE -> AUTO UP 2s`) or Web Dashboard, saved to ESP32 NVS Flash (`Preferences` namespace `fordwin`, key `cal_v1`).
+  4. **Travel-time calibration (`TIMING`)** measuring full UP and DOWN durations and storing them in NVS (`time_up`, `time_down`) for fractional positioning (`1/2`, `1/3`, `2/3`).
+  5. **Vietnamese Push-to-Talk (Click-to-Talk) voice control** via `INMP441` I2S mic (`GPIO14/15/16`) + `PTT` button (`GPIO2`) / Web button -> `WIFI_AP_STA` -> Laptop Flask server -> Google STT (`vi-VN`) + 2-layer Vietnamese NLP matcher (`nlp/normalizer.py`, `nlp/matcher.py`, `nlp/profiles.py`).
+  6. **Spoken Vietnamese audio feedback** via `MAX98357A` I2S amplifier (`GPIO17/18/21`) + embedded PCM16 clips (`audio_data.cpp`), currently configured with `SPEAKER_FEEDBACK_VOICE_ONLY = true`.
+  7. **Dual-mode Wi-Fi & realtime Web Dashboard** (`WIFI_AP_STA`: SoftAP `FORD-WINDOW-DEBUG` at `http://192.168.4.1` + iPhone Hotspot STA static IP `http://172.20.10.3`).
+- **Safety principle:** Voice control and Web triggers pass through the same `motorRun()` / `motorRunTimed()` safety checks (limit switches, deadtime, `baselineValid` gate for UP, max run timeout, and anti-pinch monitoring).
 
-| Part | Role / relevant details |
-|---|---|
-| ESP32-S3 N16R8 | Main MCU; 16 MB Flash, 8 MB PSRAM |
-| INMP441 | I2S digital microphone |
-| MAX98357A | I2S audio amplifier for feedback (integration status unverified) |
-| 4-ohm 3-W speaker | Audio feedback (integration status unverified) |
-| BTS7960 | Motor driver for window motor (not yet linked to voice firmware) |
-| ACS712 | Motor-current sensing for anti-pinch strategy |
-| Physical UP/DOWN switch | Manual control |
-| Upper/lower limit switches | Travel limit detection |
-| Window motor / suitable power supply | Bench/car-window actuator; power wiring and protections must be verified |
+---
 
-Previously mentioned GPIO allocation (historical; verify on actual schematics/firmware):
-
-- INMP441: SCK/BCLK -> GPIO14; WS/LRCLK -> GPIO15; SD/DIN -> GPIO16; L/R pin tied to GND; power at 3.3 V and common GND.
-- BTS7960: GPIO4, GPIO5, GPIO6, GPIO7 (exact function-to-pin mapping **not confirmed here**; inspect `chongket.ino`).
-- Upper/lower limit switches: GPIO8 and GPIO9 (verify polarity and which is upper vs lower).
-- Physical switch: GPIO1.
-- ACS712 analog output: GPIO10 (verify analog input suitability, scaling and sensor calibration).
-- MAX98357A/speaker GPIO mapping: not confirmed. Do not invent.
-
-## 3. Chosen architecture (working voice prototype)
-
-```text
-Vietnamese speech
-    -> INMP441 microphone
-    -> ESP32-S3 I2S sampling / PCM audio buffer
-    -> Wi-Fi (same LAN as laptop)
-    -> HTTP POST /recognize
-    -> Python Flask server on laptop
-    -> Google SpeechRecognition / STT, language vi-VN (requires internet)
-    -> map recognized text to a restricted command
-    -> plain command response: UP | DOWN | STOP | UNKNOWN
-    -> ESP32 prints result
-    -> [NOT YET INTEGRATED] validated command -> safe window motor state machine
-```
-
-Important distinction: LAN connects ESP32 to Flask; **Google STT is an online external service**, not a fully offline, laptop-local STT model. An earlier plan considered offline Vietnamese STT / Faster-Whisper, but the currently tested implementation uses Google STT.
-
-Historical laptop IPv4: `172.20.10.2`. Flask default port: `5000`, binding `0.0.0.0:5000`. Treat the IP as **environment-specific**, not a fixed deployment constant. ESP32 and laptop were on the same LAN/hotspot.
-
-Known HTTP routes:
-
-- `GET http://172.20.10.2:5000/ping` -> text `PONG`.
-- `POST http://172.20.10.2:5000/recognize`, header `Content-Type: application/octet-stream`, body raw mono PCM16 little-endian audio -> a command string such as `UP`, `DOWN`, `STOP`, or `UNKNOWN`.
-- Inspect the actual files before assuming there are any other routes or JSON schemas.
-
-Audio settings from the tested firmware:
-
-- 16,000 samples/second, mono, signed 16-bit PCM little-endian.
-- Recording duration: 3 seconds.
-- Expected body size: `16000 * 3 * 2 = 96000 bytes`.
-- Prior firmware `MIC_GAIN` was `8` and was suspected of causing saturation; do **not** assume a different value was already tested or that merely lowering it solves every issue.
-
-## 4. Known source files / local developer environment
-
-- `ESP32_VOICE_LAN.ino`: Wi-Fi + INMP441 + test interactions with Flask. Serial input `P` calls `/ping`, `R` triggers 3-second recording and POST `/recognize`. A comment in the previous version explicitly stated that **this firmware does not control the motor**.
-- `server_voice.py`: Python Flask voice endpoint, raw audio handling, level diagnostics (peak/RMS), Google STT with `vi-VN`, command mapping, potentially diagnostic recording `last_voice.wav`.
-- `01_test_micro_INMP441.ino`: separate microphone test firmware.
-- `chongket.ino`: earlier standalone/manual/AUTO/anti-pinch motor-control sketch was discussed, but its actual contents and current correctness were **not available for full verification**. Inspect the real file before drawing conclusions.
-- `main.py`: earlier laptop-microphone STT experiment; exact status in current workspace unknown.
-- Windows workstation; PyCharm/VS Code + Python virtual environment (`.venv`) were used; Arduino-style ESP32 `.ino` source.
-
-Proposed GitHub organization (a suggestion from earlier chats, **not a confirmed existing remote or directory tree**):
+## 2. Actual Repository Tree
 
 ```text
 ford-territory-smart-window-control/
-  esp32-firmware/
-    ESP32_VOICE_LAN.ino
-    [possibly chongket.ino and microphone experiments]
-  voice-processing-server/
-    server_voice.py
-    requirements.txt
-  docs/
-  README.md
-  .gitignore
+├── ANTIGRAVITY_PROJECT_CONTEXT.md
+├── ANTIGRAVITY_CONTEXT_FordTerritory_AntiPinch.md
+├── README.md
+├── esp32-firmware/
+│   ├── HUONG_DAN_FordWindow_WiFi_AP_Debug.txt      # Legacy AP-diagnostic doc (historical)
+│   └── FordTerritoryWindow/
+│       ├── FordTerritoryWindow.ino                 # Main setup() / loop() orchestration
+│       └── src/
+│           ├── config/
+│           │   ├── config.h                        # GPIO pins, thresholds, Wi-Fi, timing, voice/speaker config
+│           │   └── types.h                         # Enums (MotorState, SwitchMode, RunMode, CalPhase, MeasurePhase, VoiceCommandReq) & CalibrationRecord
+│           ├── motor/
+│           │   ├── motor_control.h / .cpp          # BTS7960 PWM/EN control, deadtime, limits, timed steps
+│           ├── switch/
+│           │   ├── switch_control.h / .cpp         # 4-mode analog switch ADC decoding & mode handler
+│           ├── anti_pinch/
+│           │   ├── anti_pinch.h / .cpp             # ACS712 ADC sampling, stall detection, 1s reversal
+│           ├── calibration/
+│           │   ├── calibration.h / .cpp            # Boot/runtime CAL gesture & baseline learning state machine
+│           ├── timing/
+│           │   ├── timing_calibration.h / .cpp     # Automated full-travel UP/DOWN duration measurement
+│           ├── storage/
+│           │   ├── nvs_storage.h / .cpp            # Preferences ("fordwin") persistence for cal_v1, time_up, time_down
+│           ├── voice/
+│           │   ├── voice_control.h / .cpp          # Core 0 FreeRTOS task, INMP441 I2S capture, PTT button, Flask HTTP client
+│           ├── speaker/
+│           │   ├── speaker_control.h / .cpp        # FreeRTOS task, MAX98357A stereo I2S output & callbacks
+│           │   └── audio_data.h / .cpp             # Embedded 16kHz mono PCM16 audio arrays (PROGMEM)
+│           ├── web/
+│           │   ├── web_server.h / .cpp             # WIFI_AP_STA, WebServer port 80, HTML dashboard & JSON/POST APIs
+│           └── logger/
+│               └── logger.h / .cpp                 # Thread-safe ring buffer (90 x 148 chars) + Serial output
+└── voice-processing-server/
+    ├── config.py                                   # Flask host/port, audio specs, Google STT & NLP threshold
+    ├── server_voice.py                             # Flask app: GET /ping, POST /recognize
+    ├── generate_audio.py                           # Utility generating src/speaker/audio_data.{h,cpp} via Google TTS + miniaudio
+    ├── last_voice.wav                              # Diagnostic mono 16kHz WAV saved on /recognize
+    ├── audio/
+    │   ├── __init__.py
+    │   └── recognizer.py                           # Peak/RMS metrics, WAV dump, digital AGC, 400ms padding, Google STT
+    ├── nlp/
+    │   ├── __init__.py
+    │   ├── normalizer.py                           # Vietnamese NFC normalization & STT homophone/fraction fixes
+    │   ├── profiles.py                             # COMMAND_PROFILES for 8 window commands
+    │   └── matcher.py                              # Word-boundary direction locking + difflib fallback
+    └── network/
+        ├── __init__.py
+        └── utils.py                                # Laptop IP detection against 172.20.10.1
 ```
 
-GitHub username: `dienakdz` (`https://github.com/dienakdz`). Proposed repository name: `ford-territory-smart-window-control`. Do not assume the repo was already created or the files placed into the proposed directories; discover the actual workspace and `git remote -v`.
+> Note: Earlier sketch names mentioned in historical chats (`ESP32_VOICE_LAN.ino`, `chongket.ino`, `01_test_micro_INMP441.ino`, `main.py`, `requirements.txt`) are **not** present in this repository.
 
-Do not commit `.venv/`, `__pycache__/`, `.env`, secrets, raw debugging audio (`last_voice.wav`), or device-specific credentials. Do not reveal Wi-Fi passwords or private data in summaries.
+---
 
-## 5. Tests already performed (historical evidence)
+## 3. Hardware Inventory & Verified GPIO Mapping (`src/config/config.h`)
 
-1. Laptop Python STT, using its own microphone, recognized the phrase **`nâng kính`** and mapped it to `COMMAND: UP`.
-2. Other Vietnamese pronunciations/misrecognitions, e.g. `hạ cánh ghế phụ`, `hạ kính giới phụ`, `hạt trứng ghế phụ`, often mapped to `UNKNOWN`. Recognition accuracy was accepted only as an initial prototype.
-3. ESP32-S3 connected to laptop Flask over Wi-Fi. Sending `P` resulted in `PONG`.
-4. Sending `R` recorded and POSTed a 3-second / 96,000-byte audio sample; HTTP response code `200` was observed.
-5. The system produced `COMMAND: UP` at least once and often `COMMAND: UNKNOWN`.
-6. Example recordings showed `peak=32768` (likely signed 16-bit magnitude saturation) and RMS around `20479.5` or `17139.6`; firmware logged `[WARN] Audio clipped; lower MIC_GAIN if frequent`. The exact acoustic quality / gain path must be measured before deciding the fix.
-7. The implemented voice test did **not** actuate the motor. A successful HTTP request proves transport, not accuracy, anti-pinch correctness, or integrated motor control.
+| Subsystem / Part | ESP32-S3 GPIO | Verified Firmware Configuration |
+|---|---|---|
+| **ESP32-S3 N16R8** | MCU | 16 MB Flash, 8 MB OPI PSRAM (`psramFound()` checked at boot); 12-bit ADC (`analogReadResolution(12)`) |
+| **BTS7960 Motor Driver** | `GPIO4` (`RPWM`), `GPIO5` (`LPWM`), `GPIO6` (`REN`), `GPIO7` (`LEN`) | `MOTOR_SPEED_PWM = 180` (~70% duty); `MOTOR_DIRECTION_DEADTIME_MS = 150`; `MAX_RUN_MS = 8000` |
+| **Upper / Lower Limit Switches** | `GPIO8` (`LIMIT_TOP`), `GPIO9` (`LIMIT_BOTTOM`) | `INPUT_PULLUP`, NC logic assumed (`LOW` normal closed, `HIGH` when reached/open) |
+| **4-Mode Analog Window Switch** | `GPIO1` (`SWITCH_ADC_PIN`) | `ADC_11db`, 4-sample average, `40 ms` debounce (`SW_RELEASED >=2850 mV`, `SW_UP 2250..2800`, `SW_AUTO_UP 1400..2050`, `SW_DOWN 550..1150`, `SW_AUTO_DOWN <=280`) |
+| **ACS712 Current Sensor** | `GPIO10` (`ACS_ADC_PIN`) | `ADC_11db`, 10-sample average via voltage divider; wired so UP load increases ADC voltage |
+| **INMP441 Digital I2S Mic** | `GPIO14` (`BCLK/SCK`), `GPIO15` (`WS`), `GPIO16` (`DIN/SD`) | `I2S_MODE_STD`, `16 kHz`, 32-bit mono left slot (`L/R` pin tied to `GND`) |
+| **Voice PTT Button** | `GPIO2` (`VOICE_BUTTON_PIN`) | `INPUT_PULLUP`, active `LOW` (switch between `GPIO2` and `GND`), `50 ms` debounce |
+| **MAX98357A I2S Amp + Speaker** | `GPIO17` (`BCLK`), `GPIO18` (`LRC/WS`), `GPIO21` (`DIN`) | `I2S_MODE_STD`, `16 kHz`, 16-bit stereo slot (mono duplicated to L/R); `SPEAKER_VOLUME = 0.75f` |
 
-Potentially useful diagnostics to inspect: actual recognized Google text before mapping (`[GOOGLE] Text` if present), audio peak/RMS/distribution and WAV listening, I2S sample conversion / bit shift / clipping, environment noise, network timeout, STT service errors, and exact command normalization.
+### Power & Wiring Overview (Confirmed by Owner, 2026-11-28)
+- See [HARDWARE_WIRING_REFERENCE.md](HARDWARE_WIRING_REFERENCE.md) for the full power tree and pinout reference.
+- **12 V DC battery** -> positive lead goes through an **ignition key switch** (`+12V Switched`), then splits into two branches sharing a **common GND**:
+  1. **Logic branch:** `+12V Switched` -> **LM2596 buck converter** (~5 V output) -> powers `ESP32-S3`, `ACS712`, `BTS7960` logic, and `MAX98357A` driving the `4-ohm 3-W` speaker (`INMP441` uses 3.3 V from `ESP32-S3`).
+  2. **Power/motor branch:** `+12V Switched` -> in series through `ACS712` (`IP+`/`IP-`) -> `BTS7960` power input (`B+`/`B-`) -> `M+`/`M-` to the window motor. Because `ACS712` sits ahead of the H-bridge, measured current flows in one direction regardless of motor UP/DOWN polarity.
 
-## 6. Functional requirements / desired future behavior
+### Hardware details NOT defined in source code (verify values on physical circuit)
+- Exact voltage output setting of `LM2596` (~5 V), fuse/E-stop rating on the 12 V line, and USB-vs-external 5 V isolation/OR-ing diode on the ESP32-S3 board.
+- Exact resistor divider values for `GPIO1` (4-mode switch) and `GPIO10` (`ACS712 OUT`).
+- Exact `ACS712` current rating (`5A` / `20A` / `30A`).
+- `MAX98357A` `GAIN` and `SD` pin strapping.
 
-- Speech commands in Vietnamese for raising/lowering/stopping the **passenger** window.
-- Manual controls, AUTO logic, upper/lower limit switches and anti-pinch behavior must remain independently functional, even if Wi-Fi, Flask or Google STT fail.
-- `UNKNOWN`, invalid response, timeout, communication failure or ambiguous transcript **must never cause motor movement**.
-- A STOP request should stop motion as appropriate within a reviewed and tested safety architecture; physical limit and anti-pinch protections must always take precedence over remote/voice commands.
-- User wants **wake-word/voice activation** similar to Siri: an always-available lightweight listening mechanism that awakens command capture, **not continuous 3-second audio uploads or an always-on full STT loop**. No wake-word solution has been implemented or verified. Compare feasible ESP32-local detection, server-side VAD/wake word, and realistic Vietnamese-language support without claiming unsupported offline capabilities.
-- ESP32 can be powered separately instead of over the USB flashing cable and still talk to the laptop over LAN if powered correctly and the Wi-Fi/network/server stay available. Power from a vehicle battery requires a suitable, protected regulator, stable voltage, correct grounds, reverse-polarity/transient protection and safe bench testing first. USB is not the communications path to Flask.
-- MAX98357A/speaker feedback and an optional display were discussed as possibilities but **were not confirmed implemented**.
+---
 
-## 7. High-priority engineering problems
+## 4. Dual-Core Runtime & Voice-to-Motor Architecture
 
-### A. Improve speech capture and recognition, before motor integration
+```text
+Trigger: Physical PTT (GPIO2) / Web POST /api/voice/record / Serial 'R'
+  -> speakerStop() (if PTT pressed)
+  -> Core 0: VoiceTaskCore0 (stack 10240)
+      -> allocates 96,000 B (ps_malloc on PSRAM, fallback malloc)
+      -> captures 3s from INMP441 (16 kHz, >>16 * VOICE_MIC_GAIN=2, DC-blocker alpha=0.985, skip first 200 samples)
+      -> local peak gate: skip if peak < VOICE_MIN_SPEECH_PEAK (180)
+      -> HTTP POST http://172.20.10.2:5000/recognize (Content-Type: application/octet-stream)
+      -> frees 96 KB buffer immediately
+  -> Laptop Python Flask server (voice-processing-server/server_voice.py, 0.0.0.0:5000)
+      -> checks len >= 8000 B, logs peak/RMS, writes last_voice.wav
+      -> skips if peak < 45
+      -> digital AGC boost if 300 < peak < 12000 (up to 3.5x) + 400 ms zero-padding
+      -> Google SpeechRecognition (vi-VN, timeout 10s, requires internet)
+      -> NLP normalizer + 2-layer matcher (word-boundary direction lock + fuzzy threshold 0.72)
+      -> HTTP response body: "<COMMAND>:<display_text>"
+  -> Core 0 parses command -> sets volatile voicePendingReq
+  -> Core 1: loop() -> checkVoicePendingReq()
+      -> checks baselineValid for all UP commands
+      -> executes motorRun(up, MODE_AUTO, true) or motorRunTimed(up, durationMs, true)
+      -> monitorLimits() / monitorRunTimeout() / monitorAntiPinch() / monitorAntiPinchReverse()
+      -> notifyWindowMotionCompleted() / notifyWindowAntiPinch() -> MAX98357A audio playback
+```
 
-- Read `ESP32_VOICE_LAN.ino` and `server_voice.py` line by line. Verify sample format, correct 24-bit I2S microphone capture converted to PCM16, channel selection, sign handling, sample rate, buffers, and timing.
-- Investigate and fix clipping: do not merely suppress warning. Inspect `MIC_GAIN`, shift/scaling, saturation and microphone positioning. Add reproducible diagnostics and sample capture where useful.
-- Make Flask speech recognition robust to normal Vietnamese variations using safe normalization (case, punctuation, spacing and reasonable accent/phrase alternatives). Log the real STT transcript for debugging while respecting privacy. Prefer false rejection (`UNKNOWN`) over incorrect window motion. Do not map arbitrary fuzzy/ambiguous speech directly into movement.
-- Give clear diagnostics for poor audio, STT network failures and timeout; keep response contract backwards compatible unless changed deliberately and on both sides.
+### Supported Voice Commands vs. `VoiceCommandReq` Enum
+- **Returned by `nlp/matcher.py` and handled in `voice_control.cpp`:**
+  - `AUTO_UP` (or `UP`), `AUTO_DOWN` (or `DOWN`)
+  - `UP_HALF`, `UP_THIRD`, `UP_TWO_THIRDS`
+  - `DOWN_HALF`, `DOWN_THIRD`, `DOWN_TWO_THIRDS`
+  - `UNKNOWN` (no motor action)
+- **Important mismatch in codebase:** `VOICE_REQ_STOP` is defined in `src/config/types.h`, **but** `nlp/matcher.py` intentionally maps `IGNORE_KEYWORDS` (`"dừng"`, `"ngừng"`, `"ngưng"`, `"stop"`, `"thôi"`, `"đứng lại"`) to `UNKNOWN`, and `checkVoicePendingReq()` has no `VOICE_REQ_STOP` branch. Therefore voice `STOP` is **not** currently active; physical switch or limit/anti-pinch handles stopping.
 
-### B. Review / integrate motor firmware carefully
+---
 
-- Locate and inspect the actual `chongket.ino`, if present, and document its real state machine, pin mappings, physical switch logic, AUTO behavior, current thresholds/calibration, debounce, upper/lower limit handling and emergency-stop policy.
-- Do not assume this file is verified, physically safe, or even included in the new repository.
-- Propose a clean command interface/state machine integrating manual actions and validated voice actions without breaking existing protection layers. No independent motor-control code path may bypass upper/lower limits or anti-pinch.
-- Provide dry-run mocks and unit tests before driving BTS7960. Never energize a physical motor or modify safety-critical pin output behavior as an unattended side effect; obtain owner approval for a controlled bench test after code review.
+## 5. Network Topology & HTTP Endpoints
 
-### C. Wake word (separate phase)
+- **ESP32 Wi-Fi Mode:** `WIFI_AP_STA`
+  - **SoftAP (fallback/local):** SSID `FORD-WINDOW-DEBUG`, IP `192.168.4.1` (credentials in `src/config/config.h`).
+  - **STA (iPhone Hotspot LAN):** Connects to `STA_SSID` configured in `config.h`, static IP `172.20.10.3`, subnet `255.255.255.240` (`/28`), gateway/DNS `172.20.10.1`. *(Note: stale comments in `FordTerritoryWindow.ino` and `web_server.h` still mention `172.20.10.50`, while active code in `config.h`, `web_server.cpp`, and `server_voice.py` uses `172.20.10.3`.)*
+- **Laptop Flask Server (`config.py`):** `http://0.0.0.0:5000` (expected by ESP32 at `FLASK_SERVER_BASE = "http://172.20.10.2:5000"`).
+  - `GET /ping` -> `"PONG"`
+  - `POST /recognize` -> `COMMAND[:transcription]`
+- **ESP32 Web Server (`src/web/web_server.cpp`, port `80`):**
+  - `GET /` -> Embedded HTML Dashboard (adaptive polling: `250 ms` when moving/CAL/timing, `1000 ms` idle)
+  - `GET /api/status` -> JSON telemetry + last 20 log lines
+  - `GET /api/logs` -> JSON full ring buffer (up to 90 lines)
+  - `POST /api/voice/record` -> triggers `triggerVoiceListen()`
+  - `/api/cal/start`, `/api/cal/abort` -> starts/aborts baseline calibration
+  - `POST /api/timing/measure_up`, `/api/timing/measure_down`, `/api/timing/abort` -> starts/aborts travel-time calibration
+  - `POST /api/speaker/test?type=up|down|pinch` -> tests `MAX98357A` clips
 
-- Evaluate continuous low-power/local wake detection options and their feasibility on ESP32-S3 N16R8 for Vietnamese; distinguish wake-word detection from complete Vietnamese STT.
-- On wake detection, capture a short command interval and use the existing Flask request path; define timeouts, retrigger and cancel behavior.
-- Do not add continuous voice uploads without explicit approval.
+- **ESP32 Serial Debug Commands (`115200` baud in `FordTerritoryWindow.ino`):**
+  - `R`/`r`: trigger 3s voice recording
+  - `P`/`p`: ping Flask `/ping`
+  - `S`/`s`, `D`/`d`, `A`/`a`: test speaker clips (`SOUND_UP_DONE`, `SOUND_DOWN_DONE`, `SOUND_ANTI_PINCH`)
 
-## 8. Instructions to Antigravity agent for the **first run**
+---
 
-You are an engineering coding agent operating on the user's **local checked-out workspace**, not on the historical snapshot above. Your job is to understand the project, validate its status, and propose or implement safe, testable improvements.
+## 6. Anti-Pinch, Calibration & Timing Parameters (`src/config/config.h`)
 
-1. First inspect the active workspace: list files and folders, identify `.ino`, `.py`, requirements, docs, Git status/remotes, environment config and build/test commands. Confirm what exists versus what was merely proposed in this document.
-2. Summarize the real system and its status in Vietnamese, separating **implemented/tested**, **implemented but not verified**, **proposed**, and **missing**. Identify conflicts between this historical context and current code.
-3. Trace end-to-end `ESP32 -> raw audio -> Flask -> STT -> command` and evaluate audio format, command parser, response and error behavior.
-4. Prioritize fixing the `UNKNOWN`/clipping issue with small, auditable changes and tests or simulated inputs; do not modify the motor path until a separate safety review.
-5. If code changes are requested, show the files to be changed and a concise plan, then implement in small logical commits/patches. Run available checks and report **actual** results (never claim hardware tests were run if there was no hardware access).
-6. If you need a new dependency, a credential, Git push, risky file deletion or physical-device action, ask for approval. Never print or commit secrets.
-7. For any motor integration, preserve manual operation, hard limits, anti-pinch, failure handling, and fail-safe defaults. Test first with mock GPIO/motor or actuator disconnected.
-8. Maintain a short `docs/PROJECT_STATUS.md` (if appropriate) with what is confirmed by actual code and tests, unresolved problems and next concrete steps.
-9. Communicate with the owner in Vietnamese, in concrete incremental steps. Avoid rewriting the whole architecture unnecessarily. Ask only when genuinely blocked by missing hardware facts or a safety-critical uncertainty.
+- `ANTI_PINCH_MARGIN_MV = 20` (threshold = `savedCal.baselineMv + 20`)
+- `ENABLE_EXPERIMENTAL_REVERSE = true`, `ANTI_PINCH_REVERSE_MS = 1000`
+- `ACS_IGNORE_START_MS = 350`, `ACS_STALL_CONFIRM_MS = 150`
+- `CAL_BOOT_HOLD_MS = 2000`, `CAL_BOOT_NEXT_MS = 3000`
+- `CAL_SAMPLE_INTERVAL_MS = 40`, `CAL_IGNORE_SAMPLE_START_MS = 550`, `CAL_HARD_TIMEOUT_MS = 8000`
+- `CAL_MIN_SAMPLES = 20`, `CAL_MAX_SAMPLES = 210`
+- `CAL_MIN_SIGNAL_ABOVE_IDLE_MV = 40`, `CAL_MAX_P10_P90_SPREAD_MV = 250`
+- `CAL_TOP_STALL_ABOVE_IDLE_MV = 550`, `CAL_TOP_STALL_CONFIRM_MS = 150`
+- `FULL_TRAVEL_TIME_UP_MS = 5200`, `FULL_TRAVEL_TIME_DOWN_MS = 4800` (overridden by NVS `time_up`/`time_down` once measured)
+- `SPEAKER_FEEDBACK_VOICE_ONLY = true`, `SPEAKER_VOLUME = 0.75f`
 
-## 9. What I want you to do now
+---
 
-**Initial assignment: repository audit + action plan, not uncontrolled hardware execution.**
+## 7. Current Engineering & Hygiene Notes
 
-- Inspect the actual workspace and map the real source tree.
-- Read the ESP32 firmware and Python Flask server first; locate `chongket.ino` if it exists.
-- Produce a concise technical report: verified architecture, working functions, unimplemented functions, reproducible bugs, suspected root causes, and prioritized next fixes.
-- Start with an implementable plan for **audio clipping and frequent `UNKNOWN`**, with a no-motor test strategy.
-- Ask before deploying firmware to connected hardware or actuating the motor.
+1. **Anti-pinch validation status:** Firmware logs still tag detections `(UNVALIDATED)`. `ANTI_PINCH_MARGIN_MV = 20` and `ENABLE_EXPERIMENTAL_REVERSE = true` are active in code, so physical bench testing with force/fixture protection (never body parts) is required before treating anti-pinch as safety-validated.
+2. **Hardcoded Wi-Fi credentials & tracked WAV:** `src/config/config.h` contains plain-text `STA_SSID`, `STA_PASSWORD`, and `AP_PASSWORD`; `voice-processing-server/last_voice.wav` is tracked in git. Avoid leaking private credentials in public commits or summaries.
+3. **Recent motor/voice/speaker integration (`eb58bb4`):** `anti_pinch.cpp`, `config.h`, `motor_control.{h,cpp}`, `speaker_control.{h,cpp}`, and `voice_control.cpp` pass `isVoiceDriven` explicitly via `motorRun(..., voiceDriven)` / `motorRunTimed(..., voiceDriven)`, centralize feedback in `notifyWindowMotionCompleted()` / `notifyWindowAntiPinch()`, and enable `SPEAKER_FEEDBACK_VOICE_ONLY = true`.
+4. **No automated test suite in repo yet:** Neither `esp32-firmware/` nor `voice-processing-server/` currently includes automated unit tests or hardware-in-the-loop stubs; hardware tests must be verified directly with the owner's approval.
