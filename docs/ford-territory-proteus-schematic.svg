@@ -1,0 +1,624 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 1720" width="2600" height="1720" font-family="Consolas, Segoe UI, Arial, sans-serif">
+  <defs>
+    <!-- Proteus 8 ISIS Classic Dot/Line Sheet Grid -->
+    <pattern id="proteus-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.9" fill="#cbd5c0"/>
+    </pattern>
+    <pattern id="proteus-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#e5e8d8" stroke-width="1"/>
+    </pattern>
+    <marker id="arr-sig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#007700"/>
+    </marker>
+    <marker id="arr-12v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arr-5v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d95300"/>
+    </marker>
+    <marker id="arr-3v3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7e22ce"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== PROTEUS 8 ISIS SHEET BACKGROUND & BORDER ==================== -->
+  <rect width="2600" height="1720" fill="#fafaf2"/>
+  <rect width="2600" height="1720" fill="url(#proteus-major)"/>
+  <rect width="2600" height="1720" fill="url(#proteus-grid)"/>
+
+  <!-- Double Technical Frame -->
+  <rect x="18" y="16" width="2564" height="1688" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="42" y="38" width="2516" height="1644" fill="none" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Zone Index Labels (Columns 1..6, Rows A..D) -->
+  <g fill="#334155" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="252" y="32">1</text><text x="671" y="32">2</text><text x="1090" y="32">3</text>
+    <text x="1509" y="32">4</text><text x="1928" y="32">5</text><text x="2348" y="32">6</text>
+    <text x="252" y="1698">1</text><text x="671" y="1698">2</text><text x="1090" y="1698">3</text>
+    <text x="1509" y="1698">4</text><text x="1928" y="1698">5</text><text x="2348" y="1698">6</text>
+    <text x="30" y="250">A</text><text x="30" y="660">B</text><text x="30" y="1070">C</text><text x="30" y="1480">D</text>
+    <text x="2570" y="250">A</text><text x="2570" y="660">B</text><text x="2570" y="1070">C</text><text x="2570" y="1480">D</text>
+  </g>
+  <g stroke="#64748b" stroke-width="1">
+    <line x1="461" y1="16" x2="461" y2="38"/><line x1="880" y1="16" x2="880" y2="38"/>
+    <line x1="1300" y1="16" x2="1300" y2="38"/><line x1="1719" y1="16" x2="1719" y2="38"/>
+    <line x1="2138" y1="16" x2="2138" y2="38"/>
+    <line x1="18" y1="449" x2="42" y2="449"/><line x1="18" y1="860" x2="42" y2="860"/><line x1="18" y1="1271" x2="42" y2="1271"/>
+    <line x1="2558" y1="449" x2="2582" y2="449"/><line x1="2558" y1="860" x2="2582" y2="860"/><line x1="2558" y1="1271" x2="2582" y2="1271"/>
+  </g>
+
+  <!-- ==================== COMMON GND BUSES (BLACK/CHARCOAL) ==================== -->
+  <g stroke="#111827" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Top GND Rail (y=75) -->
+    <path d="M 68 155 L 68 75 L 1790 75"/>
+    <!-- Left GND Vertical Spine (x=68, y=155 -> 1480) & Bottom GND Rail (y=1480) & Right GND Return (x=2475) -->
+    <path d="M 68 155 L 68 1480 L 2475 1480 L 2475 915 L 1940 915"/>
+    <!-- B1 (-) Battery GND to x=68 -->
+    <line x1="95" y1="155" x2="68" y2="155"/>
+    <!-- LM2596 IN- and OUT- to Top GND Rail (placed right of MOD1 title) -->
+    <line x1="815" y1="115" x2="815" y2="75"/>
+    <line x1="885" y1="115" x2="885" y2="75"/>
+    <!-- ACS712 GND to Top GND Rail (bridge hop over +5V rail y=165) -->
+    <path d="M 1790 215 L 1790 173 A 8 8 0 0 1 1790 157 L 1790 75"/>
+    <!-- Left peripherals GND taps (with bridge hops over +3.3V spine x=115) -->
+    <path d="M 205 580 L 123 580 A 8 8 0 0 0 107 580 L 68 580"/>
+    <path d="M 205 675 L 123 675 A 8 8 0 0 0 107 675 L 68 675"/>
+    <path d="M 205 810 L 123 810 A 8 8 0 0 0 107 810 L 68 810"/>
+    <path d="M 205 945 L 123 945 A 8 8 0 0 0 107 945 L 68 945"/>
+    <!-- U5 INMP441 GND & L/R tied together at x=165, then hop over x=115 to x=68 -->
+    <path d="M 205 1215 L 165 1215 L 165 1275 L 205 1275"/>
+    <path d="M 165 1245 L 123 1245 A 8 8 0 0 0 107 1245 L 68 1245"/>
+    <!-- U1 ESP32-S3 GND to Bottom GND Bus -->
+    <line x1="1140" y1="1240" x2="1140" y2="1480"/>
+    <!-- U6 MAX98357A GND to Bottom GND Bus -->
+    <line x1="1850" y1="1310" x2="1850" y2="1480"/>
+    <!-- U4 BTS7960 B- & GND to x=2475 return bus -->
+    <line x1="1940" y1="885" x2="1940" y2="915"/>
+    <line x1="2020" y1="885" x2="2020" y2="915"/>
+  </g>
+  <!-- GND Junction Dots -->
+  <g fill="#111827">
+    <circle cx="68" cy="155" r="4.5"/><circle cx="815" cy="75" r="4.5"/><circle cx="885" cy="75" r="4.5"/>
+    <circle cx="68" cy="580" r="4.5"/><circle cx="68" cy="675" r="4.5"/><circle cx="68" cy="810" r="4.5"/>
+    <circle cx="68" cy="945" r="4.5"/><circle cx="68" cy="1245" r="4.5"/><circle cx="165" cy="1245" r="4.5"/>
+    <circle cx="1140" cy="1480" r="4.5"/><circle cx="1850" cy="1480" r="4.5"/><circle cx="2020" cy="915" r="4.5"/>
+  </g>
+  <!-- Ground Earth Symbols -->
+  <g stroke="#111827" stroke-width="2.5">
+    <line x1="68" y1="1480" x2="68" y2="1496"/><line x1="54" y1="1496" x2="82" y2="1496"/><line x1="59" y1="1502" x2="77" y2="1502"/><line x1="64" y1="1508" x2="72" y2="1508"/>
+    <line x1="1140" y1="1480" x2="1140" y2="1496"/><line x1="1126" y1="1496" x2="1154" y2="1496"/><line x1="1131" y1="1502" x2="1149" y2="1502"/><line x1="1136" y1="1508" x2="1144" y2="1508"/>
+    <line x1="1850" y1="1480" x2="1850" y2="1496"/><line x1="1836" y1="1496" x2="1864" y2="1496"/><line x1="1841" y1="1502" x2="1859" y2="1502"/><line x1="1846" y1="1508" x2="1854" y2="1508"/>
+  </g>
+  <text x="155" y="1470" fill="#111827" font-size="12" font-weight="700">NET: GND (COMMON GROUND BUS)</text>
+
+  <!-- ==================== +12V POWER WIRES (CRIMSON RED) ==================== -->
+  <g stroke="#cc0000" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- B1 +12V to SW1 Key Switch -->
+    <line x1="275" y1="225" x2="345" y2="225"/>
+    <!-- SW1 Out to Split Junction (545, 225) -->
+    <line x1="495" y1="225" x2="545" y2="225"/>
+    <!-- Branch 1: Up to MOD1 LM2596 IN+ -->
+    <path d="M 545 225 L 545 150 L 615 150"/>
+    <!-- Branch 2: Down to y=295 and right to U3 ACS712 IP+ -->
+    <path d="M 545 225 L 545 295 L 1620 295"/>
+    <!-- U3 ACS712 IP- to U4 BTS7960 B+ -->
+    <path d="M 1870 295 L 1940 295 L 1940 560"/>
+  </g>
+  <circle cx="545" cy="225" r="5" fill="#cc0000"/>
+  <text x="310" y="214" text-anchor="middle" fill="#990000" font-size="11.5" font-weight="700">+12V_BAT</text>
+  <text x="556" y="142" fill="#990000" font-size="11.5" font-weight="700">+12V_SW</text>
+  <text x="1310" y="285" text-anchor="middle" fill="#990000" font-size="12" font-weight="700">NET: +12V_SW (Cấp nguồn động lực qua ACS712)</text>
+  <text x="1930" y="420" text-anchor="end" fill="#990000" font-size="11.5" font-weight="700">NET: +12V_MOT</text>
+
+  <!-- ==================== +5V LOGIC RAIL (ORANGE) ==================== -->
+  <g stroke="#d95300" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Main +5V horizontal bus from MOD1 LM2596 OUT+ (915, 165) to x=2430 -->
+    <line x1="915" y1="165" x2="2430" y2="165"/>
+    <!-- Drop 1: to U1 ESP32-S3 5V/VIN (hops over +12V at y=295 and +3.3V at y=390) -->
+    <path d="M 1140 165 L 1140 287 A 8 8 0 0 1 1140 303 L 1140 382 A 8 8 0 0 1 1140 398 L 1140 450"/>
+    <!-- Drop 2: to U3 ACS712 VCC -->
+    <line x1="1845" y1="165" x2="1845" y2="215"/>
+    <!-- Drop 3: to U4 BTS7960 VCC -->
+    <line x1="2020" y1="165" x2="2020" y2="560"/>
+    <!-- Drop 4: down far right x=2430 (hop over BTS7960 GND at y=915) to U6 MAX98357A VIN -->
+    <path d="M 2430 165 L 2430 907 A 8 8 0 0 1 2430 923 L 2430 1345 L 1980 1345 L 1980 1310"/>
+  </g>
+  <g fill="#d95300">
+    <circle cx="1140" cy="165" r="4.5"/><circle cx="1845" cy="165" r="4.5"/><circle cx="2020" cy="165" r="4.5"/>
+  </g>
+  <text x="1280" y="155" text-anchor="middle" fill="#b43d00" font-size="12" font-weight="700">NET: +5V_LOGIC (Từ LM2596 OUT+ → ESP32 5V, ACS712 VCC, BTS7960 VCC, MAX98357A VIN)</text>
+
+  <!-- ==================== +3.3V RAIL FROM ESP32-S3 LDO (PURPLE) ==================== -->
+  <g stroke="#7e22ce" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 1070 450 L 1070 390 L 115 390 L 115 1155 L 205 1155"/>
+    <line x1="115" y1="490" x2="205" y2="490"/>
+  </g>
+  <circle cx="115" cy="490" r="4.5" fill="#7e22ce"/>
+  <text x="580" y="381" text-anchor="middle" fill="#6b21a8" font-size="11.5" font-weight="700">NET: +3V3_ESP32 (Từ chân 3V3 của ESP32 → INMP441 VDD &amp; tham chiếu SW2)</text>
+
+  <!-- ==================== TOP COMPONENTS (PROTEUS SYMBOL STYLE) ==================== -->
+  <!-- B1: 12V Battery -->
+  <g>
+    <rect x="95" y="115" width="180" height="155" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="102" y="107" fill="#800000" font-size="14" font-weight="800">B1</text>
+    <text x="132" y="107" fill="#000080" font-size="13" font-weight="700">BATTERY 12V</text>
+    <!-- Battery plates symbol -->
+    <line x1="150" y1="168" x2="220" y2="168" stroke="#800000" stroke-width="2.5"/>
+    <line x1="168" y1="182" x2="202" y2="182" stroke="#800000" stroke-width="5"/>
+    <line x1="150" y1="196" x2="220" y2="196" stroke="#800000" stroke-width="2.5"/>
+    <line x1="168" y1="210" x2="202" y2="210" stroke="#800000" stroke-width="5"/>
+    <text x="105" y="159" fill="#800000" font-size="12" font-weight="700">2: (-)</text>
+    <text x="265" y="229" text-anchor="end" fill="#800000" font-size="12" font-weight="700">1: (+)</text>
+    <text x="185" y="255" text-anchor="middle" fill="#475569" font-size="11">Bình Ắc Quy 12V DC</text>
+  </g>
+
+  <!-- SW1: Ignition Key Switch -->
+  <g>
+    <rect x="345" y="185" width="150" height="80" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="350" y="177" fill="#800000" font-size="14" font-weight="800">SW1</text>
+    <text x="390" y="177" fill="#000080" font-size="12.5" font-weight="700">KEY_SWITCH</text>
+    <line x1="345" y1="225" x2="385" y2="225" stroke="#800000" stroke-width="2.2"/>
+    <circle cx="388" cy="225" r="3.5" fill="none" stroke="#800000" stroke-width="2"/>
+    <line x1="391" y1="223" x2="452" y2="203" stroke="#800000" stroke-width="2.5"/>
+    <circle cx="456" cy="225" r="3.5" fill="none" stroke="#800000" stroke-width="2"/>
+    <line x1="459" y1="225" x2="495" y2="225" stroke="#800000" stroke-width="2.2"/>
+    <text x="352" y="216" fill="#800000" font-size="11" font-weight="700">1</text>
+    <text x="488" y="216" text-anchor="end" fill="#800000" font-size="11" font-weight="700">2</text>
+    <text x="420" y="253" text-anchor="middle" fill="#475569" font-size="11">Công tắc chìa khóa</text>
+  </g>
+
+  <!-- MOD1: LM2596 Buck Converter Module -->
+  <g>
+    <rect x="615" y="115" width="300" height="130" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="620" y="107" fill="#800000" font-size="14" font-weight="800">MOD1</text>
+    <text x="672" y="107" fill="#000080" font-size="13" font-weight="700">LM2596_BUCK_5V</text>
+    <text x="625" y="155" fill="#800000" font-size="12" font-weight="700">IN+ (1)</text>
+    <text x="815" y="133" text-anchor="middle" fill="#800000" font-size="11.5" font-weight="700">IN- (2)</text>
+    <text x="885" y="133" text-anchor="middle" fill="#800000" font-size="11.5" font-weight="700">OUT- (4)</text>
+    <text x="905" y="170" text-anchor="end" fill="#800000" font-size="12" font-weight="700">(3) OUT+ (~5V)</text>
+    <line x1="650" y1="185" x2="880" y2="185" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+    <text x="765" y="208" text-anchor="middle" fill="#000080" font-size="12" font-weight="700">DC-DC STEP-DOWN 12V → 5V</text>
+    <text x="765" y="228" text-anchor="middle" fill="#475569" font-size="11">Cấp nguồn ổn áp cho toàn khối VXL</text>
+  </g>
+
+  <!-- U3: ACS712 Current Sensor Module -->
+  <g>
+    <rect x="1620" y="215" width="250" height="145" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="1622" y="207" fill="#800000" font-size="14" font-weight="800">U3</text>
+    <text x="1650" y="207" fill="#000080" font-size="13" font-weight="700">ACS712_SENSOR</text>
+    <text x="1790" y="233" text-anchor="middle" fill="#800000" font-size="11" font-weight="700">GND(3)</text>
+    <text x="1845" y="233" text-anchor="middle" fill="#800000" font-size="11" font-weight="700">VCC(1)</text>
+    <text x="1628" y="300" fill="#800000" font-size="12" font-weight="700">IP+ (4)</text>
+    <text x="1862" y="300" text-anchor="end" fill="#800000" font-size="12" font-weight="700">(5) IP-</text>
+    <text x="1745" y="268" text-anchor="middle" fill="#000080" font-size="11.5" font-weight="700">HALL CURRENT SENSOR</text>
+    <text x="1745" y="324" text-anchor="middle" fill="#475569" font-size="10.5">(Đấu trước cầu H • Đảo IP+/IP-)</text>
+    <text x="1720" y="352" text-anchor="middle" fill="#800000" font-size="12" font-weight="700">VIOUT / OUT (2)</text>
+  </g>
+
+  <!-- R1 / R2 Voltage Divider for ACS712 -> GPIO10 -->
+  <g>
+    <line x1="1720" y1="360" x2="1720" y2="392" stroke="#007700" stroke-width="2.5"/>
+    <!-- R1 symbol (Proteus box style) -->
+    <rect x="1710" y="392" width="20" height="52" fill="#ffffcc" stroke="#800000" stroke-width="2"/>
+    <text x="1698" y="414" text-anchor="end" fill="#800000" font-size="12" font-weight="800">R1</text>
+    <text x="1698" y="430" text-anchor="end" fill="#000080" font-size="10.5">Divider Top</text>
+    <line x1="1720" y1="444" x2="1720" y2="495" stroke="#007700" stroke-width="2.5"/>
+    <circle cx="1720" cy="495" r="4.5" fill="#007700"/>
+    <!-- Signal wire to ESP32 GPIO10 -->
+    <line x1="1720" y1="495" x2="1440" y2="495" stroke="#007700" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+    <text x="1580" y="486" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO10_ACS_ADC (≤3.3V)</text>
+    <!-- R2 symbol horizontal to GND -->
+    <line x1="1720" y1="495" x2="1755" y2="495" stroke="#007700" stroke-width="2.5"/>
+    <rect x="1755" y="485" width="52" height="20" fill="#ffffcc" stroke="#800000" stroke-width="2"/>
+    <text x="1781" y="477" text-anchor="middle" fill="#800000" font-size="12" font-weight="800">R2</text>
+    <text x="1775" y="523" text-anchor="middle" fill="#000080" font-size="10.5">(Chia áp thực tế)</text>
+    <line x1="1807" y1="495" x2="1845" y2="495" stroke="#111827" stroke-width="2.5"/>
+    <line x1="1845" y1="495" x2="1845" y2="515" stroke="#111827" stroke-width="2.5"/>
+    <line x1="1832" y1="515" x2="1858" y2="515" stroke="#111827" stroke-width="2.5"/>
+    <line x1="1836" y1="521" x2="1854" y2="521" stroke="#111827" stroke-width="2"/>
+    <line x1="1841" y1="527" x2="1849" y2="527" stroke="#111827" stroke-width="2"/>
+  </g>
+
+  <!-- ==================== CENTER MCU: U1 ESP32-S3 N16R8 ==================== -->
+  <g>
+    <rect x="990" y="450" width="450" height="790" fill="#ffffcc" stroke="#800000" stroke-width="2.8"/>
+    <text x="1440" y="440" text-anchor="end" fill="#000080" font-size="13.5" font-weight="800"><tspan fill="#800000">U1  </tspan>ESP32-S3-N16R8 (16MB / 8MB PSRAM)</text>
+
+    <!-- Top Pins inside U1 -->
+    <text x="1070" y="468" text-anchor="middle" fill="#7e22ce" font-size="11.5" font-weight="800">3V3</text>
+    <text x="1140" y="468" text-anchor="middle" fill="#d95300" font-size="11.5" font-weight="800">5V / VIN</text>
+    <text x="1250" y="468" text-anchor="middle" fill="#475569" font-size="11">EN (Pull-up)</text>
+    <text x="1365" y="468" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="700">USB (⚠ Ngắt 5V ngoài)</text>
+    <line x1="1005" y1="478" x2="1425" y2="478" stroke="#d4c788" stroke-width="1.2"/>
+
+    <!-- Center Label inside IC -->
+    <rect x="1148" y="510" width="134" height="655" fill="#fffdf0" stroke="#d4c788" stroke-dasharray="4,3"/>
+    <text x="1215" y="555" text-anchor="middle" fill="#000080" font-size="13" font-weight="800">DUAL-CORE</text>
+    <text x="1215" y="575" text-anchor="middle" fill="#000080" font-size="12" font-weight="700">Xtensa LX7</text>
+    <line x1="1160" y1="590" x2="1270" y2="590" stroke="#cbd5e1"/>
+    <text x="1215" y="620" text-anchor="middle" fill="#800000" font-size="11.5" font-weight="700">CORE 1 (Main)</text>
+    <text x="1215" y="640" text-anchor="middle" fill="#334155" font-size="10.5">• Switch ADC 40ms</text>
+    <text x="1215" y="658" text-anchor="middle" fill="#334155" font-size="10.5">• Limit TOP/BOT</text>
+    <text x="1215" y="676" text-anchor="middle" fill="#334155" font-size="10.5">• BTS7960 PWM 180</text>
+    <text x="1215" y="694" text-anchor="middle" fill="#334155" font-size="10.5">• Deadtime 150ms</text>
+    <text x="1215" y="712" text-anchor="middle" fill="#334155" font-size="10.5">• Timeout 8000ms</text>
+    <text x="1215" y="732" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="700">• Anti-Pinch +20mV</text>
+    <text x="1215" y="748" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="700">  Reverse 1000ms</text>
+    <text x="1215" y="768" text-anchor="middle" fill="#334155" font-size="10.5">• NVS: "fordwin"</text>
+    <text x="1215" y="786" text-anchor="middle" fill="#334155" font-size="10.5">• CAL &amp; Timing</text>
+    <text x="1215" y="804" text-anchor="middle" fill="#334155" font-size="10.5">• WebServer :80</text>
+
+    <line x1="1160" y1="830" x2="1270" y2="830" stroke="#cbd5e1"/>
+    <text x="1215" y="858" text-anchor="middle" fill="#0e7490" font-size="11.5" font-weight="700">CORE 0 (Tasks)</text>
+    <text x="1215" y="878" text-anchor="middle" fill="#155e75" font-size="10.5">• VoiceTaskCore0</text>
+    <text x="1215" y="896" text-anchor="middle" fill="#155e75" font-size="10.5">• 96KB PSRAM Buf</text>
+    <text x="1215" y="914" text-anchor="middle" fill="#155e75" font-size="10.5">• 16kHz 3s PTT</text>
+    <text x="1215" y="932" text-anchor="middle" fill="#155e75" font-size="10.5">• DC-Blocker + VAD</text>
+    <text x="1215" y="950" text-anchor="middle" fill="#155e75" font-size="10.5">• POST /recognize</text>
+    <text x="1215" y="970" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">• SpeakerTask I2S</text>
+    <text x="1215" y="986" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">  (Voice-Only 75%)</text>
+
+    <line x1="1160" y1="1015" x2="1270" y2="1015" stroke="#cbd5e1"/>
+    <text x="1215" y="1042" text-anchor="middle" fill="#4f46e5" font-size="11" font-weight="700">WIFI_AP_STA</text>
+    <text x="1215" y="1060" text-anchor="middle" fill="#475569" font-size="10">AP: 192.168.4.1</text>
+    <text x="1215" y="1076" text-anchor="middle" fill="#475569" font-size="10">STA: 172.20.10.3</text>
+    <text x="1215" y="1096" text-anchor="middle" fill="#475569" font-size="10">Unused GPIOs:</text>
+    <text x="1215" y="1112" text-anchor="middle" fill="#64748b" font-size="9.5">GPIO3,11..13,19,20</text>
+    <text x="1215" y="1126" text-anchor="middle" fill="#64748b" font-size="9.5">(NC / Reserved)</text>
+
+    <!-- LEFT PIN LABELS ON U1 -->
+    <g font-size="12" font-weight="700" fill="#800000" text-anchor="start">
+      <text x="1000" y="520">GPIO1 / SWITCH_ADC</text>
+      <text x="1000" y="680">GPIO8 / LIMIT_TOP</text>
+      <text x="1000" y="815">GPIO9 / LIMIT_BOT</text>
+      <text x="1000" y="950">GPIO2 / VOICE_PTT</text>
+      <text x="1000" y="1105">GPIO14 / I2S_SCK</text>
+      <text x="1000" y="1155">GPIO15 / I2S_WS</text>
+      <text x="1000" y="1205">GPIO16 / I2S_DIN</text>
+    </g>
+
+    <!-- RIGHT PIN LABELS ON U1 -->
+    <g font-size="12" font-weight="700" fill="#800000" text-anchor="end">
+      <text x="1430" y="500">ACS_ADC / GPIO10</text>
+      <text x="1430" y="620">MOT_RPWM / GPIO4</text>
+      <text x="1430" y="670">MOT_LPWM / GPIO5</text>
+      <text x="1430" y="720">MOT_R_EN / GPIO6</text>
+      <text x="1430" y="770">MOT_L_EN / GPIO7</text>
+      <text x="1430" y="1085">SPK_BCLK / GPIO17</text>
+      <text x="1430" y="1140">SPK_LRC / GPIO18</text>
+      <text x="1430" y="1195">SPK_DIN / GPIO21</text>
+    </g>
+
+    <!-- Bottom Pins -->
+    <text x="1140" y="1230" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">GND</text>
+    <text x="1310" y="1230" text-anchor="middle" fill="#4f46e5" font-size="12" font-weight="800">RF_WIFI</text>
+  </g>
+
+  <!-- ==================== LEFT SIDE MODULES & POINT-TO-POINT WIRES ==================== -->
+  <!-- SW2: 4-Mode Analog Switch -->
+  <g>
+    <rect x="205" y="465" width="360" height="140" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="210" y="457" fill="#800000" font-size="14" font-weight="800">SW2</text>
+    <text x="255" y="457" fill="#000080" font-size="13" font-weight="700">4MODE_WINDOW_SWITCH</text>
+    <text x="214" y="495" fill="#7e22ce" font-size="11.5" font-weight="700">1: VREF</text>
+    <text x="214" y="585" fill="#111827" font-size="11.5" font-weight="700">2: GND</text>
+    <text x="556" y="520" text-anchor="end" fill="#800000" font-size="11.5" font-weight="700">3: ADC_SIG</text>
+    <!-- Internal multi-level switch schematic illustration -->
+    <rect x="285" y="485" width="185" height="108" fill="#fffdf0" stroke="#d4c788"/>
+    <text x="377" y="503" text-anchor="middle" fill="#000080" font-size="11" font-weight="700">Thang điện áp 4 nấc:</text>
+    <text x="293" y="520" fill="#334155" font-size="10.5">• REL: ≥2850mV  • UP: 2250-2800</text>
+    <text x="293" y="537" fill="#334155" font-size="10.5">• A_UP: 1400-2050 • DN: 550-1150</text>
+    <text x="293" y="554" fill="#334155" font-size="10.5">• A_DN: ≤280mV</text>
+    <text x="293" y="572" fill="#64748b" font-size="10">(Cụm cầu trở theo xe Territory)</text>
+    <text x="293" y="587" fill="#b45309" font-size="10" font-weight="700">CAL: A_DN 2s → REL → A_UP 2s</text>
+  </g>
+  <line x1="565" y1="515" x2="990" y2="515" stroke="#007700" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+  <text x="777" y="506" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO1_SWITCH_ADC (4-sample avg, 40ms debounce)</text>
+
+  <!-- SW3: LIMIT_TOP (NC) -->
+  <g>
+    <rect x="205" y="635" width="360" height="100" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="210" y="627" fill="#800000" font-size="14" font-weight="800">SW3</text>
+    <text x="255" y="627" fill="#000080" font-size="13" font-weight="700">LIMIT_TOP (NC_SWITCH)</text>
+    <text x="214" y="680" fill="#111827" font-size="11.5" font-weight="700">1: COM</text>
+    <text x="556" y="680" text-anchor="end" fill="#800000" font-size="11.5" font-weight="700">2: NC_OUT</text>
+    <!-- NC Switch Symbol -->
+    <line x1="275" y1="675" x2="345" y2="675" stroke="#800000" stroke-width="2"/>
+    <circle cx="348" cy="675" r="3.5" fill="#800000"/>
+    <line x1="348" y1="675" x2="422" y2="669" stroke="#800000" stroke-width="3"/>
+    <circle cx="425" cy="675" r="3.5" fill="#800000"/>
+    <line x1="425" y1="675" x2="485" y2="675" stroke="#800000" stroke-width="2"/>
+    <text x="385" y="703" text-anchor="middle" fill="#000080" font-size="11" font-weight="700">NC: Bình thường LOW • Chạm đỉnh HIGH</text>
+    <text x="385" y="720" text-anchor="middle" fill="#475569" font-size="10.5">(Dùng nội trở INPUT_PULLUP trên GPIO8)</text>
+  </g>
+  <line x1="565" y1="675" x2="990" y2="675" stroke="#007700" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+  <text x="777" y="666" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO8_LIMIT_TOP</text>
+
+  <!-- SW4: LIMIT_BOTTOM (NC) -->
+  <g>
+    <rect x="205" y="770" width="360" height="100" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="210" y="762" fill="#800000" font-size="14" font-weight="800">SW4</text>
+    <text x="255" y="762" fill="#000080" font-size="13" font-weight="700">LIMIT_BOTTOM (NC_SWITCH)</text>
+    <text x="214" y="815" fill="#111827" font-size="11.5" font-weight="700">1: COM</text>
+    <text x="556" y="815" text-anchor="end" fill="#800000" font-size="11.5" font-weight="700">2: NC_OUT</text>
+    <line x1="275" y1="810" x2="345" y2="810" stroke="#800000" stroke-width="2"/>
+    <circle cx="348" cy="810" r="3.5" fill="#800000"/>
+    <line x1="348" y1="810" x2="422" y2="804" stroke="#800000" stroke-width="3"/>
+    <circle cx="425" cy="810" r="3.5" fill="#800000"/>
+    <line x1="425" y1="810" x2="485" y2="810" stroke="#800000" stroke-width="2"/>
+    <text x="385" y="838" text-anchor="middle" fill="#000080" font-size="11" font-weight="700">NC: Bình thường LOW • Chạm đáy HIGH</text>
+    <text x="385" y="855" text-anchor="middle" fill="#475569" font-size="10.5">(Dùng nội trở INPUT_PULLUP trên GPIO9)</text>
+  </g>
+  <line x1="565" y1="810" x2="990" y2="810" stroke="#007700" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+  <text x="777" y="801" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO9_LIMIT_BOTTOM</text>
+
+  <!-- SW5: VOICE PTT (NO) -->
+  <g>
+    <rect x="205" y="905" width="360" height="100" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="210" y="897" fill="#800000" font-size="14" font-weight="800">SW5</text>
+    <text x="255" y="897" fill="#000080" font-size="13" font-weight="700">VOICE_PTT_BTN (NO_PUSH)</text>
+    <text x="214" y="950" fill="#111827" font-size="11.5" font-weight="700">1: GND</text>
+    <text x="556" y="950" text-anchor="end" fill="#800000" font-size="11.5" font-weight="700">2: PTT_SIG</text>
+    <line x1="275" y1="945" x2="345" y2="945" stroke="#800000" stroke-width="2"/>
+    <circle cx="348" cy="945" r="3.5" fill="none" stroke="#800000" stroke-width="2"/>
+    <line x1="348" y1="934" x2="425" y2="934" stroke="#800000" stroke-width="3"/>
+    <line x1="386" y1="934" x2="386" y2="922" stroke="#800000" stroke-width="2.5"/>
+    <circle cx="425" cy="945" r="3.5" fill="none" stroke="#800000" stroke-width="2"/>
+    <line x1="428" y1="945" x2="485" y2="945" stroke="#800000" stroke-width="2"/>
+    <text x="385" y="974" text-anchor="middle" fill="#000080" font-size="11" font-weight="700">NO: Nhấn kéo LOW (debounce 50ms)</text>
+    <text x="385" y="991" text-anchor="middle" fill="#475569" font-size="10.5">(INPUT_PULLUP GPIO2 • Ngắt loa &amp; thu 3s)</text>
+  </g>
+  <line x1="565" y1="945" x2="990" y2="945" stroke="#007700" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+  <text x="777" y="936" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO2_VOICE_PTT</text>
+
+  <!-- U5: INMP441 I2S Digital Microphone (6 Physical Pins) -->
+  <g>
+    <rect x="205" y="1055" width="360" height="260" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="210" y="1047" fill="#800000" font-size="14" font-weight="800">U5</text>
+    <text x="242" y="1047" fill="#000080" font-size="13" font-weight="700">INMP441_I2S_MIC (3.3V)</text>
+    <!-- Left pins -->
+    <text x="214" y="1160" fill="#7e22ce" font-size="12" font-weight="700">1: VDD (3.3V)</text>
+    <text x="214" y="1220" fill="#111827" font-size="12" font-weight="700">2: GND</text>
+    <text x="214" y="1280" fill="#111827" font-size="12" font-weight="700">3: L/R (Left=GND)</text>
+    <!-- Right pins -->
+    <text x="556" y="1105" text-anchor="end" fill="#800000" font-size="12" font-weight="700">SCK (BCLK) :5</text>
+    <text x="556" y="1155" text-anchor="end" fill="#800000" font-size="12" font-weight="700">WS (LRC) :4</text>
+    <text x="556" y="1205" text-anchor="end" fill="#800000" font-size="12" font-weight="700">SD (DOUT) :6</text>
+    <line x1="365" y1="1075" x2="365" y2="1295" stroke="#d4c788" stroke-dasharray="3,3"/>
+    <text x="460" y="1250" text-anchor="middle" fill="#000080" font-size="11" font-weight="700">I2S_MODE_STD</text>
+    <text x="460" y="1268" text-anchor="middle" fill="#475569" font-size="10.5">16kHz • 32-bit Mono</text>
+    <text x="460" y="1286" text-anchor="middle" fill="#475569" font-size="10.5">Slot Left (L/R→GND)</text>
+  </g>
+  <line x1="990" y1="1100" x2="565" y2="1100" stroke="#007700" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+  <text x="777" y="1091" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO14_MIC_SCK (BCLK)</text>
+  <line x1="990" y1="1150" x2="565" y2="1150" stroke="#007700" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+  <text x="777" y="1141" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO15_MIC_WS</text>
+  <line x1="565" y1="1200" x2="990" y2="1200" stroke="#007700" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+  <text x="777" y="1191" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO16_MIC_SD</text>
+
+  <!-- ==================== RIGHT SIDE MODULES & POINT-TO-POINT WIRES ==================== -->
+  <!-- U4: BTS7960 / IBT-2 H-Bridge Module (All 8 Header Pins + 4 Screw Terminals) -->
+  <g>
+    <rect x="1680" y="560" width="380" height="325" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="1685" y="552" fill="#800000" font-size="14" font-weight="800">U4</text>
+    <text x="1718" y="552" fill="#000080" font-size="13" font-weight="700">BTS7960_IBT2_DRIVER (43A)</text>
+
+    <!-- Top Power Terminals -->
+    <text x="1936" y="578" text-anchor="middle" fill="#cc0000" font-size="11.5" font-weight="800">B+ (12V)</text>
+    <text x="2020" y="578" text-anchor="middle" fill="#d95300" font-size="11" font-weight="800">7: VCC(5V)</text>
+
+    <!-- Left 8-pin Control Header -->
+    <g font-size="12" font-weight="700" fill="#800000">
+      <text x="1690" y="620">1: RPWM</text>
+      <text x="1690" y="670">2: LPWM</text>
+      <text x="1690" y="720">3: R_EN</text>
+      <text x="1690" y="770">4: L_EN</text>
+      <text x="1690" y="815" fill="#64748b">5: R_IS</text>
+      <text x="1690" y="850" fill="#64748b">6: L_IS</text>
+    </g>
+    <!-- NC stubs on R_IS / L_IS -->
+    <line x1="1680" y1="810" x2="1658" y2="810" stroke="#64748b" stroke-width="2"/>
+    <text x="1645" y="814" fill="#dc2626" font-size="13" font-weight="800">×</text>
+    <text x="1605" y="814" fill="#64748b" font-size="10.5">NC</text>
+    <line x1="1680" y1="845" x2="1658" y2="845" stroke="#64748b" stroke-width="2"/>
+    <text x="1645" y="849" fill="#dc2626" font-size="13" font-weight="800">×</text>
+    <text x="1605" y="849" fill="#64748b" font-size="10.5">NC</text>
+
+    <!-- Center Divider inside U4 -->
+    <rect x="1775" y="610" width="155" height="225" fill="#fffdf0" stroke="#d4c788"/>
+    <text x="1852" y="635" text-anchor="middle" fill="#000080" font-size="11.5" font-weight="700">H-BRIDGE</text>
+    <text x="1852" y="658" text-anchor="middle" fill="#334155" font-size="10.5">UP: RPWM=180</text>
+    <text x="1852" y="674" text-anchor="middle" fill="#334155" font-size="10.5">LPWM = 0</text>
+    <text x="1852" y="698" text-anchor="middle" fill="#334155" font-size="10.5">DOWN: LPWM=180</text>
+    <text x="1852" y="714" text-anchor="middle" fill="#334155" font-size="10.5">RPWM = 0</text>
+    <text x="1852" y="738" text-anchor="middle" fill="#334155" font-size="10.5">R_EN = L_EN = 1</text>
+    <text x="1852" y="762" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="700">Deadtime 150ms</text>
+    <text x="1852" y="782" text-anchor="middle" fill="#64748b" font-size="10">IS pins không dùng</text>
+    <text x="1852" y="798" text-anchor="middle" fill="#64748b" font-size="10">(đo dòng từ ACS712)</text>
+
+    <!-- Right Motor Terminals -->
+    <text x="2050" y="650" text-anchor="end" fill="#800000" font-size="13" font-weight="800">M+ (OUT_A)</text>
+    <text x="2050" y="740" text-anchor="end" fill="#800000" font-size="13" font-weight="800">M- (OUT_B)</text>
+
+    <!-- Bottom GND Terminals -->
+    <text x="1940" y="875" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">B- (GND)</text>
+    <text x="2020" y="875" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">8: GND</text>
+  </g>
+  <!-- Wires U1 -> U4 -->
+  <g stroke="#007700" stroke-width="2.5" marker-end="url(#arr-sig)">
+    <line x1="1440" y1="615" x2="1680" y2="615"/>
+    <line x1="1440" y1="665" x2="1680" y2="665"/>
+    <line x1="1440" y1="715" x2="1680" y2="715"/>
+    <line x1="1440" y1="765" x2="1680" y2="765"/>
+  </g>
+  <text x="1560" y="606" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO4_RPWM</text>
+  <text x="1560" y="656" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO5_LPWM</text>
+  <text x="1560" y="706" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO6_R_EN</text>
+  <text x="1560" y="756" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO7_L_EN</text>
+
+  <!-- M1: Window Motor 12V -->
+  <g>
+    <rect x="2170" y="585" width="215" height="205" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="2175" y="577" fill="#800000" font-size="14" font-weight="800">M1</text>
+    <text x="2208" y="577" fill="#000080" font-size="13" font-weight="700">WINDOW_MOTOR_12V</text>
+    <text x="2178" y="650" fill="#800000" font-size="12" font-weight="700">1: M+</text>
+    <text x="2178" y="740" fill="#800000" font-size="12" font-weight="700">2: M-</text>
+    <circle cx="2295" cy="690" r="38" fill="#fffdf0" stroke="#800000" stroke-width="2.5"/>
+    <text x="2295" y="698" text-anchor="middle" fill="#800000" font-size="26" font-weight="800">M</text>
+    <text x="2277" y="758" text-anchor="middle" fill="#000080" font-size="11" font-weight="700">DC 12V Reversible</text>
+    <text x="2277" y="775" text-anchor="middle" fill="#475569" font-size="10.5">Kính ghế phụ Territory</text>
+  </g>
+  <line x1="2060" y1="645" x2="2170" y2="645" stroke="#cc0000" stroke-width="4" marker-end="url(#arr-12v)"/>
+  <line x1="2060" y1="735" x2="2170" y2="735" stroke="#cc0000" stroke-width="4" marker-end="url(#arr-12v)"/>
+  <text x="2115" y="635" text-anchor="middle" fill="#990000" font-size="11.5" font-weight="700">M+</text>
+  <text x="2115" y="725" text-anchor="middle" fill="#990000" font-size="11.5" font-weight="700">M-</text>
+
+  <!-- U6: MAX98357A I2S Amplifier Module (All 7 Pins + 2 Speaker Outs) -->
+  <g>
+    <rect x="1680" y="1020" width="380" height="290" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="1685" y="1012" fill="#800000" font-size="14" font-weight="800">U6</text>
+    <text x="1718" y="1012" fill="#000080" font-size="13" font-weight="700">MAX98357A_I2S_AMP</text>
+
+    <g font-size="12" font-weight="700" fill="#800000">
+      <text x="1690" y="1085">5: BCLK</text>
+      <text x="1690" y="1140">6: LRC</text>
+      <text x="1690" y="1195">7: DIN</text>
+      <text x="1690" y="1245" fill="#64748b">3: SD</text>
+      <text x="1690" y="1280" fill="#64748b">4: GAIN</text>
+    </g>
+    <!-- NC stubs for SD and GAIN -->
+    <line x1="1680" y1="1240" x2="1658" y2="1240" stroke="#64748b" stroke-width="2"/>
+    <text x="1645" y="1244" fill="#dc2626" font-size="13" font-weight="800">×</text>
+    <text x="1555" y="1244" fill="#64748b" font-size="10.5">Mặc định board</text>
+    <line x1="1680" y1="1275" x2="1658" y2="1275" stroke="#64748b" stroke-width="2"/>
+    <text x="1645" y="1279" fill="#dc2626" font-size="13" font-weight="800">×</text>
+    <text x="1555" y="1279" fill="#64748b" font-size="10.5">Mặc định board</text>
+
+    <!-- Center info inside U6 -->
+    <rect x="1780" y="1055" width="160" height="190" fill="#fffdf0" stroke="#d4c788"/>
+    <text x="1860" y="1082" text-anchor="middle" fill="#000080" font-size="11.5" font-weight="700">CLASS-D I2S AMP</text>
+    <text x="1860" y="1105" text-anchor="middle" fill="#334155" font-size="10.5">16kHz • 16-bit Stereo</text>
+    <text x="1860" y="1123" text-anchor="middle" fill="#334155" font-size="10.5">Mono duplicated L=R</text>
+    <text x="1860" y="1143" text-anchor="middle" fill="#334155" font-size="10.5">Volume = 0.75f</text>
+    <text x="1860" y="1163" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">Voice-Only Feedback</text>
+    <text x="1860" y="1183" text-anchor="middle" fill="#475569" font-size="10">Phát sau khi motor</text>
+    <text x="1860" y="1198" text-anchor="middle" fill="#475569" font-size="10">dừng hoàn toàn</text>
+    <text x="1860" y="1220" text-anchor="middle" fill="#475569" font-size="10">Ngắt khi nhấn PTT</text>
+
+    <!-- Right Speaker Outs -->
+    <text x="2050" y="1105" text-anchor="end" fill="#800000" font-size="12.5" font-weight="800">SPK+ (8)</text>
+    <text x="2050" y="1190" text-anchor="end" fill="#800000" font-size="12.5" font-weight="800">SPK- (9)</text>
+
+    <!-- Bottom Power Pins -->
+    <text x="1850" y="1300" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">2: GND</text>
+    <text x="1980" y="1300" text-anchor="middle" fill="#d95300" font-size="12" font-weight="800">1: VIN (5V)</text>
+  </g>
+  <!-- Wires U1 -> U6 -->
+  <g stroke="#007700" stroke-width="2.5" marker-end="url(#arr-sig)">
+    <line x1="1440" y1="1080" x2="1680" y2="1080"/>
+    <line x1="1440" y1="1135" x2="1680" y2="1135"/>
+    <line x1="1440" y1="1190" x2="1680" y2="1190"/>
+  </g>
+  <text x="1560" y="1071" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO17_SPK_BCLK</text>
+  <text x="1560" y="1126" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO18_SPK_LRC</text>
+  <text x="1560" y="1181" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">NET: GPIO21_SPK_DIN</text>
+
+  <!-- LS1: Speaker 4 Ohm 3W -->
+  <g>
+    <rect x="2170" y="1045" width="215" height="195" fill="#ffffcc" stroke="#800000" stroke-width="2.2"/>
+    <text x="2175" y="1037" fill="#800000" font-size="14" font-weight="800">LS1</text>
+    <text x="2212" y="1037" fill="#000080" font-size="13" font-weight="700">SPEAKER_4R_3W</text>
+    <text x="2178" y="1105" fill="#800000" font-size="12" font-weight="700">1: (+)</text>
+    <text x="2178" y="1190" fill="#800000" font-size="12" font-weight="700">2: (-)</text>
+    <!-- Speaker symbol -->
+    <rect x="2255" y="1120" width="24" height="45" fill="#fffdf0" stroke="#800000" stroke-width="2.2"/>
+    <polygon points="2279,1120 2314,1095 2314,1190 2279,1165" fill="#fffdf0" stroke="#800000" stroke-width="2.2"/>
+    <path d="M 2326 1125 Q 2340 1142 2326 1160" fill="none" stroke="#800000" stroke-width="2.2"/>
+    <path d="M 2337 1112 Q 2356 1142 2337 1172" fill="none" stroke="#800000" stroke-width="2.2"/>
+    <text x="2277" y="1218" text-anchor="middle" fill="#000080" font-size="11.5" font-weight="700">Loa 4Ω - 3W</text>
+    <text x="2277" y="1233" text-anchor="middle" fill="#475569" font-size="10">Phản hồi giọng nói</text>
+  </g>
+  <line x1="2060" y1="1100" x2="2170" y2="1100" stroke="#007700" stroke-width="3.2" marker-end="url(#arr-sig)"/>
+  <line x1="2060" y1="1185" x2="2170" y2="1185" stroke="#007700" stroke-width="3.2" marker-end="url(#arr-sig)"/>
+  <text x="2115" y="1091" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">SPK+</text>
+  <text x="2115" y="1176" text-anchor="middle" fill="#006600" font-size="11.5" font-weight="700">SPK-</text>
+
+  <!-- ==================== WI-FI / FLASK SERVER BLOCK (BETWEEN U1 & BOTTOM GND BUS) ==================== -->
+  <line x1="1310" y1="1240" x2="1310" y2="1285" stroke="#4f46e5" stroke-width="2.8" stroke-dasharray="5,3"/>
+  <g>
+    <rect x="1180" y="1285" width="380" height="165" fill="#eef2ff" stroke="#312e81" stroke-width="2"/>
+    <text x="1370" y="1306" text-anchor="middle" fill="#312e81" font-size="12.5" font-weight="800">NET_WIFI: AP+STA &amp; FLASK VOICE SERVER</text>
+    <line x1="1190" y1="1314" x2="1550" y2="1314" stroke="#a5b4fc"/>
+    <text x="1192" y="1332" fill="#1e1b4b" font-size="11">• SoftAP: <tspan font-weight="700">FORD-WINDOW-DEBUG</tspan> (http://192.168.4.1)</text>
+    <text x="1192" y="1350" fill="#1e1b4b" font-size="11">• STA Hotspot: Static IP <tspan font-weight="700">172.20.10.3/28</tspan> (GW .1)</text>
+    <text x="1192" y="1368" fill="#1e1b4b" font-size="11">• Flask Server: <tspan font-weight="700">http://172.20.10.2:5000</tspan></text>
+    <text x="1192" y="1386" fill="#3730a3" font-size="11">  GET /ping → PONG | POST /recognize (96KB PCM16)</text>
+    <text x="1192" y="1404" fill="#1e1b4b" font-size="11">• Google STT (vi-VN) + NLP Matcher → 8 lệnh kính</text>
+    <text x="1192" y="1422" fill="#475569" font-size="10.5">• Web Dashboard :80 (CAL, Timing, Voice, Speaker Test)</text>
+    <text x="1192" y="1439" fill="#b45309" font-size="10.5" font-weight="700">• Lưu ý: Khóa lệnh nâng kính nếu chưa CAL Baseline</text>
+  </g>
+
+  <!-- ==================== BOTTOM SECTION: NETLIST TABLE + PROTEUS TITLE BLOCK ==================== -->
+  <!-- Bottom Left: Pin-to-Pin Netlist & Wiring Verification Table -->
+  <g>
+    <rect x="64" y="1520" width="1845" height="148" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="64" y="1520" width="1845" height="24" fill="#1e293b"/>
+    <text x="76" y="1537" fill="#ffffff" font-size="12" font-weight="800">BẢNG ĐẤU DÂY CHI TIẾT TỪNG ĐƯỜNG (NETLIST SUMMARY — ĐỐI CHIẾU CONFIG.H &amp; PHẦN CỨNG THỰC TẾ)</text>
+    <g font-size="11" fill="#0f172a">
+      <text x="76" y="1562"><tspan font-weight="800" fill="#990000">+12V_BAT</tspan>: B1(+) → SW1(1) | <tspan font-weight="800" fill="#990000">+12V_SW</tspan>: SW1(2) → MOD1(IN+) &amp; U3(IP+)</text>
+      <text x="76" y="1581"><tspan font-weight="800" fill="#990000">+12V_MOT</tspan>: U3(IP-) → U4(B+) | <tspan font-weight="800" fill="#990000">M+/M-</tspan>: U4(M+, M-) → M1(1, 2)</text>
+      <text x="76" y="1600"><tspan font-weight="800" fill="#b43d00">+5V_LOGIC</tspan>: MOD1(OUT+) → U1(5V), U3(VCC), U4(VCC), U6(VIN)</text>
+      <text x="76" y="1619"><tspan font-weight="800" fill="#6b21a8">+3V3_ESP32</tspan>: U1(3V3) → U5(VDD) &amp; SW2(VREF)</text>
+      <text x="76" y="1638"><tspan font-weight="800" fill="#111827">GND_BUS</tspan>: B1(-), MOD1(IN-/OUT-), U3(GND), R2, U1(GND), U4(B-/GND), SW2..5, U5(GND,L/R), U6(GND)</text>
+      <text x="76" y="1657"><tspan font-weight="800" fill="#b45309">CẦN XÁC NHẬN THÊM</tspan>: Trị số R1/R2 chia áp GPIO10, cầu trở SW2 GPIO1, mã ACS712 (5A/20A/30A), cầu chì/E-stop 12V.</text>
+
+      <line x1="940" y1="1544" x2="940" y2="1668" stroke="#cbd5e1"/>
+      <text x="954" y="1562"><tspan font-weight="800" fill="#006600">GPIO1</tspan> ← SW2(ADC_SIG) : Công tắc 4 nấc</text>
+      <text x="954" y="1581"><tspan font-weight="800" fill="#006600">GPIO2</tspan> ← SW5(PTT_SIG) : Nút giọng nói NO</text>
+      <text x="954" y="1600"><tspan font-weight="800" fill="#006600">GPIO4..7</tspan> → U4(RPWM, LPWM, R_EN, L_EN)</text>
+      <text x="954" y="1619"><tspan font-weight="800" fill="#006600">GPIO8, 9</tspan> ← SW3(NC), SW4(NC) : Limit TOP/BOT</text>
+      <text x="954" y="1638"><tspan font-weight="800" fill="#006600">GPIO10</tspan> ← J_ACS (R1/R2) : Dòng ACS712</text>
+      <text x="954" y="1657"><tspan font-weight="800" fill="#006600">GPIO14..16</tspan> ↔ U5(SCK, WS, SD) : Micro INMP441</text>
+
+      <line x1="1430" y1="1544" x2="1430" y2="1668" stroke="#cbd5e1"/>
+      <text x="1444" y="1562"><tspan font-weight="800" fill="#006600">GPIO17</tspan> → U6(BCLK) : Speaker Clock</text>
+      <text x="1444" y="1581"><tspan font-weight="800" fill="#006600">GPIO18</tspan> → U6(LRC)  : Speaker LR Clock</text>
+      <text x="1444" y="1600"><tspan font-weight="800" fill="#006600">GPIO21</tspan> → U6(DIN)  : Speaker Data</text>
+      <text x="1444" y="1619"><tspan font-weight="800" fill="#006600">SPK+ / -</tspan> → LS1(1, 2) : Loa 4Ω 3W</text>
+      <text x="1444" y="1638"><tspan font-weight="800" fill="#dc2626">KHÔNG NỐI (NC)</tspan>: U4(R_IS, L_IS), U6(SD, GAIN)</text>
+      <text x="1444" y="1657"><tspan font-weight="800" fill="#dc2626">CHÚ Ý</tspan>: Không cấp 5V vào U5(INMP441) hay GPIO</text>
+    </g>
+  </g>
+
+  <!-- Bottom Right: Classic Proteus 8 ISIS Title Block -->
+  <g>
+    <rect x="1926" y="1520" width="618" height="148" fill="#ffffcc" stroke="#1e293b" stroke-width="2"/>
+    <line x1="1926" y1="1566" x2="2544" y2="1566" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="1926" y1="1604" x2="2544" y2="1604" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="1926" y1="1636" x2="2544" y2="1636" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="2260" y1="1566" x2="2260" y2="1668" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="2410" y1="1604" x2="2410" y2="1668" stroke="#1e293b" stroke-width="1.5"/>
+
+    <text x="1936" y="1537" fill="#64748b" font-size="10.5" font-weight="700">TITLE</text>
+    <text x="2235" y="1555" text-anchor="middle" fill="#0f172a" font-size="15.5" font-weight="800">FORD TERRITORY SMART WINDOW — SCHEMATIC</text>
+
+    <text x="1936" y="1581" fill="#64748b" font-size="10">DOCUMENT NO.</text>
+    <text x="1936" y="1597" fill="#000080" font-size="12" font-weight="700">FT-WIN-ESP32S3-SCH-01</text>
+    <text x="2270" y="1581" fill="#64748b" font-size="10">FIRMWARE REF</text>
+    <text x="2270" y="1597" fill="#000080" font-size="12" font-weight="700">main @ eb58bb4 (config.h)</text>
+
+    <text x="1936" y="1618" fill="#64748b" font-size="10">STYLE</text>
+    <text x="1936" y="1631" fill="#0f172a" font-size="11.5" font-weight="700">Proteus 8 ISIS Point-to-Point</text>
+    <text x="2270" y="1618" fill="#64748b" font-size="10">DATE</text>
+    <text x="2270" y="1631" fill="#0f172a" font-size="11.5" font-weight="700">2026-11-28</text>
+    <text x="2420" y="1618" fill="#64748b" font-size="10">REV</text>
+    <text x="2420" y="1631" fill="#800000" font-size="11.5" font-weight="800">v2.0</text>
+
+    <text x="1936" y="1650" fill="#64748b" font-size="10">POWER RAILS</text>
+    <text x="1936" y="1663" fill="#0f172a" font-size="11" font-weight="700">+12V_BAT / +12V_MOT / +5V_LM2596 / +3V3 / GND</text>
+    <text x="2270" y="1650" fill="#64748b" font-size="10">ACTIVE GPIOS</text>
+    <text x="2270" y="1663" fill="#006600" font-size="11" font-weight="700">15 Signal GPIOs</text>
+    <text x="2420" y="1650" fill="#64748b" font-size="10">SHEET</text>
+    <text x="2420" y="1663" fill="#0f172a" font-size="11" font-weight="700">1 OF 1</text>
+  </g>
+</svg>
