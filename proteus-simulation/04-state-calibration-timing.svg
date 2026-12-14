@@ -1,0 +1,354 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 1720" width="2600" height="1720" font-family="Consolas, Segoe UI, Arial, sans-serif">
+  <title>Ford Territory Smart Window - States 6 &amp; 7 (CAL &amp; Timing)</title>
+  <defs>
+    <pattern id="proteus-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.9" fill="#cbd5c0"/>
+    </pattern>
+    <pattern id="proteus-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#e5e8d8" stroke-width="1"/>
+    </pattern>
+    <marker id="arr-sig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#007700"/>
+    </marker>
+    <marker id="arr-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-12v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arr-5v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d95300"/>
+    </marker>
+    <marker id="arr-3v3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7e22ce"/>
+    </marker>
+    <marker id="arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-wifi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+
+  <rect width="2600" height="1720" fill="#fafaf2"/>
+  <rect width="2600" height="1720" fill="url(#proteus-major)"/>
+  <rect width="2600" height="1720" fill="url(#proteus-grid)"/>
+
+  <rect x="18" y="16" width="2564" height="1688" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="42" y="38" width="2516" height="1644" fill="none" stroke="#475569" stroke-width="1.5"/>
+
+  <g fill="#334155" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="252" y="32">1</text><text x="671" y="32">2</text><text x="1090" y="32">3</text>
+    <text x="1509" y="32">4</text><text x="1928" y="32">5</text><text x="2348" y="32">6</text>
+    <text x="252" y="1698">1</text><text x="671" y="1698">2</text><text x="1090" y="1698">3</text>
+    <text x="1509" y="1698">4</text><text x="1928" y="1698">5</text><text x="2348" y="1698">6</text>
+    <text x="30" y="250">A</text><text x="30" y="660">B</text><text x="30" y="1070">C</text><text x="30" y="1480">D</text>
+    <text x="2570" y="250">A</text><text x="2570" y="660">B</text><text x="2570" y="1070">C</text><text x="2570" y="1480">D</text>
+  </g>
+  <g stroke="#64748b" stroke-width="1">
+    <line x1="461" y1="16" x2="461" y2="38"/><line x1="880" y1="16" x2="880" y2="38"/>
+    <line x1="1300" y1="16" x2="1300" y2="38"/><line x1="1719" y1="16" x2="1719" y2="38"/>
+    <line x1="2138" y1="16" x2="2138" y2="38"/>
+    <line x1="461" y1="1682" x2="461" y2="1704"/><line x1="880" y1="1682" x2="880" y2="1704"/>
+    <line x1="1300" y1="1682" x2="1300" y2="1704"/><line x1="1719" y1="1682" x2="1719" y2="1704"/>
+    <line x1="2138" y1="1682" x2="2138" y2="1704"/>
+    <line x1="18" y1="449" x2="42" y2="449"/><line x1="18" y1="860" x2="42" y2="860"/><line x1="18" y1="1271" x2="42" y2="1271"/>
+    <line x1="2558" y1="449" x2="2582" y2="449"/><line x1="2558" y1="860" x2="2582" y2="860"/><line x1="2558" y1="1271" x2="2582" y2="1271"/>
+  </g>
+
+<rect x="60" y="52" width="2480" height="62" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="78" y="78" fill="#ffffff" font-size="17" font-weight="800">TRẠNG THÁI MÔ PHỎNG PROTEUS 8: HIỆU CHUẨN BASELINE (CAL MODE) &amp; ĐO THỜI GIAN HÀNH TRÌNH (TIMING)</text>
+  <text x="78" y="100" fill="#cbd5e1" font-size="11.5">Đồng bộ với calibration.cpp, timing_calibration.cpp, nvs_storage.cpp, config.h — Lưu trữ bền vững vào NVS Flash namespace &#x27;fordwin&#x27;</text>
+  <rect x="2280" y="65" width="242" height="36" rx="6" fill="#d97706"/>
+  <text x="2401" y="88" fill="#ffffff" font-size="12.5" font-weight="800" text-anchor="middle">SHEET 4: CAL &amp; TIMING</text>
+<rect x="60" y="128" width="1220" height="1368" rx="6" fill="#fcfcf6" stroke="#d97706" stroke-width="2"/>
+  <rect x="60" y="128" width="1220" height="36" rx="5" fill="#1e293b"/>
+  <rect x="60" y="154" width="1220" height="10" fill="#1e293b"/>
+  <text x="74" y="152" fill="#ffffff" font-size="13" font-weight="800">TRẠNG THÁI 6 — HIỆU CHUẨN DÒNG NỀN CHỐNG KẸT (CAL BASELINE — calibration.cpp)</text>
+  <rect x="1045" y="134" width="223" height="24" rx="4" fill="#d97706"/>
+  <text x="1156.5" y="150" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">NVS: &#x27;fordwin&#x27; / &#x27;cal_v1&#x27;</text>
+<g>
+    <rect x="80" y="178" width="575" height="106" rx="5" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="92" y="200" fill="#92400e" font-size="11" font-weight="800">CÁCH 1 — TỔ HỢP CÔNG TẮC (Boot / Runtime Gesture):</text>
+    <text x="92" y="222" fill="#0f172a" font-size="10.2" font-weight="600">1. Giữ AUTO DOWN (≤280mV) ≥ 2000ms  (GESTURE_AUTO_DOWN_HOLDING)</text>
+    <text x="92" y="242" fill="#0f172a" font-size="10.2" font-weight="600">2. Thả về RELEASED (≥2850mV) trong ≤ 3000ms (WAIT_RELEASE_1)</text>
+    <text x="92" y="262" fill="#b45309" font-size="10.2" font-weight="800">3. Giữ AUTO UP (1400–2050mV) ≥ 2000ms → KÍCH HOẠT CAL!</text>
+
+    <rect x="670" y="178" width="590" height="106" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="682" y="200" fill="#92400e" font-size="11" font-weight="800">CÁCH 2 — WEB DASHBOARD (Không cần USB / Tổ hợp):</text>
+    <text x="682" y="222" fill="#0f172a" font-size="10.2" font-weight="600">• Bấm nút [⚙️ BẮT ĐẦU HIỆU CHUẨN] → POST /api/cal/start</text>
+    <text x="682" y="242" fill="#0f172a" font-size="10.2" font-weight="600">• Bấm nút [❌ HỦY CAL] → POST /api/cal/abort (Giữ baseline cũ!)</text>
+    <text x="682" y="262" fill="#15803d" font-size="10.2" font-weight="700">• Khóa an toàn: Chỉ khi CAL thành công mới mở khóa AUTO UP &amp; Voice UP</text>
+  </g>
+<rect x="80" y="302" width="282" height="196" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+<rect x="80" y="302" width="282" height="28" rx="4" fill="#1d4ed8"/>
+<text x="90" y="321" fill="#ffffff" font-size="10.8" font-weight="800">1. CAL_GO_DOWN</text>
+<text x="90" y="352" fill="#0f172a" font-size="9.8" font-weight="600">• Thả công tắc về RELEASED</text>
+<text x="90" y="378" fill="#0f172a" font-size="9.8" font-weight="600">• motorRun(false, MODE_CAL_DOWN)</text>
+<text x="90" y="404" fill="#0f172a" font-size="9.8" font-weight="600">• LPWM=180 tự hạ tới LIMIT_BOTTOM</text>
+<text x="90" y="430" fill="#0f172a" font-size="9.8" font-weight="600">• Dừng nếu chạm BOTTOM, bấm UP,</text>
+<text x="90" y="456" fill="#0f172a" font-size="9.8" font-weight="600">  hoặc hết timeout 8000 ms</text>
+<line x1="362" y1="400" x2="378" y2="400" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+<rect x="378" y="302" width="282" height="196" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<rect x="378" y="302" width="282" height="28" rx="4" fill="#d97706"/>
+<text x="388" y="321" fill="#ffffff" font-size="10.8" font-weight="800">2. CAL_WAIT_UP</text>
+<text x="388" y="352" fill="#0f172a" font-size="9.8" font-weight="600">• Kính đang ở đáy BOTTOM</text>
+<text x="388" y="378" fill="#0f172a" font-size="9.8" font-weight="600">• Chờ người dùng giữ UP / AUTO_UP</text>
+<text x="388" y="404" fill="#0f172a" font-size="9.8" font-weight="600">• Nếu bấm DOWN → abortCal()</text>
+<text x="388" y="430" fill="#0f172a" font-size="9.8" font-weight="600">• Đọc dòng nghỉ: calIdleMv</text>
+<text x="388" y="456" fill="#0f172a" font-size="9.8" font-weight="600">  (ví dụ ~1670 mV lúc motor dừng)</text>
+<line x1="660" y1="400" x2="676" y2="400" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+<rect x="676" y="302" width="282" height="196" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<rect x="676" y="302" width="282" height="28" rx="4" fill="#15803d"/>
+<text x="686" y="321" fill="#ffffff" font-size="10.8" font-weight="800">3. CAL_COLLECT_UP</text>
+<text x="686" y="352" fill="#0f172a" font-size="9.8" font-weight="600">• motorRun(true, MODE_CAL_UP)</text>
+<text x="686" y="378" fill="#0f172a" font-size="9.8" font-weight="600">• Bỏ qua 550ms khởi động đầu</text>
+<text x="686" y="404" fill="#0f172a" font-size="9.8" font-weight="600">• Lấy mẫu GPIO10 mỗi 40ms (20..210)</text>
+<text x="686" y="430" fill="#0f172a" font-size="9.8" font-weight="600">• Dừng: LIMIT_TOP | Thả (≥20 mẫu)</text>
+<text x="686" y="456" fill="#0f172a" font-size="9.8" font-weight="600">  | Stall ≥idle+550mV (150ms) | 8s</text>
+<line x1="958" y1="400" x2="974" y2="400" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr-sig)"/>
+<rect x="974" y="302" width="282" height="196" rx="5" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8"/>
+<rect x="974" y="302" width="282" height="28" rx="4" fill="#7e22ce"/>
+<text x="984" y="321" fill="#ffffff" font-size="10.8" font-weight="800">4. computeAndSaveCal()</text>
+<text x="984" y="352" fill="#0f172a" font-size="9.8" font-weight="600">• Bỏ 5 mẫu cuối (nếu n ≥ 25)</text>
+<text x="984" y="378" fill="#0f172a" font-size="9.8" font-weight="600">• Sort &amp; cắt 10% 2 đầu (p10..p90)</text>
+<text x="984" y="404" fill="#0f172a" font-size="9.8" font-weight="600">• Check: base &gt; idle+40mV</text>
+<text x="984" y="430" fill="#0f172a" font-size="9.8" font-weight="600">• Check: p90-p10 ≤ 250mV, &lt;3200mV</text>
+<text x="984" y="456" fill="#0f172a" font-size="9.8" font-weight="600">• Lưu NVS &#x27;cal_v1&#x27; + requireRelease</text>
+<rect x="80" y="516" width="1180" height="316" rx="6" fill="#091410" stroke="#1e293b" stroke-width="2.2"/>
+  <rect x="80" y="516" width="1180" height="26" rx="5" fill="#1e293b"/>
+  <text x="92" y="533" fill="#f8fafc" font-size="11" font-weight="800">OSC_CAL — ĐỒ THỊ HỌC BASELINE &amp; LỌC NHIỄU p10..p90 TRONG PROTEUS</text>
+  <text x="1248" y="533" fill="#4ade80" font-size="9.5" font-weight="700" text-anchor="end">PROTEUS VSM DSO</text>
+  <rect x="94" y="552" width="1152" height="254" fill="#06100c" stroke="#1f4d3a" stroke-width="1.2"/>
+  <line x1="209.2" y1="552" x2="209.2" y2="806" stroke="#123024" stroke-width="1"/>
+  <line x1="324.4" y1="552" x2="324.4" y2="806" stroke="#123024" stroke-width="1"/>
+  <line x1="439.6" y1="552" x2="439.6" y2="806" stroke="#123024" stroke-width="1"/>
+  <line x1="554.8" y1="552" x2="554.8" y2="806" stroke="#123024" stroke-width="1"/>
+  <line x1="670.0" y1="552" x2="670.0" y2="806" stroke="#123024" stroke-width="1"/>
+  <line x1="785.2" y1="552" x2="785.2" y2="806" stroke="#123024" stroke-width="1"/>
+  <line x1="900.4" y1="552" x2="900.4" y2="806" stroke="#123024" stroke-width="1"/>
+  <line x1="1015.6" y1="552" x2="1015.6" y2="806" stroke="#123024" stroke-width="1"/>
+  <line x1="1130.8" y1="552" x2="1130.8" y2="806" stroke="#123024" stroke-width="1"/>
+  <line x1="94" y1="572.0" x2="1246" y2="572.0" stroke="#1f4d3a" stroke-width="1"/>
+  <line x1="94" y1="689.0" x2="1246" y2="689.0" stroke="#1f4d3a" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="163.1" y1="552" x2="163.1" y2="806" stroke="#facc15" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="167.12" y="565" fill="#facc15" font-size="8.8" font-weight="700">UP START</text>
+  <line x1="301.4" y1="552" x2="301.4" y2="806" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="305.36" y="565" fill="#94a3b8" font-size="8.8" font-weight="700">550ms IGNORE END</text>
+  <line x1="969.5" y1="552" x2="969.5" y2="806" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="965.52" y="565" fill="#38bdf8" font-size="8.8" font-weight="700" text-anchor="end">DROP 5</text>
+  <line x1="1027.1" y1="552" x2="1027.1" y2="806" stroke="#f87171" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="1031.1200000000001" y="565" fill="#f87171" font-size="8.8" font-weight="700">STALL +550mV</text>
+  <line x1="1119.3" y1="552" x2="1119.3" y2="806" stroke="#4ade80" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="1123.28" y="565" fill="#4ade80" font-size="8.8" font-weight="700">SAVE NVS</text>
+  <polyline points="94.0,669.7 163.1,669.7 209.2,624.1 301.4,646.0 439.6,643.1 577.8,645.0 716.1,642.1 854.3,644.0 969.5,642.1 1027.1,597.5 1096.2,595.6 1119.3,669.7 1246.0,669.7" fill="none" stroke="#facc15" stroke-width="2.1" stroke-linejoin="round"/>
+  <text x="100" y="585.0" fill="#facc15" font-size="9.4" font-weight="700">CH A: GPIO10 ACS712 mV (CAL_COLLECT_UP)  [Idle 1670mV | Base 1880mV | TopStall ≥2220mV]</text>
+  <polyline points="94.0,790.5 301.4,790.5 301.4,719.2 969.5,719.2 969.5,790.5 1246.0,790.5" fill="none" stroke="#4ade80" stroke-width="2.1" stroke-linejoin="round"/>
+  <text x="100" y="702.0" fill="#4ade80" font-size="9.4" font-weight="700">CH B: Cửa sổ lấy mẫu 40ms (p10..p90 Trimmed Mean)  [n=20..210 mẫu | Cắt 10% biên | Bỏ 5 mẫu cuối]</text>
+  <text x="94" y="824" fill="#94a3b8" font-size="9.8" font-weight="600">Điều kiện đạt: baseline &gt; calIdleMv + 40mV | (p90 - p10) ≤ 250mV | 100 ≤ baseline &amp; baseline+20 &lt; 3200mV</text>
+<g>
+    <rect x="80" y="848" width="1180" height="196" rx="5" fill="#ffffcc" stroke="#800000" stroke-width="2"/>
+    <rect x="80" y="848" width="1180" height="28" rx="4" fill="#800000"/>
+    <text x="94" y="867" fill="#ffffff" font-size="11" font-weight="800">CẤU TRÚC LƯU TRỮ NVS FLASH (nvs_storage.cpp — Namespace: &quot;fordwin&quot;, Key: &quot;cal_v1&quot;)</text>
+    <text x="94" y="898" fill="#000080" font-size="10.8" font-weight="800">struct CalibrationRecord {</text>
+    <text x="114" y="920" fill="#0f172a" font-size="10.5" font-weight="600">uint32_t magic = 0x464F5244 (&#x27;FORD&#x27;);   uint32_t version = 1;           uint32_t idleMv = 1670;</text>
+    <text x="114" y="942" fill="#0f172a" font-size="10.5" font-weight="600">uint32_t baselineMv = 1880;             uint32_t marginMvAtSave = 20;   uint32_t p10Mv / p90Mv;</text>
+    <text x="114" y="964" fill="#0f172a" font-size="10.5" font-weight="600">uint32_t samples = 95;                  uint32_t checksum = FNV-1a(bytes[0..offsetof(checksum)]);</text>
+    <text x="94" y="986" fill="#b45309" font-size="10.5" font-weight="700">} // Khi thoát CAL: requireReleaseForNormal = true (bắt buộc thả công tắc về SW_RELEASED trước khi điều khiển NORMAL)</text>
+    <text x="94" y="1010" fill="#dc2626" font-size="10.5" font-weight="700">Nếu CAL thất bại (ít mẫu / nhiễu &gt;250mV / gần idle ≤40mV / bấm DOWN hủy): abortCal() → GIỮ NGUYÊN baseline cũ trong NVS!</text>
+    <text x="94" y="1030" fill="#15803d" font-size="10.2" font-weight="700">Probes: calMode=1 | requireRelease=1 → sau thả nút trở về NORMAL ready.</text>
+  </g>
+<rect x="80" y="1060" width="1180" height="416" rx="5" fill="#0b1220" stroke="#334155" stroke-width="2"/>
+  <rect x="80" y="1060" width="1180" height="24" rx="4" fill="#1e293b"/>
+  <text x="90" y="1076" fill="#e2e8f0" font-size="10.5" font-weight="800">VTERM_CAL — VIRTUAL TERMINAL (QUÁ TRÌNH HIỆU CHUẨN BASELINE)</text>
+  <text x="1250" y="1076" fill="#38bdf8" font-size="9.5" font-weight="700" text-anchor="end">115200 8N1</text>
+  <text x="90" y="1102" fill="#fbbf24" font-size="10" font-weight="600">[60s] [CAL] Buoc 1/3 OK: Da giu AUTO DOWN 2s. Hay THA nut trong 3s.</text>
+  <text x="90" y="1119" fill="#fbbf24" font-size="10" font-weight="600">[61s] [CAL] Buoc 2/3 OK: Da tha nut. Hay giu AUTO UP 2s.</text>
+  <text x="90" y="1136" fill="#4ade80" font-size="10" font-weight="600">[63s] [CAL] KICH HOAT THANH CONG! Tha nut de kinh tu ha xuong BOTTOM.</text>
+  <text x="90" y="1153" fill="#38bdf8" font-size="10" font-weight="600">[64s] [CAL] Auto DOWN in progress. Cho kinh ha toi BOTTOM.</text>
+  <text x="90" y="1170" fill="#38bdf8" font-size="10" font-weight="600">[68s] [CAL] BOTTOM reached. An va giu UP de nang len TOP hoc baseline.</text>
+  <text x="90" y="1187" fill="#e2e8f0" font-size="10" font-weight="600">[70s] [CAL] UP capture START. idle=1670mV | Chay len den TOP.</text>
+  <text x="90" y="1204" fill="#94a3b8" font-size="10" font-weight="600">[71s] [CAL] collected 25 samples | latest 1882mV</text>
+  <text x="90" y="1221" fill="#94a3b8" font-size="10" font-weight="600">[73s] [CAL] collected 75 samples | latest 1878mV</text>
+  <text x="90" y="1238" fill="#4ade80" font-size="10" font-weight="600">[74s] [CAL] TOP reached (Cong tac hanh trinh). Compute &amp; auto SAVE.</text>
+  <text x="90" y="1255" fill="#4ade80" font-size="10" font-weight="600">[74s] [CAL] DATA: idle=1670 BASE=1880mV | p10=1868 p90=1894 | n=95</text>
+  <text x="90" y="1272" fill="#4ade80" font-size="10" font-weight="600">[74s] [CAL] SAVED: BASE=1880mV + MARGIN=20mV =&gt; THRESHOLD=1900mV</text>
+  <text x="90" y="1289" fill="#fbbf24" font-size="10" font-weight="600">[74s] [CAL] EXIT -&gt; NORMAL | SAVED | Tha nut truoc khi dung NORMAL.</text>
+<rect x="1320" y="128" width="1220" height="1368" rx="6" fill="#fcfcf6" stroke="#0891b2" stroke-width="2"/>
+  <rect x="1320" y="128" width="1220" height="36" rx="5" fill="#1e293b"/>
+  <rect x="1320" y="154" width="1220" height="10" fill="#1e293b"/>
+  <text x="1334" y="152" fill="#ffffff" font-size="13" font-weight="800">TRẠNG THÁI 7 — ĐO THỜI GIAN HÀNH TRÌNH (TIMING) &amp; BƯỚC TỶ LỆ (1/2, 1/3, 2/3)</text>
+  <rect x="2305" y="134" width="223" height="24" rx="4" fill="#0891b2"/>
+  <text x="2416.5" y="150" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">NVS: time_up / time_down</text>
+<g>
+    <rect x="1340" y="178" width="1180" height="84" rx="5" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="1354" y="201" fill="#155e75" font-size="11" font-weight="800">KÍCH HOẠT TỪ WEB DASHBOARD (timing_calibration.cpp — Bị khóa nếu đang trong calMode):</text>
+    <text x="1354" y="223" fill="#0f172a" font-size="10.5" font-weight="700">• POST /api/timing/measure_up (startMeasureUp)   |   POST /api/timing/measure_down (startMeasureDown)   |   POST /api/timing/abort</text>
+    <text x="1354" y="245" fill="#0e7490" font-size="10.3" font-weight="600">• Khoảng hợp lệ lưu/đọc NVS: save Accepts 1000..15000ms | loadTravelTimes() chấp nhận 1500..12000ms (Mặc định: UP=5200ms, DOWN=4800ms)</text>
+  </g>
+<g>
+    <rect x="1340" y="276" width="580" height="175" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <rect x="1340" y="276" width="580" height="26" rx="4" fill="#16a34a"/>
+    <text x="1352" y="294" fill="#ffffff" font-size="11" font-weight="800">QUY TRÌNH ĐO CHIỀU NÂNG (measure_up)</text>
+    <text x="1352" y="322" fill="#0f172a" font-size="10.2" font-weight="600">1. MEASURE_UP_PREP_DOWN: Nếu chưa ở BOTTOM → tự hạ đáy</text>
+    <text x="1352" y="346" fill="#0f172a" font-size="10.2" font-weight="600">2. MEASURE_UP_WAIT_REVERSE: Chạm BOTTOM → nghỉ 500 ms ổn định</text>
+    <text x="1352" y="370" fill="#0f172a" font-size="10.2" font-weight="600">3. MEASURE_UP_RUNNING: RPWM=180 chạy từ BOTTOM → TOP</text>
+    <text x="1352" y="394" fill="#15803d" font-size="10.2" font-weight="700">4. Chạm LIMIT_TOP → tính elapsed = millis() - measureStartTimeMs</text>
+    <text x="1352" y="418" fill="#15803d" font-size="10.2" font-weight="700">5. saveTravelTimeUp(elapsed) → NVS &#x27;time_up&#x27; (vd 5200 ms)</text>
+    <text x="1352" y="440" fill="#dc2626" font-size="9.8" font-weight="600">* Timeout MAX_RUN_MS = 8000 ms → abortMeasure()</text>
+
+    <rect x="1940" y="276" width="580" height="175" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+    <rect x="1940" y="276" width="580" height="26" rx="4" fill="#2563eb"/>
+    <text x="1952" y="294" fill="#ffffff" font-size="11" font-weight="800">QUY TRÌNH ĐO CHIỀU HẠ (measure_down)</text>
+    <text x="1952" y="322" fill="#0f172a" font-size="10.2" font-weight="600">1. MEASURE_DOWN_PREP_UP: Nếu chưa ở TOP → tự nâng đỉnh</text>
+    <text x="1952" y="346" fill="#0f172a" font-size="10.2" font-weight="600">2. MEASURE_DOWN_WAIT_REVERSE: Chạm TOP → nghỉ 500 ms ổn định</text>
+    <text x="1952" y="370" fill="#0f172a" font-size="10.2" font-weight="600">3. MEASURE_DOWN_RUNNING: LPWM=180 chạy từ TOP → BOTTOM</text>
+    <text x="1952" y="394" fill="#1d4ed8" font-size="10.2" font-weight="700">4. Chạm LIMIT_BOTTOM → tính elapsed = millis() - measureStartTimeMs</text>
+    <text x="1952" y="418" fill="#1d4ed8" font-size="10.2" font-weight="700">5. saveTravelTimeDown(elapsed) → NVS &#x27;time_down&#x27; (vd 4800 ms)</text>
+    <text x="1952" y="440" fill="#475569" font-size="9.8" font-weight="600">* Không cần cảm biến Encoder rời trên trục motor</text>
+  </g>
+<g>
+    <rect x="1340" y="468" width="1180" height="270" rx="5" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+    <rect x="1340" y="468" width="1180" height="28" rx="4" fill="#0891b2"/>
+    <text x="1354" y="487" fill="#ffffff" font-size="11.2" font-weight="800">MÔ PHỎNG THỰC THI BƯỚC THỜI GIAN TỶ LỆ (MODE_TIMED_STEP — motorRunTimed())</text>
+    <g font-size="10.8" fill="#0f172a">
+      <text x="1356" y="518" font-weight="800" fill="#0e7490">Lệnh Giọng Nói / Yêu Cầu</text>
+      <text x="1610" y="518" font-weight="800" fill="#0e7490">Chiều &amp; Chân PWM</text>
+      <text x="1860" y="518" font-weight="800" fill="#0e7490">Công Thức Thời Gian</text>
+      <text x="2110" y="518" font-weight="800" fill="#0e7490">Mặc Định (NVS)</text>
+      <text x="2280" y="518" font-weight="800" fill="#0e7490">Bảo Vệ Kèm Theo</text>
+      <line x1="1350" y1="526" x2="2505" y2="526" stroke="#bae6fd"/>
+
+      <text x="1356" y="550" font-weight="700">UP_THIRD (Nâng 1/3)</text>
+      <text x="1610" y="550">UP (RPWM=180, EN=1)</text>
+      <text x="1860" y="550">timeUp / 3</text>
+      <text x="2110" y="550" font-weight="700" fill="#15803d">1733 ms (~1.73s)</text>
+      <text x="2280" y="550" fill="#b45309">Limit TOP + Anti-Pinch</text>
+
+      <text x="1356" y="576" font-weight="700">UP_HALF (Nâng 1/2)</text>
+      <text x="1610" y="576">UP (RPWM=180, EN=1)</text>
+      <text x="1860" y="576">timeUp / 2</text>
+      <text x="2110" y="576" font-weight="700" fill="#15803d">2600 ms (~2.60s)</text>
+      <text x="2280" y="576" fill="#b45309">Limit TOP + Anti-Pinch</text>
+
+      <text x="1356" y="602" font-weight="700">UP_TWO_THIRDS (Nâng 2/3)</text>
+      <text x="1610" y="602">UP (RPWM=180, EN=1)</text>
+      <text x="1860" y="602">(timeUp × 2) / 3</text>
+      <text x="2110" y="602" font-weight="700" fill="#15803d">3466 ms (~3.47s)</text>
+      <text x="2280" y="602" fill="#b45309">Limit TOP + Anti-Pinch</text>
+
+      <line x1="1350" y1="614" x2="2505" y2="614" stroke="#e2e8f0"/>
+
+      <text x="1356" y="636" font-weight="700">DOWN_THIRD (Hạ 1/3 / Hé)</text>
+      <text x="1610" y="636">DOWN (LPWM=180, EN=1)</text>
+      <text x="1860" y="636">timeDown / 3</text>
+      <text x="2110" y="636" font-weight="700" fill="#1d4ed8">1600 ms (~1.60s)</text>
+      <text x="2280" y="636" fill="#1d4ed8">Limit BOTTOM</text>
+
+      <text x="1356" y="662" font-weight="700">DOWN_HALF (Hạ 1/2)</text>
+      <text x="1610" y="662">DOWN (LPWM=180, EN=1)</text>
+      <text x="1860" y="662">timeDown / 2</text>
+      <text x="2110" y="662" font-weight="700" fill="#1d4ed8">2400 ms (~2.40s)</text>
+      <text x="2280" y="662" fill="#1d4ed8">Limit BOTTOM</text>
+
+      <text x="1356" y="688" font-weight="700">DOWN_TWO_THIRDS (Hạ 2/3)</text>
+      <text x="1610" y="688">DOWN (LPWM=180, EN=1)</text>
+      <text x="1860" y="688">(timeDown × 2) / 3</text>
+      <text x="2110" y="688" font-weight="700" fill="#1d4ed8">3200 ms (~3.20s)</text>
+      <text x="2280" y="688" fill="#1d4ed8">Limit BOTTOM</text>
+    </g>
+    <text x="1356" y="722" fill="#b45309" font-size="10.3" font-weight="700">⚠ Mọi lệnh UP_HALF / UP_THIRD / UP_TWO_THIRDS đều yêu cầu baselineValid == true; tự ngắt khi hết motorTimedTargetMs hoặc chạm TOP.</text>
+  </g>
+<rect x="1340" y="754" width="1180" height="290" rx="6" fill="#091410" stroke="#1e293b" stroke-width="2.2"/>
+  <rect x="1340" y="754" width="1180" height="26" rx="5" fill="#1e293b"/>
+  <text x="1352" y="771" fill="#f8fafc" font-size="11" font-weight="800">OSC_TIMING — GIẢN ĐỒ ĐO HÀNH TRÌNH TOÀN PHẦN &amp; THỰC THI BƯỚC THỜI GIAN</text>
+  <text x="2508" y="771" fill="#4ade80" font-size="9.5" font-weight="700" text-anchor="end">PROTEUS VSM DSO</text>
+  <rect x="1354" y="790" width="1152" height="228" fill="#06100c" stroke="#1f4d3a" stroke-width="1.2"/>
+  <line x1="1469.2" y1="790" x2="1469.2" y2="1018" stroke="#123024" stroke-width="1"/>
+  <line x1="1584.4" y1="790" x2="1584.4" y2="1018" stroke="#123024" stroke-width="1"/>
+  <line x1="1699.6" y1="790" x2="1699.6" y2="1018" stroke="#123024" stroke-width="1"/>
+  <line x1="1814.8" y1="790" x2="1814.8" y2="1018" stroke="#123024" stroke-width="1"/>
+  <line x1="1930.0" y1="790" x2="1930.0" y2="1018" stroke="#123024" stroke-width="1"/>
+  <line x1="2045.2" y1="790" x2="2045.2" y2="1018" stroke="#123024" stroke-width="1"/>
+  <line x1="2160.4" y1="790" x2="2160.4" y2="1018" stroke="#123024" stroke-width="1"/>
+  <line x1="2275.6" y1="790" x2="2275.6" y2="1018" stroke="#123024" stroke-width="1"/>
+  <line x1="2390.8" y1="790" x2="2390.8" y2="1018" stroke="#123024" stroke-width="1"/>
+  <line x1="1354" y1="810.0" x2="2506" y2="810.0" stroke="#1f4d3a" stroke-width="1"/>
+  <line x1="1354" y1="914.0" x2="2506" y2="914.0" stroke="#1f4d3a" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="1423.1" y1="790" x2="1423.1" y2="1018" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="1427.12" y="803" fill="#38bdf8" font-size="8.8" font-weight="700">PREP_DN</text>
+  <line x1="1676.6" y1="790" x2="1676.6" y2="1018" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="1680.56" y="803" fill="#94a3b8" font-size="8.8" font-weight="700">BOT+500ms</text>
+  <line x1="1768.7" y1="790" x2="1768.7" y2="1018" stroke="#facc15" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="1772.72" y="803" fill="#facc15" font-size="8.8" font-weight="700">TIMER START</text>
+  <line x1="2344.7" y1="790" x2="2344.7" y2="1018" stroke="#4ade80" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="2348.7200000000003" y="803" fill="#4ade80" font-size="8.8" font-weight="700">LIMIT_TOP SAVE</text>
+  <polyline points="1354.0,898.2 1423.1,898.2 1423.1,854.7 1676.6,854.7 1676.6,898.2 1768.7,898.2 1768.7,835.8 2344.7,835.8 2344.7,898.2 2506.0,898.2" fill="none" stroke="#22d3ee" stroke-width="2.1" stroke-linejoin="round"/>
+  <text x="1360" y="823.0" fill="#22d3ee" font-size="9.4" font-weight="700">CH A: MEASURE_UP (PREP_DOWN → 500ms WAIT → RUN UP 5200ms)  [time_up = 5200 ms]</text>
+  <polyline points="1354.0,1002.2 1492.2,1002.2 1492.2,942.3 1907.0,942.3 1907.0,1002.2 1953.0,1002.2 1964.6,966.9 1987.6,991.5 2010.6,966.9 2033.7,1002.2 2506.0,1002.2" fill="none" stroke="#4ade80" stroke-width="2.1" stroke-linejoin="round"/>
+  <text x="1360" y="927.0" fill="#4ade80" font-size="9.4" font-weight="700">CH B: TIMED_STEP (Ví dụ UP_HALF = 2600ms → Auto Stop + Speaker)  [motorTimedTargetMs]</text>
+  <text x="1354" y="1036" fill="#94a3b8" font-size="9.8" font-weight="600">Cập nhật Web Dashboard ở chế độ Adaptive Polling 250ms khi đang đo CAL / Timing / Motor chạy (1000ms khi nghỉ)</text>
+<rect x="1340" y="1060" width="1180" height="416" rx="5" fill="#0b1220" stroke="#334155" stroke-width="2"/>
+  <rect x="1340" y="1060" width="1180" height="24" rx="4" fill="#1e293b"/>
+  <text x="1350" y="1076" fill="#e2e8f0" font-size="10.5" font-weight="800">VTERM_TIMING — VIRTUAL TERMINAL (ĐO HÀNH TRÌNH &amp; BƯỚC TỶ LỆ)</text>
+  <text x="2510" y="1076" fill="#38bdf8" font-size="9.5" font-weight="700" text-anchor="end">115200 8N1</text>
+  <text x="1350" y="1102" fill="#38bdf8" font-size="10" font-weight="600">[80s] [TIMING] BAT DAU DO THOI GIAN NANG KINH (UP)...</text>
+  <text x="1350" y="1119" fill="#38bdf8" font-size="10" font-weight="600">[80s] [TIMING] Kinh chua o day. Dang tu ha xuong BOTTOM de chuan bi...</text>
+  <text x="1350" y="1136" fill="#fbbf24" font-size="10" font-weight="600">[82s] [TIMING] Da cham day BOTTOM! Nghi 0.5s roi tu dong chay UP...</text>
+  <text x="1350" y="1153" fill="#4ade80" font-size="10" font-weight="600">[83s] [TIMING] BAT DAU BAM GIO: Kinh dang chay UP len dinh TOP...</text>
+  <text x="1350" y="1170" fill="#4ade80" font-size="10" font-weight="600">[88s] [TIMING] DO THANH CONG THOI GIAN NANG: 5210 ms (5.21s). Luu NVS!</text>
+  <text x="1350" y="1187" fill="#94a3b8" font-size="10" font-weight="600">--- Thuc thi buoc ty le sau khi da luu time_up = 5210ms ---</text>
+  <text x="1350" y="1204" fill="#38bdf8" font-size="10" font-weight="600">[95s] [VOICE -&gt; MOTOR] NANG 1/2 KINH (2605ms) kich hoat!</text>
+  <text x="1350" y="1221" fill="#4ade80" font-size="10" font-weight="600">[95s] [MOTOR] NANG KINH (UP) started | MODE_TIMED_STEP</text>
+  <text x="1350" y="1238" fill="#4ade80" font-size="10" font-weight="600">[97s] [TIMED STEP] Hoan tat buoc thoi gian (2605ms). DUNG MOTOR.</text>
+  <text x="1350" y="1255" fill="#c084fc" font-size="10" font-weight="600">[97s] [SPEAKER] Hoan tat nang kinh -&gt; Phat tieng: &quot;Da nang kinh&quot;</text>
+  <text x="1350" y="1272" fill="#e2e8f0" font-size="10" font-weight="600">[102s] [WEB] /api/status -&gt; time_up=5210 | time_down=4800 | BASE=1880mV</text>
+<g>
+    <rect x="64" y="1520" width="1845" height="148" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="64" y="1520" width="1845" height="24" fill="#1e293b"/>
+    <text x="76" y="1537" fill="#ffffff" font-size="11.8" font-weight="800">TỔNG HỢP THAM SỐ HIỆU CHUẨN CAL BASELINE &amp; TIMING CALIBRATION (CONFIG.H)</text>
+    <g font-size="11" fill="#0f172a">
+      <text x="76" y="1564"><tspan font-weight="800" fill="#d97706">CAL_BOOT_HOLD_MS</tspan>: 2000 ms | <tspan font-weight="800" fill="#d97706">CAL_BOOT_NEXT_MS</tspan>: 3000 ms</text>
+      <text x="76" y="1584"><tspan font-weight="800" fill="#d97706">CAL_IGNORE_SAMPLE_START_MS</tspan>: 550 ms | <tspan font-weight="800" fill="#d97706">CAL_SAMPLE_INTERVAL_MS</tspan>: 40 ms</text>
+      <text x="76" y="1604"><tspan font-weight="800" fill="#d97706">CAL_MIN_SAMPLES / MAX</tspan>: 20 .. 210 mẫu (bỏ 5 mẫu cuối, cắt 10% biên p10..p90)</text>
+      <text x="76" y="1624"><tspan font-weight="800" fill="#d97706">CAL_MIN_SIGNAL_ABOVE_IDLE_MV</tspan>: 40 mV | <tspan font-weight="800" fill="#d97706">CAL_MAX_P10_P90_SPREAD_MV</tspan>: 250 mV</text>
+      <text x="76" y="1644"><tspan font-weight="800" fill="#d97706">CAL_TOP_STALL_ABOVE_IDLE_MV</tspan>: 550 mV (xác nhận 150 ms) | <tspan font-weight="800" fill="#d97706">CAL_HARD_TIMEOUT</tspan>: 8000 ms</text>
+      <text x="76" y="1662"><tspan font-weight="800" fill="#dc2626">KHÓA AN TOÀN</tspan>: Nếu !baselineValid → chặn SW_AUTO_UP và toàn bộ lệnh nâng giọng nói.</text>
+
+      <line x1="1010" y1="1544" x2="1010" y2="1668" stroke="#cbd5e1"/>
+      <text x="1026" y="1564"><tspan font-weight="800" fill="#0891b2">NVS Keys ('fordwin')</tspan>: cal_v1 (CalibrationRecord), time_up, time_down</text>
+      <text x="1026" y="1584"><tspan font-weight="800" fill="#0891b2">Fallback Timing Mặc Định</tspan>: FULL_TRAVEL_TIME_UP_MS=5200ms | DOWN=4800ms</text>
+      <text x="1026" y="1604"><tspan font-weight="800" fill="#0891b2">Khoảng Timing Hợp Lệ</tspan>: loadTravelTimes() nhận 1500..12000ms (save 1000..15000ms)</text>
+      <text x="1026" y="1624"><tspan font-weight="800" fill="#0891b2">Thời gian nghỉ đảo chiều đo</tspan>: 500 ms tại biên trước khi bấm giờ hành trình chính</text>
+      <text x="1026" y="1644"><tspan font-weight="800" fill="#0891b2">Ưu tiên bảo vệ</tspan>: TIMED_STEP vẫn ngắt ngay bởi LIMIT_TOP/BOTTOM &amp; Anti-Pinch (+20mV)</text>
+      <text x="1026" y="1662"><tspan font-weight="800" fill="#64748b">Lệch dòng tải thực tế</tspan>: Chạy TIMING sau khi nạp baseline mới để đồng bộ thời gian thực.</text>
+    </g>
+  </g>
+<rect x="1926" y="1520" width="618" height="148" fill="#ffffcc" stroke="#1e293b" stroke-width="2"/>
+  <line x1="1926" y1="1566" x2="2544" y2="1566" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="1926" y1="1604" x2="2544" y2="1604" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="1926" y1="1636" x2="2544" y2="1636" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="2260" y1="1566" x2="2260" y2="1668" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="2410" y1="1604" x2="2410" y2="1668" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="1936" y="1537" fill="#64748b" font-size="10.5" font-weight="700">TITLE</text>
+  <text x="2235.0" y="1556" fill="#0f172a" font-size="14.2" font-weight="800" text-anchor="middle">STATES 6 &amp; 7 — CAL BASELINE &amp; TIMING STEPS</text>
+  <text x="1936" y="1581" fill="#64748b" font-size="10">DOCUMENT NO.</text>
+  <text x="1936" y="1597" fill="#000080" font-size="12" font-weight="700">FT-WIN-PROT-SIM-04</text>
+  <text x="2270" y="1581" fill="#64748b" font-size="10">FIRMWARE REF</text>
+  <text x="2270" y="1597" fill="#000080" font-size="11.5" font-weight="700">main @ 83e038d (config.h)</text>
+  <text x="1936" y="1618" fill="#64748b" font-size="10">SOFTWARE / STYLE</text>
+  <text x="1936" y="1631" fill="#0f172a" font-size="11.5" font-weight="700">Proteus 8 Professional ISIS Simulation</text>
+  <text x="2270" y="1618" fill="#64748b" font-size="10">DATE</text>
+  <text x="2270" y="1631" fill="#0f172a" font-size="11.5" font-weight="700">2026-11-29</text>
+  <text x="2420" y="1618" fill="#64748b" font-size="10">REV</text>
+  <text x="2420" y="1631" fill="#800000" font-size="11.5" font-weight="800">v2.1 (SIM)</text>
+  <text x="1936" y="1650" fill="#64748b" font-size="10">POWER RAILS</text>
+  <text x="1936" y="1663" fill="#0f172a" font-size="10.8" font-weight="700">+12V_BAT / -F1 / +12V_MOT / +5V_LM2596 / +3V3</text>
+  <text x="2270" y="1650" fill="#64748b" font-size="10">ACTIVE GPIOS</text>
+  <text x="2270" y="1663" fill="#006600" font-size="11" font-weight="700">15 Signal GPIOs</text>
+  <text x="2420" y="1650" fill="#64748b" font-size="10">SHEET</text>
+  <text x="2420" y="1663" fill="#0f172a" font-size="11" font-weight="700">4 OF 5</text>
+</svg>

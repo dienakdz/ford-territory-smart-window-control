@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461373.470787037
+2461374.7306944444
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461373.470787037
+2461374.7306944444
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-299
+315
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{16AB0D86-1556-43E1-8702-F54DBB419B3C}
+{D42B49C0-A976-4BC2-84A1-C846D5712005}
   9
 $VERSIONGUID
   2
-{DECDE89B-6593-4ABD-A3E1-E8035F94E027}
+{E619E407-A7C4-4F85-8E60-728DE283EF6A}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1373,7 +1373,7 @@ AcDbSymbolTable
   0
 VPORT
   5
-295
+311
 330
 8
 100
@@ -2391,7 +2391,7 @@ BORDER
   6
 CONTINUOUS
 370
-50
+70
 390
 13
 347
@@ -2415,7 +2415,7 @@ GRID_TICK
   6
 CONTINUOUS
 370
-18
+15
 390
 13
 347
@@ -2487,7 +2487,7 @@ WIRES_REG
   6
 CONTINUOUS
 370
-35
+30
 390
 13
 347
@@ -2535,7 +2535,7 @@ WIRES_CTRL
   6
 CONTINUOUS
 370
-25
+20
 390
 13
 347
@@ -2559,7 +2559,7 @@ WIRES_NET
   6
 DASHED_CAD
 370
-20
+18
 390
 13
 347
@@ -3517,7 +3517,7 @@ ACAD
   0
 APPID
   5
-296
+312
 330
 3
 100
@@ -3531,7 +3531,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-297
+313
 330
 3
 100
@@ -5233,7 +5233,7 @@ BLOCK_RECORD
 100
 AcDbSymbolTable
  70
-5
+17
   0
 BLOCK_RECORD
   5
@@ -5326,6 +5326,246 @@ AcDbSymbolTableRecord
 AcDbBlockTableRecord
   2
 _CLOSEDBLANK
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+9A
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_BATTERY
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+A2
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_FUSE
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+A7
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_KEY_SW
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+AF
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_RESISTOR_V
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+B3
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_RESISTOR_H
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+B7
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_TERMINAL
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+BB
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_GND
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+C2
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_0V
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+C7
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_LIMIT_NC
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+D1
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_PUSH_NO
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+DA
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_MOTOR_DC
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+E7
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+IEC_SPEAKER
 340
 0
  70
@@ -5635,6 +5875,1608 @@ AcDbEntity
 100
 AcDbBlockEnd
   0
+BLOCK
+  5
+9B
+330
+9A
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_BATTERY
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_BATTERY
+  1
+
+  0
+LWPOLYLINE
+  5
+9D
+330
+9A
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.7
+ 10
+-4.5
+ 20
+-3.0
+ 10
+-4.5
+ 20
+3.0
+  0
+LINE
+  5
+9E
+330
+9A
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+-1.5
+ 20
+-7.0
+ 30
+0.0
+ 11
+-1.5
+ 21
+7.0
+ 31
+0.0
+  0
+LINE
+  5
+9F
+330
+9A
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+-1.5
+ 20
+0.0
+ 30
+0.0
+ 11
+1.5
+ 21
+0.0
+ 31
+0.0
+  0
+LWPOLYLINE
+  5
+A0
+330
+9A
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.7
+ 10
+1.5
+ 20
+-3.0
+ 10
+1.5
+ 20
+3.0
+  0
+LINE
+  5
+A1
+330
+9A
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+4.5
+ 20
+-7.0
+ 30
+0.0
+ 11
+4.5
+ 21
+7.0
+ 31
+0.0
+  0
+ENDBLK
+  5
+9C
+330
+9A
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A3
+330
+A2
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_FUSE
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_FUSE
+  1
+
+  0
+LWPOLYLINE
+  5
+A5
+330
+A2
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-5.0
+ 20
+-2.0
+ 10
+5.0
+ 20
+-2.0
+ 10
+5.0
+ 20
+2.0
+ 10
+-5.0
+ 20
+2.0
+  0
+LINE
+  5
+A6
+330
+A2
+100
+AcDbEntity
+  8
+WIRES_PWR
+100
+AcDbLine
+ 10
+-5.0
+ 20
+0.0
+ 30
+0.0
+ 11
+5.0
+ 21
+0.0
+ 31
+0.0
+  0
+ENDBLK
+  5
+A4
+330
+A2
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A8
+330
+A7
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_KEY_SW
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_KEY_SW
+  1
+
+  0
+CIRCLE
+  5
+AA
+330
+A7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+0.7
+ 20
+0.0
+ 30
+0.0
+ 40
+0.7
+  0
+LINE
+  5
+AB
+330
+A7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+1.3
+ 20
+0.3
+ 30
+0.0
+ 11
+14.7
+ 21
+5.2
+ 31
+0.0
+  0
+CIRCLE
+  5
+AC
+330
+A7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+15.7
+ 20
+0.0
+ 30
+0.0
+ 40
+0.7
+  0
+LINE
+  5
+AD
+330
+A7
+100
+AcDbEntity
+  8
+WIRES_NET
+100
+AcDbLine
+ 10
+8.2
+ 20
+2.8
+ 30
+0.0
+ 11
+8.2
+ 21
+10.0
+ 31
+0.0
+  0
+LWPOLYLINE
+  5
+AE
+330
+A7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+5
+ 70
+0
+ 10
+4.2
+ 20
+10.0
+ 10
+12.2
+ 20
+10.0
+ 10
+12.2
+ 20
+13.0
+ 10
+4.2
+ 20
+13.0
+ 10
+4.2
+ 20
+10.0
+  0
+ENDBLK
+  5
+A9
+330
+A7
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+B0
+330
+AF
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_RESISTOR_V
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_RESISTOR_V
+  1
+
+  0
+LWPOLYLINE
+  5
+B2
+330
+AF
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-2.0
+ 20
+-5.0
+ 10
+2.0
+ 20
+-5.0
+ 10
+2.0
+ 20
+5.0
+ 10
+-2.0
+ 20
+5.0
+  0
+ENDBLK
+  5
+B1
+330
+AF
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+B4
+330
+B3
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_RESISTOR_H
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_RESISTOR_H
+  1
+
+  0
+LWPOLYLINE
+  5
+B6
+330
+B3
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-5.0
+ 20
+-2.0
+ 10
+5.0
+ 20
+-2.0
+ 10
+5.0
+ 20
+2.0
+ 10
+-5.0
+ 20
+2.0
+  0
+ENDBLK
+  5
+B5
+330
+B3
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+B8
+330
+B7
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_TERMINAL
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_TERMINAL
+  1
+
+  0
+CIRCLE
+  5
+BA
+330
+B7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 40
+1.2
+  0
+ENDBLK
+  5
+B9
+330
+B7
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+BC
+330
+BB
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_GND
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_GND
+  1
+
+  0
+LINE
+  5
+BE
+330
+BB
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 11
+0.0
+ 21
+-2.6
+ 31
+0.0
+  0
+LINE
+  5
+BF
+330
+BB
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+-2.4
+ 20
+-2.6
+ 30
+0.0
+ 11
+2.4
+ 21
+-2.6
+ 31
+0.0
+  0
+LINE
+  5
+C0
+330
+BB
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+-1.6
+ 20
+-3.5
+ 30
+0.0
+ 11
+1.6
+ 21
+-3.5
+ 31
+0.0
+  0
+LINE
+  5
+C1
+330
+BB
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+-0.8
+ 20
+-4.4
+ 30
+0.0
+ 11
+0.8
+ 21
+-4.4
+ 31
+0.0
+  0
+ENDBLK
+  5
+BD
+330
+BB
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+C3
+330
+C2
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_0V
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_0V
+  1
+
+  0
+LINE
+  5
+C5
+330
+C2
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 11
+0.0
+ 21
+-2.2
+ 31
+0.0
+  0
+LWPOLYLINE
+  5
+C6
+330
+C2
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.45
+ 10
+-2.2
+ 20
+-2.2
+ 10
+2.2
+ 20
+-2.2
+  0
+ENDBLK
+  5
+C4
+330
+C2
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+C8
+330
+C7
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_LIMIT_NC
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_LIMIT_NC
+  1
+
+  0
+LINE
+  5
+CA
+330
+C7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 11
+14.0
+ 21
+0.0
+ 31
+0.0
+  0
+CIRCLE
+  5
+CB
+330
+C7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+14.8
+ 20
+0.0
+ 30
+0.0
+ 40
+0.7
+  0
+LINE
+  5
+CC
+330
+C7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+14.8
+ 20
+0.5
+ 30
+0.0
+ 11
+28.0
+ 21
+-0.8
+ 31
+0.0
+  0
+LINE
+  5
+CD
+330
+C7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+28.0
+ 20
+-2.5
+ 30
+0.0
+ 11
+28.0
+ 21
+0.5
+ 31
+0.0
+  0
+CIRCLE
+  5
+CE
+330
+C7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+28.8
+ 20
+0.0
+ 30
+0.0
+ 40
+0.7
+  0
+LINE
+  5
+CF
+330
+C7
+100
+AcDbEntity
+  8
+WIRES_NET
+100
+AcDbLine
+ 10
+21.5
+ 20
+0.0
+ 30
+0.0
+ 11
+21.5
+ 21
+4.2
+ 31
+0.0
+  0
+CIRCLE
+  5
+D0
+330
+C7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+21.5
+ 20
+5.4
+ 30
+0.0
+ 40
+1.2
+  0
+ENDBLK
+  5
+C9
+330
+C7
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+D2
+330
+D1
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_PUSH_NO
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_PUSH_NO
+  1
+
+  0
+LINE
+  5
+D4
+330
+D1
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 11
+14.0
+ 21
+0.0
+ 31
+0.0
+  0
+CIRCLE
+  5
+D5
+330
+D1
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+14.8
+ 20
+0.0
+ 30
+0.0
+ 40
+0.7
+  0
+LINE
+  5
+D6
+330
+D1
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+14.8
+ 20
+2.8
+ 30
+0.0
+ 11
+28.8
+ 21
+2.8
+ 31
+0.0
+  0
+LINE
+  5
+D7
+330
+D1
+100
+AcDbEntity
+  8
+WIRES_NET
+100
+AcDbLine
+ 10
+21.8
+ 20
+2.8
+ 30
+0.0
+ 11
+21.8
+ 21
+6.5
+ 31
+0.0
+  0
+LWPOLYLINE
+  5
+D8
+330
+D1
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+19.3
+ 20
+7.5
+ 10
+19.3
+ 20
+6.5
+ 10
+24.3
+ 20
+6.5
+ 10
+24.3
+ 20
+7.5
+  0
+CIRCLE
+  5
+D9
+330
+D1
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+28.8
+ 20
+0.0
+ 30
+0.0
+ 40
+0.7
+  0
+ENDBLK
+  5
+D3
+330
+D1
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+DB
+330
+DA
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_MOTOR_DC
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_MOTOR_DC
+  1
+
+  0
+LINE
+  5
+DD
+330
+DA
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+-24.0
+ 20
+10.0
+ 30
+0.0
+ 11
+-13.0
+ 21
+10.0
+ 31
+0.0
+  0
+LINE
+  5
+DE
+330
+DA
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+-24.0
+ 20
+-10.0
+ 30
+0.0
+ 11
+-13.0
+ 21
+-10.0
+ 31
+0.0
+  0
+LINE
+  5
+DF
+330
+DA
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+-13.0
+ 20
+10.0
+ 30
+0.0
+ 11
+-8.0
+ 21
+4.0
+ 31
+0.0
+  0
+LINE
+  5
+E0
+330
+DA
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+-13.0
+ 20
+-10.0
+ 30
+0.0
+ 11
+-8.0
+ 21
+-4.0
+ 31
+0.0
+  0
+CIRCLE
+  5
+E1
+330
+DA
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 40
+9.5
+  0
+TEXT
+  5
+E2
+330
+DA
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+0.0
+ 20
+1.8
+ 30
+0.0
+ 40
+5.0
+  1
+M
+  7
+CAD_BOLD
+ 72
+1
+ 11
+0.0
+ 21
+1.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LINE
+  5
+E3
+330
+DA
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+-4.5
+ 20
+-3.5
+ 30
+0.0
+ 11
+4.5
+ 21
+-3.5
+ 31
+0.0
+  0
+LINE
+  5
+E4
+330
+DA
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+-4.5
+ 20
+-5.0
+ 30
+0.0
+ 11
+-2.0
+ 21
+-5.0
+ 31
+0.0
+  0
+LINE
+  5
+E5
+330
+DA
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+-1.0
+ 20
+-5.0
+ 30
+0.0
+ 11
+1.5
+ 21
+-5.0
+ 31
+0.0
+  0
+LINE
+  5
+E6
+330
+DA
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+2.5
+ 20
+-5.0
+ 30
+0.0
+ 11
+4.5
+ 21
+-5.0
+ 31
+0.0
+  0
+ENDBLK
+  5
+DC
+330
+DA
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+E8
+330
+E7
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+IEC_SPEAKER
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+IEC_SPEAKER
+  1
+
+  0
+LWPOLYLINE
+  5
+EA
+330
+E7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.0
+ 20
+-9.0
+ 10
+7.0
+ 20
+-9.0
+ 10
+7.0
+ 20
+9.0
+ 10
+0.0
+ 20
+9.0
+  0
+LWPOLYLINE
+  5
+EB
+330
+E7
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+7.0
+ 20
+-9.0
+ 10
+17.0
+ 20
+-15.0
+ 10
+17.0
+ 20
+15.0
+ 10
+7.0
+ 20
+9.0
+  0
+ENDBLK
+  5
+E9
+330
+E7
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
 ENDSEC
   0
 SECTION
@@ -5643,7 +7485,7 @@ ENTITIES
   0
 LWPOLYLINE
   5
-9A
+EC
 330
 17
 100
@@ -5675,7 +7517,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9B
+ED
 330
 17
 100
@@ -5707,7 +7549,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9C
+EE
 330
 17
 100
@@ -5739,7 +7581,7 @@ AcDbPolyline
   0
 LINE
   5
-9D
+EF
 330
 17
 100
@@ -5763,7 +7605,7 @@ AcDbLine
   0
 LINE
   5
-9E
+F0
 330
 17
 100
@@ -5787,7 +7629,7 @@ AcDbLine
   0
 LINE
   5
-9F
+F1
 330
 17
 100
@@ -5811,7 +7653,7 @@ AcDbLine
   0
 LINE
   5
-A0
+F2
 330
 17
 100
@@ -5835,7 +7677,7 @@ AcDbLine
   0
 LINE
   5
-A1
+F3
 330
 17
 100
@@ -5859,7 +7701,7 @@ AcDbLine
   0
 LINE
   5
-A2
+F4
 330
 17
 100
@@ -5883,7 +7725,7 @@ AcDbLine
   0
 LINE
   5
-A3
+F5
 330
 17
 100
@@ -5907,7 +7749,7 @@ AcDbLine
   0
 LINE
   5
-A4
+F6
 330
 17
 100
@@ -5931,7 +7773,7 @@ AcDbLine
   0
 LINE
   5
-A5
+F7
 330
 17
 100
@@ -5955,7 +7797,7 @@ AcDbLine
   0
 LINE
   5
-A6
+F8
 330
 17
 100
@@ -5979,7 +7821,7 @@ AcDbLine
   0
 LINE
   5
-A7
+F9
 330
 17
 100
@@ -6003,7 +7845,7 @@ AcDbLine
   0
 LINE
   5
-A8
+FA
 330
 17
 100
@@ -6027,7 +7869,7 @@ AcDbLine
   0
 LINE
   5
-A9
+FB
 330
 17
 100
@@ -6051,7 +7893,7 @@ AcDbLine
   0
 LINE
   5
-AA
+FC
 330
 17
 100
@@ -6075,7 +7917,7 @@ AcDbLine
   0
 TEXT
   5
-AB
+FD
 330
 17
 100
@@ -6111,7 +7953,7 @@ AcDbText
   0
 TEXT
   5
-AC
+FE
 330
 17
 100
@@ -6147,7 +7989,7 @@ AcDbText
   0
 TEXT
   5
-AD
+FF
 330
 17
 100
@@ -6183,7 +8025,7 @@ AcDbText
   0
 TEXT
   5
-AE
+100
 330
 17
 100
@@ -6219,7 +8061,7 @@ AcDbText
   0
 TEXT
   5
-AF
+101
 330
 17
 100
@@ -6255,7 +8097,7 @@ AcDbText
   0
 TEXT
   5
-B0
+102
 330
 17
 100
@@ -6291,7 +8133,7 @@ AcDbText
   0
 TEXT
   5
-B1
+103
 330
 17
 100
@@ -6327,7 +8169,7 @@ AcDbText
   0
 TEXT
   5
-B2
+104
 330
 17
 100
@@ -6363,7 +8205,7 @@ AcDbText
   0
 TEXT
   5
-B3
+105
 330
 17
 100
@@ -6399,7 +8241,7 @@ AcDbText
   0
 TEXT
   5
-B4
+106
 330
 17
 100
@@ -6435,7 +8277,7 @@ AcDbText
   0
 TEXT
   5
-B5
+107
 330
 17
 100
@@ -6471,7 +8313,7 @@ AcDbText
   0
 TEXT
   5
-B6
+108
 330
 17
 100
@@ -6507,7 +8349,7 @@ AcDbText
   0
 TEXT
   5
-B7
+109
 330
 17
 100
@@ -6543,7 +8385,7 @@ AcDbText
   0
 TEXT
   5
-B8
+10A
 330
 17
 100
@@ -6579,7 +8421,7 @@ AcDbText
   0
 TEXT
   5
-B9
+10B
 330
 17
 100
@@ -6615,7 +8457,7 @@ AcDbText
   0
 TEXT
   5
-BA
+10C
 330
 17
 100
@@ -6651,7 +8493,7 @@ AcDbText
   0
 LINE
   5
-BB
+10D
 330
 17
 100
@@ -6675,7 +8517,7 @@ AcDbLine
   0
 LINE
   5
-BC
+10E
 330
 17
 100
@@ -6699,7 +8541,7 @@ AcDbLine
   0
 LINE
   5
-BD
+10F
 330
 17
 100
@@ -6723,7 +8565,7 @@ AcDbLine
   0
 LINE
   5
-BE
+110
 330
 17
 100
@@ -6747,7 +8589,7 @@ AcDbLine
   0
 LINE
   5
-BF
+111
 330
 17
 100
@@ -6771,7 +8613,7 @@ AcDbLine
   0
 LINE
   5
-C0
+112
 330
 17
 100
@@ -6795,7 +8637,7 @@ AcDbLine
   0
 LINE
   5
-C1
+113
 330
 17
 100
@@ -6819,7 +8661,7 @@ AcDbLine
   0
 LINE
   5
-C2
+114
 330
 17
 100
@@ -6843,7 +8685,7 @@ AcDbLine
   0
 LINE
   5
-C3
+115
 330
 17
 100
@@ -6867,7 +8709,7 @@ AcDbLine
   0
 LINE
   5
-C4
+116
 330
 17
 100
@@ -6891,7 +8733,7 @@ AcDbLine
   0
 TEXT
   5
-C5
+117
 330
 17
 100
@@ -6927,7 +8769,7 @@ AcDbText
   0
 TEXT
   5
-C6
+118
 330
 17
 100
@@ -6963,7 +8805,7 @@ AcDbText
   0
 TEXT
   5
-C7
+119
 330
 17
 100
@@ -6999,7 +8841,7 @@ AcDbText
   0
 TEXT
   5
-C8
+11A
 330
 17
 100
@@ -7035,7 +8877,7 @@ AcDbText
   0
 TEXT
   5
-C9
+11B
 330
 17
 100
@@ -7071,7 +8913,7 @@ AcDbText
   0
 TEXT
   5
-CA
+11C
 330
 17
 100
@@ -7107,7 +8949,7 @@ AcDbText
   0
 TEXT
   5
-CB
+11D
 330
 17
 100
@@ -7143,7 +8985,7 @@ AcDbText
   0
 TEXT
   5
-CC
+11E
 330
 17
 100
@@ -7179,7 +9021,7 @@ AcDbText
   0
 TEXT
   5
-CD
+11F
 330
 17
 100
@@ -7215,7 +9057,7 @@ AcDbText
   0
 TEXT
   5
-CE
+120
 330
 17
 100
@@ -7251,7 +9093,7 @@ AcDbText
   0
 TEXT
   5
-CF
+121
 330
 17
 100
@@ -7287,7 +9129,7 @@ AcDbText
   0
 TEXT
   5
-D0
+122
 330
 17
 100
@@ -7323,7 +9165,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-D1
+123
 330
 17
 100
@@ -7355,7 +9197,7 @@ AcDbPolyline
   0
 TEXT
   5
-D2
+124
 330
 17
 100
@@ -7389,7 +9231,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-D3
+125
 330
 17
 100
@@ -7411,13 +9253,13 @@ AcDbPolyline
  20
 74.0
  10
-308.0
+395.0
  20
 74.0
   0
 LINE
   5
-D4
+126
 330
 17
 100
@@ -7439,41 +9281,69 @@ AcDbLine
  31
 0.0
   0
-LWPOLYLINE
+HATCH
   5
-D5
+127
 330
 17
 100
 AcDbEntity
   8
 WIRES_GND
+ 62
+7
 100
-AcDbPolyline
- 90
-4
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
  70
+1
+ 71
 0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
  10
-308.0
+33.0
  20
-74.0
- 10
-400.0
- 20
-74.0
- 10
-400.0
- 20
-134.0
- 10
-314.0
- 20
-134.0
+280.0
+ 40
+0.75
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+0
   0
 HATCH
   5
-D6
+128
 330
 17
 100
@@ -7531,165 +9401,9 @@ SOLID
  98
 0
   0
-HATCH
-  5
-D7
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
- 62
-7
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-1
- 93
-1
- 72
-2
- 10
-33.0
- 20
-74.0
- 40
-0.75
- 50
-0
- 51
-360
- 73
-1
- 97
-0
- 75
-0
- 76
-1
- 98
-0
-  0
-LINE
-  5
-D8
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-42.0
- 20
-74.0
- 30
-0.0
- 11
-42.0
- 21
-71.4
- 31
-0.0
-  0
-LINE
-  5
-D9
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-39.6
- 20
-71.4
- 30
-0.0
- 11
-44.4
- 21
-71.4
- 31
-0.0
-  0
-LINE
-  5
-DA
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-40.4
- 20
-70.5
- 30
-0.0
- 11
-43.6
- 21
-70.5
- 31
-0.0
-  0
-LINE
-  5
-DB
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-41.2
- 20
-69.6
- 30
-0.0
- 11
-42.8
- 21
-69.6
- 31
-0.0
-  0
 TEXT
   5
-DC
+129
 330
 17
 100
@@ -7699,13 +9413,99 @@ WIRE_NO
 100
 AcDbText
  10
-42.0
+92.0
  20
-67.8
+281.6
  30
 0.0
  40
-1.5
+1.55
+  1
+W00 (0V / GND)
+  7
+CAD_BOLD
+ 11
+92.0
+ 21
+281.6
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+12A
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+148.0
+ 20
+75.6
+ 30
+0.0
+ 40
+1.55
+  1
+W00 (0V / GND)
+  7
+CAD_BOLD
+ 72
+1
+ 11
+148.0
+ 21
+75.6
+ 31
+0.0
+100
+AcDbText
+  0
+INSERT
+  5
+12B
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbBlockReference
+  2
+IEC_GND
+ 10
+395.0
+ 20
+74.0
+ 30
+0.0
+  0
+TEXT
+  5
+12D
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+395.0
+ 20
+67.2
+ 30
+0.0
+ 40
+1.45
   1
 0V / GND
   7
@@ -7713,101 +9513,9 @@ CAD_BOLD
  72
 1
  11
-42.0
+395.0
  21
-67.8
- 31
-0.0
-100
-AcDbText
-  0
-HATCH
-  5
-DD
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
- 62
-7
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-1
- 93
-1
- 72
-2
- 10
-42.0
- 20
-74.0
- 40
-0.75
- 50
-0
- 51
-360
- 73
-1
- 97
-0
- 75
-0
- 76
-1
- 98
-0
-  0
-TEXT
-  5
-DE
-330
-17
-100
-AcDbEntity
-  8
-WIRE_NO
-100
-AcDbText
- 10
-58.0
- 20
-75.5
- 30
-0.0
- 40
-1.65
-  1
-W00: 0V / GND (MASS CHUNG)
-  7
-CAD_BOLD
- 11
-58.0
- 21
-75.5
+67.2
  31
 0.0
 100
@@ -7815,7 +9523,7 @@ AcDbText
   0
 LINE
   5
-DF
+12E
 330
 17
 100
@@ -7831,15 +9539,15 @@ AcDbLine
  30
 0.0
  11
-43.0
+37.5
  21
 256.0
  31
 0.0
   0
-LWPOLYLINE
+INSERT
   5
-E0
+12F
 330
 17
 100
@@ -7847,147 +9555,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-0.7
+AcDbBlockReference
+  2
+IEC_BATTERY
  10
-43.0
- 20
-253.0
- 10
-43.0
- 20
-259.0
-  0
-LINE
-  5
-E1
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-46.0
- 20
-249.0
- 30
-0.0
- 11
-46.0
- 21
-263.0
- 31
-0.0
-  0
-LINE
-  5
-E2
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-46.0
+42.0
  20
 256.0
  30
-0.0
- 11
-49.0
- 21
-256.0
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-E3
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-0.7
- 10
-49.0
- 20
-253.0
- 10
-49.0
- 20
-259.0
-  0
-LINE
-  5
-E4
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-52.0
- 20
-249.0
- 30
-0.0
- 11
-52.0
- 21
-263.0
- 31
-0.0
-  0
-LINE
-  5
-E5
-330
-17
-100
-AcDbEntity
-  8
-WIRES_PWR
-100
-AcDbLine
- 10
-52.0
- 20
-256.0
- 30
-0.0
- 11
-70.0
- 21
-256.0
- 31
 0.0
   0
 TEXT
   5
-E6
+131
 330
 17
 100
@@ -7997,13 +9577,13 @@ TAGS
 100
 AcDbText
  10
-47.5
+42.0
  20
 265.2
  30
 0.0
  40
-1.9
+1.85
   1
 -G1
   7
@@ -8011,7 +9591,7 @@ CAD_BOLD
  72
 1
  11
-47.5
+42.0
  21
 265.2
  31
@@ -8021,7 +9601,7 @@ AcDbText
   0
 TEXT
   5
-E7
+132
 330
 17
 100
@@ -8031,13 +9611,13 @@ DESC
 100
 AcDbText
  10
-47.5
+42.0
  20
-246.2
+246.0
  30
 0.0
  40
-1.55
+1.45
   1
 12V DC
   7
@@ -8045,9 +9625,9 @@ CAD_TXT
  72
 1
  11
-47.5
+42.0
  21
-246.2
+246.0
  31
 0.0
 100
@@ -8055,7 +9635,7 @@ AcDbText
   0
 TEXT
   5
-E8
+133
 330
 17
 100
@@ -8065,7 +9645,7 @@ TAGS
 100
 AcDbText
  10
-41.2
+35.8
  20
 257.6
  30
@@ -8077,7 +9657,7 @@ AcDbText
   7
 CAD_BOLD
  11
-41.2
+35.8
  21
 257.6
  31
@@ -8087,7 +9667,7 @@ AcDbText
   0
 TEXT
   5
-E9
+134
 330
 17
 100
@@ -8097,7 +9677,7 @@ TAGS
 100
 AcDbText
  10
-53.5
+47.4
  20
 257.6
  30
@@ -8109,7 +9689,7 @@ AcDbText
   7
 CAD_BOLD
  11
-53.5
+47.4
  21
 257.6
  31
@@ -8117,167 +9697,9 @@ CAD_BOLD
 100
 AcDbText
   0
-TEXT
-  5
-EA
-330
-17
-100
-AcDbEntity
-  8
-WIRE_NO
-100
-AcDbText
- 10
-62.5
- 20
-260.0
- 30
-0.0
- 40
-1.35
-  1
-W01 (+12V_BAT)
-  7
-CAD_TXT
- 72
-1
- 11
-62.5
- 21
-260.0
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-EB
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-71.0
- 20
-256.0
- 30
-0.0
- 40
-0.7
-  0
 LINE
   5
-EC
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-71.6
- 20
-256.3
- 30
-0.0
- 11
-86.0
- 21
-261.2
- 31
-0.0
-  0
-CIRCLE
-  5
-ED
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-87.0
- 20
-256.0
- 30
-0.0
- 40
-0.7
-  0
-LINE
-  5
-EE
-330
-17
-100
-AcDbEntity
-  8
-WIRES_NET
-100
-AcDbLine
- 10
-79.0
- 20
-259.0
- 30
-0.0
- 11
-79.0
- 21
-266.0
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-EF
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbPolyline
- 90
-5
- 70
-0
- 10
-75.0
- 20
-266.0
- 10
-83.0
- 20
-266.0
- 10
-83.0
- 20
-269.0
- 10
-75.0
- 20
-269.0
- 10
-75.0
- 20
-266.0
-  0
-LINE
-  5
-F0
+135
 330
 17
 100
@@ -8287,13 +9709,13 @@ WIRES_PWR
 100
 AcDbLine
  10
-87.7
+46.5
  20
 256.0
  30
 0.0
  11
-112.8
+56.0
  21
 256.0
  31
@@ -8301,7 +9723,61 @@ AcDbLine
   0
 TEXT
   5
-F1
+136
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+51.5
+ 20
+257.8
+ 30
+0.0
+ 40
+1.35
+  1
+W01
+  7
+CAD_BOLD
+ 72
+1
+ 11
+51.5
+ 21
+257.8
+ 31
+0.0
+100
+AcDbText
+  0
+INSERT
+  5
+137
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_FUSE
+ 10
+61.0
+ 20
+256.0
+ 30
+0.0
+  0
+TEXT
+  5
+139
 330
 17
 100
@@ -8311,7 +9787,187 @@ TAGS
 100
 AcDbText
  10
-79.0
+61.0
+ 20
+260.0
+ 30
+0.0
+ 40
+1.85
+  1
+-F1
+  7
+CAD_BOLD
+ 72
+1
+ 11
+61.0
+ 21
+260.0
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+13A
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+61.0
+ 20
+251.5
+ 30
+0.0
+ 40
+1.4
+  1
+Cầu chì
+  7
+CAD_BOLD
+ 72
+1
+ 11
+61.0
+ 21
+251.5
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+13B
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+61.0
+ 20
+248.4
+ 30
+0.0
+ 40
+1.25
+  1
+Bảo vệ tổng
+  7
+CAD_TXT
+ 72
+1
+ 11
+61.0
+ 21
+248.4
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+13C
+330
+17
+100
+AcDbEntity
+  8
+WIRES_PWR
+100
+AcDbLine
+ 10
+66.0
+ 20
+256.0
+ 30
+0.0
+ 11
+78.5
+ 21
+256.0
+ 31
+0.0
+  0
+TEXT
+  5
+13D
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+72.0
+ 20
+258.0
+ 30
+0.0
+ 40
+1.25
+  1
+W01A (+12V)
+  7
+CAD_BOLD
+ 72
+1
+ 11
+72.0
+ 21
+258.0
+ 31
+0.0
+100
+AcDbText
+  0
+INSERT
+  5
+13E
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_KEY_SW
+ 10
+78.5
+ 20
+256.0
+ 30
+0.0
+  0
+TEXT
+  5
+140
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+86.7
  20
 270.8
  30
@@ -8325,7 +9981,7 @@ CAD_BOLD
  72
 1
  11
-79.0
+86.7
  21
 270.8
  31
@@ -8335,7 +9991,7 @@ AcDbText
   0
 TEXT
   5
-F2
+141
 330
 17
 100
@@ -8345,21 +10001,21 @@ DESC
 100
 AcDbText
  10
-79.0
+86.7
  20
 251.5
  30
 0.0
  40
-1.45
+1.4
   1
 Khóa điện
   7
-CAD_TXT
+CAD_BOLD
  72
 1
  11
-79.0
+86.7
  21
 251.5
  31
@@ -8367,9 +10023,67 @@ CAD_TXT
 100
 AcDbText
   0
-CIRCLE
+LINE
   5
-F3
+142
+330
+17
+100
+AcDbEntity
+  8
+WIRES_PWR
+100
+AcDbLine
+ 10
+94.9
+ 20
+256.0
+ 30
+0.0
+ 11
+112.8
+ 21
+256.0
+ 31
+0.0
+  0
+TEXT
+  5
+143
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+100.5
+ 20
+258.0
+ 30
+0.0
+ 40
+1.35
+  1
+W02
+  7
+CAD_BOLD
+ 72
+1
+ 11
+100.5
+ 21
+258.0
+ 31
+0.0
+100
+AcDbText
+  0
+INSERT
+  5
+144
 330
 17
 100
@@ -8377,19 +10091,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbCircle
+AcDbBlockReference
+  2
+IEC_TERMINAL
  10
 114.0
  20
 256.0
  30
 0.0
- 40
-1.2
   0
 TEXT
   5
-F4
+146
 330
 17
 100
@@ -8423,7 +10137,7 @@ AcDbText
   0
 LINE
   5
-F5
+147
 330
 17
 100
@@ -8447,7 +10161,7 @@ AcDbLine
   0
 TEXT
   5
-F6
+148
 330
 17
 100
@@ -8481,7 +10195,7 @@ AcDbText
   0
 LINE
   5
-F7
+149
 330
 17
 100
@@ -8505,7 +10219,7 @@ AcDbLine
   0
 HATCH
   5
-F8
+14A
 330
 17
 100
@@ -8565,7 +10279,7 @@ SOLID
   0
 LWPOLYLINE
   5
-F9
+14B
 330
 17
 100
@@ -8597,7 +10311,7 @@ AcDbPolyline
   0
 LINE
   5
-FA
+14C
 330
 17
 100
@@ -8621,7 +10335,7 @@ AcDbLine
   0
 LINE
   5
-FB
+14D
 330
 17
 100
@@ -8645,7 +10359,7 @@ AcDbLine
   0
 LINE
   5
-FC
+14E
 330
 17
 100
@@ -8669,7 +10383,7 @@ AcDbLine
   0
 LINE
   5
-FD
+14F
 330
 17
 100
@@ -8693,7 +10407,7 @@ AcDbLine
   0
 LINE
   5
-FE
+150
 330
 17
 100
@@ -8717,7 +10431,7 @@ AcDbLine
   0
 TEXT
   5
-FF
+151
 330
 17
 100
@@ -8749,7 +10463,7 @@ AcDbText
   0
 TEXT
   5
-100
+152
 330
 17
 100
@@ -8783,7 +10497,7 @@ AcDbText
   0
 TEXT
   5
-101
+153
 330
 17
 100
@@ -8815,7 +10529,7 @@ AcDbText
   0
 TEXT
   5
-102
+154
 330
 17
 100
@@ -8847,7 +10561,7 @@ AcDbText
   0
 TEXT
   5
-103
+155
 330
 17
 100
@@ -8879,7 +10593,7 @@ AcDbText
   0
 TEXT
   5
-104
+156
 330
 17
 100
@@ -8915,7 +10629,7 @@ AcDbText
   0
 LINE
   5
-105
+157
 330
 17
 100
@@ -8939,7 +10653,7 @@ AcDbLine
   0
 ARC
   5
-106
+158
 330
 17
 100
@@ -8965,7 +10679,7 @@ AcDbArc
   0
 LINE
   5
-107
+159
 330
 17
 100
@@ -8989,7 +10703,7 @@ AcDbLine
   0
 LINE
   5
-108
+15A
 330
 17
 100
@@ -9013,7 +10727,7 @@ AcDbLine
   0
 ARC
   5
-109
+15B
 330
 17
 100
@@ -9039,7 +10753,7 @@ AcDbArc
   0
 LINE
   5
-10A
+15C
 330
 17
 100
@@ -9063,7 +10777,7 @@ AcDbLine
   0
 HATCH
   5
-10B
+15D
 330
 17
 100
@@ -9123,7 +10837,7 @@ SOLID
   0
 HATCH
   5
-10C
+15E
 330
 17
 100
@@ -9183,7 +10897,7 @@ SOLID
   0
 LINE
   5
-10D
+15F
 330
 17
 100
@@ -9207,7 +10921,7 @@ AcDbLine
   0
 TEXT
   5
-10E
+160
 330
 17
 100
@@ -9241,7 +10955,7 @@ AcDbText
   0
 LINE
   5
-10F
+161
 330
 17
 100
@@ -9265,7 +10979,7 @@ AcDbLine
   0
 HATCH
   5
-110
+162
 330
 17
 100
@@ -9325,7 +11039,7 @@ SOLID
   0
 LINE
   5
-111
+163
 330
 17
 100
@@ -9349,7 +11063,7 @@ AcDbLine
   0
 HATCH
   5
-112
+164
 330
 17
 100
@@ -9409,7 +11123,7 @@ SOLID
   0
 LINE
   5
-113
+165
 330
 17
 100
@@ -9427,13 +11141,13 @@ AcDbLine
  11
 298.0
  21
-198.0
+196.0
  31
 0.0
   0
 HATCH
   5
-114
+166
 330
 17
 100
@@ -9491,9 +11205,159 @@ SOLID
  98
 0
   0
+LINE
+  5
+167
+330
+17
+100
+AcDbEntity
+  8
+WIRES_REG
+100
+AcDbLine
+ 10
+304.0
+ 20
+236.0
+ 30
+0.0
+ 11
+304.0
+ 21
+185.3
+ 31
+0.0
+  0
+ARC
+  5
+168
+330
+17
+100
+AcDbEntity
+  8
+WIRES_REG
+100
+AcDbCircle
+ 10
+304.0
+ 20
+184.0
+ 30
+0.0
+ 40
+1.3
+100
+AcDbArc
+ 50
+-90.0
+ 51
+90.0
+  0
+LINE
+  5
+169
+330
+17
+100
+AcDbEntity
+  8
+WIRES_REG
+100
+AcDbLine
+ 10
+304.0
+ 20
+182.7
+ 30
+0.0
+ 11
+304.0
+ 21
+165.3
+ 31
+0.0
+  0
+ARC
+  5
+16A
+330
+17
+100
+AcDbEntity
+  8
+WIRES_REG
+100
+AcDbCircle
+ 10
+304.0
+ 20
+164.0
+ 30
+0.0
+ 40
+1.3
+100
+AcDbArc
+ 50
+-90.0
+ 51
+90.0
+  0
+LINE
+  5
+16B
+330
+17
+100
+AcDbEntity
+  8
+WIRES_REG
+100
+AcDbLine
+ 10
+304.0
+ 20
+162.7
+ 30
+0.0
+ 11
+304.0
+ 21
+135.3
+ 31
+0.0
+  0
+ARC
+  5
+16C
+330
+17
+100
+AcDbEntity
+  8
+WIRES_REG
+100
+AcDbCircle
+ 10
+304.0
+ 20
+134.0
+ 30
+0.0
+ 40
+1.3
+100
+AcDbArc
+ 50
+-90.0
+ 51
+90.0
+  0
 LWPOLYLINE
   5
-115
+16D
 330
 17
 100
@@ -9509,7 +11373,7 @@ AcDbPolyline
  10
 304.0
  20
-236.0
+132.7
  10
 304.0
  20
@@ -9525,7 +11389,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-116
+16E
 330
 17
 100
@@ -9557,7 +11421,7 @@ AcDbPolyline
   0
 LINE
   5
-117
+16F
 330
 17
 100
@@ -9581,7 +11445,7 @@ AcDbLine
   0
 CIRCLE
   5
-118
+170
 330
 17
 100
@@ -9601,7 +11465,7 @@ AcDbCircle
   0
 TEXT
   5
-119
+171
 330
 17
 100
@@ -9637,7 +11501,7 @@ AcDbText
   0
 TEXT
   5
-11A
+172
 330
 17
 100
@@ -9669,7 +11533,7 @@ AcDbText
   0
 TEXT
   5
-11B
+173
 330
 17
 100
@@ -9701,7 +11565,7 @@ AcDbText
   0
 TEXT
   5
-11C
+174
 330
 17
 100
@@ -9733,7 +11597,7 @@ AcDbText
   0
 TEXT
   5
-11D
+175
 330
 17
 100
@@ -9767,7 +11631,7 @@ AcDbText
   0
 TEXT
   5
-11E
+176
 330
 17
 100
@@ -9801,7 +11665,7 @@ AcDbText
   0
 TEXT
   5
-11F
+177
 330
 17
 100
@@ -9835,7 +11699,7 @@ AcDbText
   0
 TEXT
   5
-120
+178
 330
 17
 100
@@ -9869,7 +11733,7 @@ AcDbText
   0
 LINE
   5
-121
+179
 330
 17
 100
@@ -9893,7 +11757,7 @@ AcDbLine
   0
 HATCH
   5
-122
+17A
 330
 17
 100
@@ -9953,7 +11817,7 @@ SOLID
   0
 LWPOLYLINE
   5
-123
+17B
 330
 17
 100
@@ -9977,11 +11841,11 @@ AcDbPolyline
  10
 290.0
  20
-198.0
+196.0
   0
 TEXT
   5
-124
+17C
 330
 17
 100
@@ -10015,7 +11879,7 @@ AcDbText
   0
 LINE
   5
-125
+17D
 330
 17
 100
@@ -10039,7 +11903,7 @@ AcDbLine
   0
 ARC
   5
-126
+17E
 330
 17
 100
@@ -10065,7 +11929,7 @@ AcDbArc
   0
 LINE
   5
-127
+17F
 330
 17
 100
@@ -10087,9 +11951,9 @@ AcDbLine
  31
 0.0
   0
-LWPOLYLINE
+INSERT
   5
-128
+180
 330
 17
 100
@@ -10097,31 +11961,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbBlockReference
+  2
+IEC_RESISTOR_V
  10
-254.0
+256.0
  20
-221.0
- 10
-258.0
- 20
-221.0
- 10
-258.0
- 20
-231.0
- 10
-254.0
- 20
-231.0
+226.0
+ 30
+0.0
   0
 TEXT
   5
-129
+182
 330
 17
 100
@@ -10133,7 +11985,7 @@ AcDbText
  10
 252.8
  20
-226.0
+227.6
  30
 0.0
  40
@@ -10147,7 +11999,43 @@ CAD_BOLD
  11
 252.8
  21
-226.0
+227.6
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+183
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+252.8
+ 20
+224.0
+ 30
+0.0
+ 40
+1.5
+  1
+10Ω
+  7
+CAD_BOLD
+ 72
+2
+ 11
+252.8
+ 21
+224.0
  31
 0.0
 100
@@ -10157,7 +12045,7 @@ AcDbText
   0
 LINE
   5
-12A
+184
 330
 17
 100
@@ -10181,7 +12069,7 @@ AcDbLine
   0
 HATCH
   5
-12B
+185
 330
 17
 100
@@ -10241,7 +12129,7 @@ SOLID
   0
 LINE
   5
-12C
+186
 330
 17
 100
@@ -10265,7 +12153,7 @@ AcDbLine
   0
 SOLID
   5
-12D
+187
 330
 17
 100
@@ -10301,7 +12189,7 @@ AcDbTrace
   0
 TEXT
   5
-12E
+188
 330
 17
 100
@@ -10313,7 +12201,7 @@ AcDbText
  10
 241.0
  20
-207.5
+207.6
  30
 0.0
  40
@@ -10327,7 +12215,7 @@ CAD_BOLD
  11
 241.0
  21
-207.5
+207.6
  31
 0.0
 100
@@ -10335,7 +12223,7 @@ AcDbText
   0
 LINE
   5
-12F
+189
 330
 17
 100
@@ -10357,9 +12245,9 @@ AcDbLine
  31
 0.0
   0
-LWPOLYLINE
+INSERT
   5
-130
+18A
 330
 17
 100
@@ -10367,31 +12255,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbBlockReference
+  2
+IEC_RESISTOR_H
  10
-262.0
+267.0
  20
-204.0
- 10
-272.0
- 20
-204.0
- 10
-272.0
- 20
-208.0
- 10
-262.0
- 20
-208.0
+206.0
+ 30
+0.0
   0
 TEXT
   5
-131
+18C
 330
 17
 100
@@ -10403,7 +12279,7 @@ AcDbText
  10
 267.0
  20
-209.5
+209.6
  30
 0.0
  40
@@ -10417,7 +12293,7 @@ CAD_BOLD
  11
 267.0
  21
-209.5
+209.6
  31
 0.0
 100
@@ -10425,7 +12301,7 @@ AcDbText
   0
 TEXT
   5
-132
+18D
 330
 17
 100
@@ -10437,13 +12313,47 @@ AcDbText
  10
 267.0
  20
-213.2
+213.0
  30
 0.0
  40
-1.35
+1.5
   1
-(Chia áp)
+20Ω
+  7
+CAD_BOLD
+ 72
+1
+ 11
+267.0
+ 21
+213.0
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+18E
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+267.0
+ 20
+216.3
+ 30
+0.0
+ 40
+1.25
+  1
+(Chia áp 2/3)
   7
 CAD_TXT
  72
@@ -10451,7 +12361,7 @@ CAD_TXT
  11
 267.0
  21
-213.2
+216.3
  31
 0.0
 100
@@ -10459,7 +12369,7 @@ AcDbText
   0
 LINE
   5
-133
+18F
 330
 17
 100
@@ -10475,15 +12385,15 @@ AcDbLine
  30
 0.0
  11
-279.0
+279.5
  21
 206.0
  31
 0.0
   0
-LINE
+INSERT
   5
-134
+190
 330
 17
 100
@@ -10491,49 +12401,19 @@ AcDbEntity
   8
 WIRES_GND
 100
-AcDbLine
+AcDbBlockReference
+  2
+IEC_0V
  10
-279.0
+279.5
  20
 206.0
  30
 0.0
- 11
-279.0
- 21
-203.8
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-135
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-0.45
- 10
-276.8
- 20
-203.8
- 10
-281.2
- 20
-203.8
   0
 TEXT
   5
-136
+192
 330
 17
 100
@@ -10543,7 +12423,7 @@ WIRE_NO
 100
 AcDbText
  10
-279.0
+279.5
  20
 201.8
  30
@@ -10557,7 +12437,7 @@ CAD_BOLD
  72
 1
  11
-279.0
+279.5
  21
 201.8
  31
@@ -10567,7 +12447,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-137
+193
 330
 17
 100
@@ -10599,7 +12479,7 @@ AcDbPolyline
   0
 TEXT
   5
-138
+194
 330
 17
 100
@@ -10633,7 +12513,7 @@ AcDbText
   0
 TEXT
   5
-139
+195
 330
 17
 100
@@ -10667,7 +12547,7 @@ AcDbText
   0
 TEXT
   5
-13A
+196
 330
 17
 100
@@ -10701,7 +12581,7 @@ AcDbText
   0
 TEXT
   5
-13B
+197
 330
 17
 100
@@ -10735,7 +12615,7 @@ AcDbText
   0
 LINE
   5
-13C
+198
 330
 17
 100
@@ -10759,7 +12639,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-13D
+199
 330
 17
 100
@@ -10793,9 +12673,9 @@ AcDbPolyline
  20
 108.0
   0
-CIRCLE
+INSERT
   5
-13E
+19A
 330
 17
 100
@@ -10803,19 +12683,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbCircle
+AcDbBlockReference
+  2
+IEC_TERMINAL
  10
 114.0
  20
 222.0
  30
 0.0
- 40
-1.2
   0
 TEXT
   5
-13F
+19C
 330
 17
 100
@@ -10849,7 +12729,7 @@ AcDbText
   0
 LINE
   5
-140
+19D
 330
 17
 100
@@ -10873,7 +12753,7 @@ AcDbLine
   0
 HATCH
   5
-141
+19E
 330
 17
 100
@@ -10933,7 +12813,7 @@ SOLID
   0
 TEXT
   5
-142
+19F
 330
 17
 100
@@ -10967,7 +12847,7 @@ AcDbText
   0
 LINE
   5
-143
+1A0
 330
 17
 100
@@ -10991,7 +12871,7 @@ AcDbLine
   0
 LINE
   5
-144
+1A1
 330
 17
 100
@@ -11015,7 +12895,7 @@ AcDbLine
   0
 LINE
   5
-145
+1A2
 330
 17
 100
@@ -11039,7 +12919,7 @@ AcDbLine
   0
 LINE
   5
-146
+1A3
 330
 17
 100
@@ -11063,7 +12943,7 @@ AcDbLine
   0
 TEXT
   5
-147
+1A4
 330
 17
 100
@@ -11097,7 +12977,7 @@ AcDbText
   0
 TEXT
   5
-148
+1A5
 330
 17
 100
@@ -11131,7 +13011,7 @@ AcDbText
   0
 TEXT
   5
-149
+1A6
 330
 17
 100
@@ -11167,7 +13047,7 @@ AcDbText
   0
 TEXT
   5
-14A
+1A7
 330
 17
 100
@@ -11201,7 +13081,7 @@ AcDbText
   0
 TEXT
   5
-14B
+1A8
 330
 17
 100
@@ -11237,7 +13117,7 @@ AcDbText
   0
 TEXT
   5
-14C
+1A9
 330
 17
 100
@@ -11271,7 +13151,7 @@ AcDbText
   0
 TEXT
   5
-14D
+1AA
 330
 17
 100
@@ -11307,7 +13187,7 @@ AcDbText
   0
 TEXT
   5
-14E
+1AB
 330
 17
 100
@@ -11341,7 +13221,7 @@ AcDbText
   0
 TEXT
   5
-14F
+1AC
 330
 17
 100
@@ -11377,7 +13257,7 @@ AcDbText
   0
 TEXT
   5
-150
+1AD
 330
 17
 100
@@ -11411,7 +13291,7 @@ AcDbText
   0
 TEXT
   5
-151
+1AE
 330
 17
 100
@@ -11447,7 +13327,7 @@ AcDbText
   0
 TEXT
   5
-152
+1AF
 330
 17
 100
@@ -11481,7 +13361,7 @@ AcDbText
   0
 TEXT
   5
-153
+1B0
 330
 17
 100
@@ -11517,7 +13397,7 @@ AcDbText
   0
 TEXT
   5
-154
+1B1
 330
 17
 100
@@ -11551,7 +13431,7 @@ AcDbText
   0
 TEXT
   5
-155
+1B2
 330
 17
 100
@@ -11587,7 +13467,7 @@ AcDbText
   0
 TEXT
   5
-156
+1B3
 330
 17
 100
@@ -11623,7 +13503,7 @@ AcDbText
   0
 TEXT
   5
-157
+1B4
 330
 17
 100
@@ -11657,7 +13537,7 @@ AcDbText
   0
 TEXT
   5
-158
+1B5
 330
 17
 100
@@ -11693,7 +13573,7 @@ AcDbText
   0
 TEXT
   5
-159
+1B6
 330
 17
 100
@@ -11727,7 +13607,7 @@ AcDbText
   0
 TEXT
   5
-15A
+1B7
 330
 17
 100
@@ -11763,7 +13643,7 @@ AcDbText
   0
 TEXT
   5
-15B
+1B8
 330
 17
 100
@@ -11797,7 +13677,7 @@ AcDbText
   0
 TEXT
   5
-15C
+1B9
 330
 17
 100
@@ -11833,7 +13713,7 @@ AcDbText
   0
 TEXT
   5
-15D
+1BA
 330
 17
 100
@@ -11867,7 +13747,7 @@ AcDbText
   0
 TEXT
   5
-15E
+1BB
 330
 17
 100
@@ -11903,7 +13783,7 @@ AcDbText
   0
 TEXT
   5
-15F
+1BC
 330
 17
 100
@@ -11937,7 +13817,7 @@ AcDbText
   0
 TEXT
   5
-160
+1BD
 330
 17
 100
@@ -11973,7 +13853,7 @@ AcDbText
   0
 TEXT
   5
-161
+1BE
 330
 17
 100
@@ -12007,7 +13887,7 @@ AcDbText
   0
 TEXT
   5
-162
+1BF
 330
 17
 100
@@ -12043,7 +13923,7 @@ AcDbText
   0
 TEXT
   5
-163
+1C0
 330
 17
 100
@@ -12077,7 +13957,7 @@ AcDbText
   0
 TEXT
   5
-164
+1C1
 330
 17
 100
@@ -12113,7 +13993,7 @@ AcDbText
   0
 TEXT
   5
-165
+1C2
 330
 17
 100
@@ -12147,7 +14027,7 @@ AcDbText
   0
 TEXT
   5
-166
+1C3
 330
 17
 100
@@ -12181,7 +14061,7 @@ AcDbText
   0
 LINE
   5
-167
+1C4
 330
 17
 100
@@ -12205,7 +14085,7 @@ AcDbLine
   0
 HATCH
   5
-168
+1C5
 330
 17
 100
@@ -12265,7 +14145,7 @@ SOLID
   0
 LWPOLYLINE
   5
-169
+1C6
 330
 17
 100
@@ -12297,7 +14177,7 @@ AcDbPolyline
   0
 TEXT
   5
-16A
+1C7
 330
 17
 100
@@ -12329,7 +14209,7 @@ AcDbText
   0
 TEXT
   5
-16B
+1C8
 330
 17
 100
@@ -12339,19 +14219,19 @@ DESC
 100
 AcDbText
  10
-56.0
+55.5
  20
 207.4
  30
 0.0
  40
-1.45
+1.4
   1
-Công tắc kính 4 nấc
+Công tắc 4 nấc (Cầu trở ADC)
   7
 CAD_TXT
  11
-56.0
+55.5
  21
 207.4
  31
@@ -12361,7 +14241,7 @@ AcDbText
   0
 TEXT
   5
-16C
+1C9
 330
 17
 100
@@ -12395,7 +14275,7 @@ AcDbText
   0
 TEXT
   5
-16D
+1CA
 330
 17
 100
@@ -12429,7 +14309,7 @@ AcDbText
   0
 TEXT
   5
-16E
+1CB
 330
 17
 100
@@ -12463,15 +14343,87 @@ AcDbText
  73
 2
   0
-LWPOLYLINE
+LINE
   5
-16F
+1CC
 330
 17
 100
 AcDbEntity
   8
-GRID_TICK
+WIRES_REG
+100
+AcDbLine
+ 10
+58.0
+ 20
+202.0
+ 30
+0.0
+ 11
+62.0
+ 21
+202.0
+ 31
+0.0
+  0
+LINE
+  5
+1CD
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+58.0
+ 20
+188.0
+ 30
+0.0
+ 11
+62.0
+ 21
+188.0
+ 31
+0.0
+  0
+LINE
+  5
+1CE
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+62.0
+ 20
+202.0
+ 30
+0.0
+ 11
+62.0
+ 21
+201.3
+ 31
+0.0
+  0
+LWPOLYLINE
+  5
+1CF
+330
+17
+100
+AcDbEntity
+  8
+SYMS
 100
 AcDbPolyline
  90
@@ -12479,25 +14431,333 @@ AcDbPolyline
  70
 1
  10
-61.0
+61.1
  20
-186.0
+199.2
  10
-89.0
+62.9
  20
-186.0
+199.2
  10
-89.0
+62.9
  20
-204.0
+201.3
  10
-61.0
+61.1
  20
-204.0
+201.3
+  0
+LINE
+  5
+1D0
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+62.0
+ 20
+199.2
+ 30
+0.0
+ 11
+62.0
+ 21
+198.5
+ 31
+0.0
+  0
+LINE
+  5
+1D1
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+62.0
+ 20
+198.5
+ 30
+0.0
+ 11
+62.0
+ 21
+197.8
+ 31
+0.0
+  0
+LWPOLYLINE
+  5
+1D2
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+61.1
+ 20
+195.7
+ 10
+62.9
+ 20
+195.7
+ 10
+62.9
+ 20
+197.8
+ 10
+61.1
+ 20
+197.8
+  0
+LINE
+  5
+1D3
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+62.0
+ 20
+195.7
+ 30
+0.0
+ 11
+62.0
+ 21
+195.0
+ 31
+0.0
+  0
+LINE
+  5
+1D4
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+62.0
+ 20
+195.0
+ 30
+0.0
+ 11
+62.0
+ 21
+194.3
+ 31
+0.0
+  0
+LWPOLYLINE
+  5
+1D5
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+61.1
+ 20
+192.2
+ 10
+62.9
+ 20
+192.2
+ 10
+62.9
+ 20
+194.3
+ 10
+61.1
+ 20
+194.3
+  0
+LINE
+  5
+1D6
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+62.0
+ 20
+192.2
+ 30
+0.0
+ 11
+62.0
+ 21
+191.5
+ 31
+0.0
+  0
+LINE
+  5
+1D7
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+62.0
+ 20
+191.5
+ 30
+0.0
+ 11
+62.0
+ 21
+190.8
+ 31
+0.0
+  0
+LWPOLYLINE
+  5
+1D8
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+61.1
+ 20
+188.7
+ 10
+62.9
+ 20
+188.7
+ 10
+62.9
+ 20
+190.8
+ 10
+61.1
+ 20
+190.8
+  0
+LINE
+  5
+1D9
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+62.0
+ 20
+188.7
+ 30
+0.0
+ 11
+62.0
+ 21
+188.0
+ 31
+0.0
+  0
+LINE
+  5
+1DA
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+62.0
+ 20
+202.0
+ 30
+0.0
+ 11
+79.0
+ 21
+202.0
+ 31
+0.0
+  0
+CIRCLE
+  5
+1DB
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+79.5
+ 20
+202.0
+ 30
+0.0
+ 40
+0.5
   0
 TEXT
   5
-170
+1DC
 330
 17
 100
@@ -12507,125 +14767,23 @@ DESC
 100
 AcDbText
  10
-75.0
+71.0
  20
-200.0
+202.65
  30
 0.0
  40
-1.25
+1.05
   1
-REL:≥2850 | UP:2250-2800
+REL
   7
 CAD_TXT
  72
 1
  11
-75.0
+71.0
  21
-200.0
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-171
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-75.0
- 20
-195.8
- 30
-0.0
- 40
-1.25
-  1
-A_UP:1400-2050 | DN:550-1150
-  7
-CAD_TXT
- 72
-1
- 11
-75.0
- 21
-195.8
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-172
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-75.0
- 20
-191.6
- 30
-0.0
- 40
-1.25
-  1
-A_DN:≤280mV (Cầu trở)
-  7
-CAD_TXT
- 72
-1
- 11
-75.0
- 21
-191.6
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-173
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-75.0
- 20
-187.4
- 30
-0.0
- 40
-1.2
-  1
-CAL: A_DN 2s→REL→A_UP 2s
-  7
-CAD_BOLD
- 72
-1
- 11
-75.0
- 21
-187.4
+202.65
  31
 0.0
 100
@@ -12633,7 +14791,387 @@ AcDbText
   0
 LINE
   5
-174
+1DD
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+62.0
+ 20
+198.5
+ 30
+0.0
+ 11
+79.0
+ 21
+198.5
+ 31
+0.0
+  0
+CIRCLE
+  5
+1DE
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+79.5
+ 20
+198.5
+ 30
+0.0
+ 40
+0.5
+  0
+TEXT
+  5
+1DF
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+71.0
+ 20
+199.15
+ 30
+0.0
+ 40
+1.05
+  1
+UP
+  7
+CAD_TXT
+ 72
+1
+ 11
+71.0
+ 21
+199.15
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+1E0
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+62.0
+ 20
+195.0
+ 30
+0.0
+ 11
+79.0
+ 21
+195.0
+ 31
+0.0
+  0
+CIRCLE
+  5
+1E1
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+79.5
+ 20
+195.0
+ 30
+0.0
+ 40
+0.5
+  0
+TEXT
+  5
+1E2
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+71.0
+ 20
+195.65
+ 30
+0.0
+ 40
+1.05
+  1
+A_UP
+  7
+CAD_TXT
+ 72
+1
+ 11
+71.0
+ 21
+195.65
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+1E3
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+62.0
+ 20
+191.5
+ 30
+0.0
+ 11
+79.0
+ 21
+191.5
+ 31
+0.0
+  0
+CIRCLE
+  5
+1E4
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+79.5
+ 20
+191.5
+ 30
+0.0
+ 40
+0.5
+  0
+TEXT
+  5
+1E5
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+71.0
+ 20
+192.15
+ 30
+0.0
+ 40
+1.05
+  1
+DN
+  7
+CAD_TXT
+ 72
+1
+ 11
+71.0
+ 21
+192.15
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+1E6
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+62.0
+ 20
+188.0
+ 30
+0.0
+ 11
+79.0
+ 21
+188.0
+ 31
+0.0
+  0
+CIRCLE
+  5
+1E7
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+79.5
+ 20
+188.0
+ 30
+0.0
+ 40
+0.5
+  0
+TEXT
+  5
+1E8
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+71.0
+ 20
+188.65
+ 30
+0.0
+ 40
+1.05
+  1
+A_DN
+  7
+CAD_TXT
+ 72
+1
+ 11
+71.0
+ 21
+188.65
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+1E9
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+88.5
+ 20
+196.0
+ 30
+0.0
+ 40
+0.65
+  0
+LINE
+  5
+1EA
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+89.2
+ 20
+196.0
+ 30
+0.0
+ 11
+92.5
+ 21
+196.0
+ 31
+0.0
+  0
+LINE
+  5
+1EB
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+87.9
+ 20
+196.3
+ 30
+0.0
+ 11
+80.1
+ 21
+201.6
+ 31
+0.0
+  0
+LINE
+  5
+1EC
 330
 17
 100
@@ -12657,7 +15195,7 @@ AcDbLine
   0
 ARC
   5
-175
+1ED
 330
 17
 100
@@ -12683,7 +15221,7 @@ AcDbArc
   0
 LINE
   5
-176
+1EE
 330
 17
 100
@@ -12707,7 +15245,7 @@ AcDbLine
   0
 HATCH
   5
-177
+1EF
 330
 17
 100
@@ -12767,7 +15305,7 @@ SOLID
   0
 LINE
   5
-178
+1F0
 330
 17
 100
@@ -12789,9 +15327,9 @@ AcDbLine
  31
 0.0
   0
-CIRCLE
+INSERT
   5
-179
+1F1
 330
 17
 100
@@ -12799,19 +15337,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbCircle
+AcDbBlockReference
+  2
+IEC_TERMINAL
  10
 114.0
  20
 196.0
  30
 0.0
- 40
-1.2
   0
 TEXT
   5
-17A
+1F3
 330
 17
 100
@@ -12845,7 +15383,7 @@ AcDbText
   0
 LINE
   5
-17B
+1F4
 330
 17
 100
@@ -12869,7 +15407,7 @@ AcDbLine
   0
 SOLID
   5
-17C
+1F5
 330
 17
 100
@@ -12905,7 +15443,7 @@ AcDbTrace
   0
 TEXT
   5
-17D
+1F6
 330
 17
 100
@@ -12939,3685 +15477,27 @@ AcDbText
   0
 LINE
   5
-17E
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-33.0
- 20
-170.0
- 30
-0.0
- 11
-37.7
- 21
-170.0
- 31
-0.0
-  0
-LINE
-  5
-17F
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-48.0
- 20
-170.0
- 30
-0.0
- 11
-40.3
- 21
-170.0
- 31
-0.0
-  0
-ARC
-  5
-180
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbCircle
- 10
-39.0
- 20
-170.0
- 30
-0.0
- 40
-1.3
-100
-AcDbArc
- 50
-0.0
- 51
-180.0
-  0
-LINE
-  5
-181
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-37.7
- 20
-170.0
- 30
-0.0
- 11
-33.0
- 21
-170.0
- 31
-0.0
-  0
-HATCH
-  5
-182
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
- 62
-7
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-1
- 93
-1
- 72
-2
- 10
-33.0
- 20
-170.0
- 40
-0.75
- 50
-0
- 51
-360
- 73
-1
- 97
-0
- 75
-0
- 76
-1
- 98
-0
-  0
-LINE
-  5
-183
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-48.0
- 20
-170.0
- 30
-0.0
- 11
-62.0
- 21
-170.0
- 31
-0.0
-  0
-CIRCLE
-  5
-184
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-62.8
- 20
-170.0
- 30
-0.0
- 40
-0.7
-  0
-LINE
-  5
-185
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-62.8
- 20
-170.5
- 30
-0.0
- 11
-76.0
- 21
-169.2
- 31
-0.0
-  0
-LINE
-  5
-186
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-76.0
- 20
-167.5
- 30
-0.0
- 11
-76.0
- 21
-170.5
- 31
-0.0
-  0
-CIRCLE
-  5
-187
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-76.8
- 20
-170.0
- 30
-0.0
- 40
-0.7
-  0
-LINE
-  5
-188
-330
-17
-100
-AcDbEntity
-  8
-WIRES_NET
-100
-AcDbLine
- 10
-69.5
- 20
-170.0
- 30
-0.0
- 11
-69.5
- 21
-174.2
- 31
-0.0
-  0
-CIRCLE
-  5
-189
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-69.5
- 20
-175.4
- 30
-0.0
- 40
-1.2
-  0
-LINE
-  5
-18A
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-77.5
- 20
-170.0
- 30
-0.0
- 11
-112.8
- 21
-170.0
- 31
-0.0
-  0
-TEXT
-  5
-18B
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-52.0
- 20
-174.5
- 30
-0.0
- 40
-1.8
-  1
--S3
-  7
-CAD_BOLD
- 11
-52.0
- 21
-174.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-18C
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-86.0
- 20
-174.5
- 30
-0.0
- 40
-1.45
-  1
-LIMIT_TOP (NC)
-  7
-CAD_BOLD
- 11
-86.0
- 21
-174.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-18D
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-74.0
- 20
-163.5
- 30
-0.0
- 40
-1.3
-  1
-Thường đóng LOW • Chạm đỉnh HIGH
-  7
-CAD_TXT
- 72
-1
- 11
-74.0
- 21
-163.5
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-18E
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-114.0
- 20
-170.0
- 30
-0.0
- 40
-1.2
-  0
-TEXT
-  5
-18F
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-112.3
- 20
-171.4
- 30
-0.0
- 40
-1.35
-  1
--X2:3
-  7
-CAD_BOLD
- 72
-2
- 11
-112.3
- 21
-171.4
- 31
-0.0
-100
-AcDbText
-  0
-LINE
-  5
-190
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-115.2
- 20
-170.0
- 30
-0.0
- 11
-168.0
- 21
-170.0
- 31
-0.0
-  0
-SOLID
-  5
-191
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbTrace
- 10
-168.0
- 20
-170.0
- 30
-0.0
- 11
-166.4
- 21
-170.72
- 31
-0.0
- 12
-166.4
- 22
-169.28
- 32
-0.0
- 13
-166.4
- 23
-169.28
- 33
-0.0
-  0
-TEXT
-  5
-192
-330
-17
-100
-AcDbEntity
-  8
-WIRE_NO
-100
-AcDbText
- 10
-141.0
- 20
-171.6
- 30
-0.0
- 40
-1.45
-  1
-W07 (LIM_TOP)
-  7
-CAD_BOLD
- 72
-1
- 11
-141.0
- 21
-171.6
- 31
-0.0
-100
-AcDbText
-  0
-LINE
-  5
-193
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-48.0
- 20
-148.0
- 30
-0.0
- 11
-40.3
- 21
-148.0
- 31
-0.0
-  0
-ARC
-  5
-194
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbCircle
- 10
-39.0
- 20
-148.0
- 30
-0.0
- 40
-1.3
-100
-AcDbArc
- 50
-0.0
- 51
-180.0
-  0
-LINE
-  5
-195
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-37.7
- 20
-148.0
- 30
-0.0
- 11
-33.0
- 21
-148.0
- 31
-0.0
-  0
-HATCH
-  5
-196
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
- 62
-7
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-1
- 93
-1
- 72
-2
- 10
-33.0
- 20
-148.0
- 40
-0.75
- 50
-0
- 51
-360
- 73
-1
- 97
-0
- 75
-0
- 76
-1
- 98
-0
-  0
-LINE
-  5
-197
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-48.0
- 20
-148.0
- 30
-0.0
- 11
-62.0
- 21
-148.0
- 31
-0.0
-  0
-CIRCLE
-  5
-198
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-62.8
- 20
-148.0
- 30
-0.0
- 40
-0.7
-  0
-LINE
-  5
-199
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-62.8
- 20
-148.5
- 30
-0.0
- 11
-76.0
- 21
-147.2
- 31
-0.0
-  0
-LINE
-  5
-19A
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-76.0
- 20
-145.5
- 30
-0.0
- 11
-76.0
- 21
-148.5
- 31
-0.0
-  0
-CIRCLE
-  5
-19B
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-76.8
- 20
-148.0
- 30
-0.0
- 40
-0.7
-  0
-LINE
-  5
-19C
-330
-17
-100
-AcDbEntity
-  8
-WIRES_NET
-100
-AcDbLine
- 10
-69.5
- 20
-148.0
- 30
-0.0
- 11
-69.5
- 21
-152.2
- 31
-0.0
-  0
-CIRCLE
-  5
-19D
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-69.5
- 20
-153.4
- 30
-0.0
- 40
-1.2
-  0
-LINE
-  5
-19E
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-77.5
- 20
-148.0
- 30
-0.0
- 11
-112.8
- 21
-148.0
- 31
-0.0
-  0
-TEXT
-  5
-19F
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-52.0
- 20
-152.5
- 30
-0.0
- 40
-1.8
-  1
--S4
-  7
-CAD_BOLD
- 11
-52.0
- 21
-152.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1A0
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-86.0
- 20
-152.5
- 30
-0.0
- 40
-1.45
-  1
-LIMIT_BOT (NC)
-  7
-CAD_BOLD
- 11
-86.0
- 21
-152.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1A1
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-74.0
- 20
-141.5
- 30
-0.0
- 40
-1.3
-  1
-Thường đóng LOW • Chạm đáy HIGH
-  7
-CAD_TXT
- 72
-1
- 11
-74.0
- 21
-141.5
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-1A2
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-114.0
- 20
-148.0
- 30
-0.0
- 40
-1.2
-  0
-TEXT
-  5
-1A3
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-112.3
- 20
-149.4
- 30
-0.0
- 40
-1.35
-  1
--X2:4
-  7
-CAD_BOLD
- 72
-2
- 11
-112.3
- 21
-149.4
- 31
-0.0
-100
-AcDbText
-  0
-LINE
-  5
-1A4
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-115.2
- 20
-148.0
- 30
-0.0
- 11
-168.0
- 21
-148.0
- 31
-0.0
-  0
-SOLID
-  5
-1A5
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbTrace
- 10
-168.0
- 20
-148.0
- 30
-0.0
- 11
-166.4
- 21
-148.72
- 31
-0.0
- 12
-166.4
- 22
-147.28
- 32
-0.0
- 13
-166.4
- 23
-147.28
- 33
-0.0
-  0
-TEXT
-  5
-1A6
-330
-17
-100
-AcDbEntity
-  8
-WIRE_NO
-100
-AcDbText
- 10
-141.0
- 20
-149.6
- 30
-0.0
- 40
-1.45
-  1
-W08 (LIM_BOT)
-  7
-CAD_BOLD
- 72
-1
- 11
-141.0
- 21
-149.6
- 31
-0.0
-100
-AcDbText
-  0
-LINE
-  5
-1A7
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-48.0
- 20
-126.0
- 30
-0.0
- 11
-40.3
- 21
-126.0
- 31
-0.0
-  0
-ARC
-  5
-1A8
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbCircle
- 10
-39.0
- 20
-126.0
- 30
-0.0
- 40
-1.3
-100
-AcDbArc
- 50
-0.0
- 51
-180.0
-  0
-LINE
-  5
-1A9
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-37.7
- 20
-126.0
- 30
-0.0
- 11
-33.0
- 21
-126.0
- 31
-0.0
-  0
-HATCH
-  5
-1AA
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
- 62
-7
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-1
- 93
-1
- 72
-2
- 10
-33.0
- 20
-126.0
- 40
-0.75
- 50
-0
- 51
-360
- 73
-1
- 97
-0
- 75
-0
- 76
-1
- 98
-0
-  0
-LINE
-  5
-1AB
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-48.0
- 20
-126.0
- 30
-0.0
- 11
-62.0
- 21
-126.0
- 31
-0.0
-  0
-CIRCLE
-  5
-1AC
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-62.8
- 20
-126.0
- 30
-0.0
- 40
-0.7
-  0
-LINE
-  5
-1AD
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-62.8
- 20
-128.8
- 30
-0.0
- 11
-76.8
- 21
-128.8
- 31
-0.0
-  0
-LINE
-  5
-1AE
-330
-17
-100
-AcDbEntity
-  8
-WIRES_NET
-100
-AcDbLine
- 10
-69.8
- 20
-128.8
- 30
-0.0
- 11
-69.8
- 21
-132.5
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-1AF
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbPolyline
- 90
-4
- 70
-0
- 10
-67.3
- 20
-133.5
- 10
-67.3
- 20
-132.5
- 10
-72.3
- 20
-132.5
- 10
-72.3
- 20
-133.5
-  0
-CIRCLE
-  5
-1B0
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-76.8
- 20
-126.0
- 30
-0.0
- 40
-0.7
-  0
-LINE
-  5
-1B1
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-77.5
- 20
-126.0
- 30
-0.0
- 11
-112.8
- 21
-126.0
- 31
-0.0
-  0
-TEXT
-  5
-1B2
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-52.0
- 20
-130.5
- 30
-0.0
- 40
-1.8
-  1
--S5
-  7
-CAD_BOLD
- 11
-52.0
- 21
-130.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1B3
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-86.0
- 20
-130.5
- 30
-0.0
- 40
-1.45
-  1
-PTT VOICE (NO)
-  7
-CAD_BOLD
- 11
-86.0
- 21
-130.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1B4
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-74.0
- 20
-119.5
- 30
-0.0
- 40
-1.3
-  1
-Nhấn LOW (50ms) → Ngắt loa & thu 3s
-  7
-CAD_TXT
- 72
-1
- 11
-74.0
- 21
-119.5
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-1B5
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-114.0
- 20
-126.0
- 30
-0.0
- 40
-1.2
-  0
-TEXT
-  5
-1B6
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-112.3
- 20
-127.4
- 30
-0.0
- 40
-1.35
-  1
--X2:5
-  7
-CAD_BOLD
- 72
-2
- 11
-112.3
- 21
-127.4
- 31
-0.0
-100
-AcDbText
-  0
-LINE
-  5
-1B7
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-115.2
- 20
-126.0
- 30
-0.0
- 11
-168.0
- 21
-126.0
- 31
-0.0
-  0
-SOLID
-  5
-1B8
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbTrace
- 10
-168.0
- 20
-126.0
- 30
-0.0
- 11
-166.4
- 21
-126.72
- 31
-0.0
- 12
-166.4
- 22
-125.28
- 32
-0.0
- 13
-166.4
- 23
-125.28
- 33
-0.0
-  0
-TEXT
-  5
-1B9
-330
-17
-100
-AcDbEntity
-  8
-WIRE_NO
-100
-AcDbText
- 10
-141.0
- 20
-127.6
- 30
-0.0
- 40
-1.45
-  1
-W09 (PTT_BTN)
-  7
-CAD_BOLD
- 72
-1
- 11
-141.0
- 21
-127.6
- 31
-0.0
-100
-AcDbText
-  0
-LWPOLYLINE
-  5
-1BA
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-48.0
- 20
-83.0
- 10
-100.0
- 20
-83.0
- 10
-100.0
- 20
-112.0
- 10
-48.0
- 20
-112.0
-  0
-TEXT
-  5
-1BB
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-48.0
- 20
-113.4
- 30
-0.0
- 40
-1.85
-  1
--B2
-  7
-CAD_BOLD
- 11
-48.0
- 21
-113.4
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1BC
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-56.0
- 20
-113.4
- 30
-0.0
- 40
-1.45
-  1
-INMP441 (I2S 3.3V)
-  7
-CAD_BOLD
- 11
-56.0
- 21
-113.4
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-1BD
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-74.0
- 20
-98.0
- 30
-0.0
- 40
-4.2
-  0
-LINE
-  5
-1BE
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-69.0
- 20
-94.0
- 30
-0.0
- 11
-69.0
- 21
-102.0
- 31
-0.0
-  0
-TEXT
-  5
-1BF
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-49.2
- 20
-108.0
- 30
-0.0
- 40
-1.35
-  1
-1:VDD
-  7
-CAD_BOLD
- 11
-49.2
- 21
-108.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1C0
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-49.2
- 20
-96.0
- 30
-0.0
- 40
-1.35
-  1
-2:GND
-  7
-CAD_BOLD
- 11
-49.2
- 21
-96.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1C1
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-49.2
- 20
-88.0
- 30
-0.0
- 40
-1.35
-  1
-3:L/R
-  7
-CAD_BOLD
- 11
-49.2
- 21
-88.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1C2
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-98.8
- 20
-108.0
- 30
-0.0
- 40
-1.35
-  1
-SCK:5
-  7
-CAD_BOLD
- 72
-2
- 11
-98.8
- 21
-108.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1C3
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-98.8
- 20
-98.0
- 30
-0.0
- 40
-1.35
-  1
-WS:4
-  7
-CAD_BOLD
- 72
-2
- 11
-98.8
- 21
-98.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1C4
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-98.8
- 20
-88.0
- 30
-0.0
- 40
-1.35
-  1
-SD:6
-  7
-CAD_BOLD
- 72
-2
- 11
-98.8
- 21
-88.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1C5
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-74.0
- 20
-85.2
- 30
-0.0
- 40
-1.25
-  1
-16kHz Mono Left
-  7
-CAD_TXT
- 72
-1
- 11
-74.0
- 21
-85.2
- 31
-0.0
-100
-AcDbText
-  0
-LWPOLYLINE
-  5
-1C6
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbPolyline
- 90
-4
- 70
-0
- 10
-48.0
- 20
-96.0
- 10
-43.0
- 20
-96.0
- 10
-43.0
- 20
-88.0
- 10
-48.0
- 20
-88.0
-  0
-LINE
-  5
-1C7
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-43.0
- 20
-92.0
- 30
-0.0
- 11
-40.3
- 21
-92.0
- 31
-0.0
-  0
-ARC
-  5
-1C8
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbCircle
- 10
-39.0
- 20
-92.0
- 30
-0.0
- 40
-1.3
-100
-AcDbArc
- 50
-0.0
- 51
-180.0
-  0
-LINE
-  5
-1C9
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
-100
-AcDbLine
- 10
-37.7
- 20
-92.0
- 30
-0.0
- 11
-33.0
- 21
-92.0
- 31
-0.0
-  0
-HATCH
-  5
-1CA
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
- 62
-7
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-1
- 93
-1
- 72
-2
- 10
-43.0
- 20
-92.0
- 40
-0.7
- 50
-0
- 51
-360
- 73
-1
- 97
-0
- 75
-0
- 76
-1
- 98
-0
-  0
-HATCH
-  5
-1CB
-330
-17
-100
-AcDbEntity
-  8
-WIRES_GND
- 62
-7
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-1
- 93
-1
- 72
-2
- 10
-33.0
- 20
-92.0
- 40
-0.75
- 50
-0
- 51
-360
- 73
-1
- 97
-0
- 75
-0
- 76
-1
- 98
-0
-  0
-LINE
-  5
-1CC
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-100.0
- 20
-108.0
- 30
-0.0
- 11
-112.8
- 21
-108.0
- 31
-0.0
-  0
-CIRCLE
-  5
-1CD
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-114.0
- 20
-108.0
- 30
-0.0
- 40
-1.2
-  0
-TEXT
-  5
-1CE
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-112.3
- 20
-109.4
- 30
-0.0
- 40
-1.35
-  1
--X2:6
-  7
-CAD_BOLD
- 72
-2
- 11
-112.3
- 21
-109.4
- 31
-0.0
-100
-AcDbText
-  0
-LINE
-  5
-1CF
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-115.2
- 20
-108.0
- 30
-0.0
- 11
-168.0
- 21
-108.0
- 31
-0.0
-  0
-SOLID
-  5
-1D0
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbTrace
- 10
-100.0
- 20
-108.0
- 30
-0.0
- 11
-101.6
- 21
-108.72
- 31
-0.0
- 12
-101.6
- 22
-107.28
- 32
-0.0
- 13
-101.6
- 23
-107.28
- 33
-0.0
-  0
-TEXT
-  5
-1D1
-330
-17
-100
-AcDbEntity
-  8
-WIRE_NO
-100
-AcDbText
- 10
-141.0
- 20
-109.5
- 30
-0.0
- 40
-1.4
-  1
-W11(SCK)
-  7
-CAD_BOLD
- 72
-1
- 11
-141.0
- 21
-109.5
- 31
-0.0
-100
-AcDbText
-  0
-LINE
-  5
-1D2
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-100.0
- 20
-98.0
- 30
-0.0
- 11
-112.8
- 21
-98.0
- 31
-0.0
-  0
-CIRCLE
-  5
-1D3
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-114.0
- 20
-98.0
- 30
-0.0
- 40
-1.2
-  0
-TEXT
-  5
-1D4
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-112.3
- 20
-99.4
- 30
-0.0
- 40
-1.35
-  1
--X2:7
-  7
-CAD_BOLD
- 72
-2
- 11
-112.3
- 21
-99.4
- 31
-0.0
-100
-AcDbText
-  0
-LINE
-  5
-1D5
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-115.2
- 20
-98.0
- 30
-0.0
- 11
-168.0
- 21
-98.0
- 31
-0.0
-  0
-SOLID
-  5
-1D6
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbTrace
- 10
-100.0
- 20
-98.0
- 30
-0.0
- 11
-101.6
- 21
-98.72
- 31
-0.0
- 12
-101.6
- 22
-97.28
- 32
-0.0
- 13
-101.6
- 23
-97.28
- 33
-0.0
-  0
-TEXT
-  5
-1D7
-330
-17
-100
-AcDbEntity
-  8
-WIRE_NO
-100
-AcDbText
- 10
-141.0
- 20
-99.5
- 30
-0.0
- 40
-1.4
-  1
-W12(WS)
-  7
-CAD_BOLD
- 72
-1
- 11
-141.0
- 21
-99.5
- 31
-0.0
-100
-AcDbText
-  0
-LINE
-  5
-1D8
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-100.0
- 20
-88.0
- 30
-0.0
- 11
-112.8
- 21
-88.0
- 31
-0.0
-  0
-CIRCLE
-  5
-1D9
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
- 10
-114.0
- 20
-88.0
- 30
-0.0
- 40
-1.2
-  0
-TEXT
-  5
-1DA
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-112.3
- 20
-89.4
- 30
-0.0
- 40
-1.35
-  1
--X2:8
-  7
-CAD_BOLD
- 72
-2
- 11
-112.3
- 21
-89.4
- 31
-0.0
-100
-AcDbText
-  0
-LINE
-  5
-1DB
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbLine
- 10
-115.2
- 20
-88.0
- 30
-0.0
- 11
-168.0
- 21
-88.0
- 31
-0.0
-  0
-SOLID
-  5
-1DC
-330
-17
-100
-AcDbEntity
-  8
-WIRES_CTRL
-100
-AcDbTrace
- 10
-168.0
- 20
-88.0
- 30
-0.0
- 11
-166.4
- 21
-88.72
- 31
-0.0
- 12
-166.4
- 22
-87.28
- 32
-0.0
- 13
-166.4
- 23
-87.28
- 33
-0.0
-  0
-TEXT
-  5
-1DD
-330
-17
-100
-AcDbEntity
-  8
-WIRE_NO
-100
-AcDbText
- 10
-141.0
- 20
-89.5
- 30
-0.0
- 40
-1.4
-  1
-W13(SD)
-  7
-CAD_BOLD
- 72
-1
- 11
-141.0
- 21
-89.5
- 31
-0.0
-100
-AcDbText
-  0
-LWPOLYLINE
-  5
-1DE
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-254.0
- 20
-140.0
- 10
-300.0
- 20
-140.0
- 10
-300.0
- 20
-198.0
- 10
-254.0
- 20
-198.0
-  0
-TEXT
-  5
-1DF
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-254.0
- 20
-199.4
- 30
-0.0
- 40
-1.85
-  1
--A2
-  7
-CAD_BOLD
- 11
-254.0
- 21
-199.4
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1E0
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-262.0
- 20
-199.4
- 30
-0.0
- 40
-1.55
-  1
-BTS7960 (43A)
-  7
-CAD_BOLD
- 11
-262.0
- 21
-199.4
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1E1
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-290.0
- 20
-195.0
- 30
-0.0
- 40
-1.4
-  1
-B+
-  7
-CAD_BOLD
- 72
-1
- 11
-290.0
- 21
-195.0
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1E2
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-298.0
- 20
-195.0
- 30
-0.0
- 40
-1.35
-  1
-VCC
-  7
-CAD_BOLD
- 72
-1
- 11
-298.0
- 21
-195.0
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1E3
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-255.2
- 20
-190.0
- 30
-0.0
- 40
-1.4
-  1
-1:RPWM
-  7
-CAD_BOLD
- 11
-255.2
- 21
-190.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1E4
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-255.2
- 20
-180.0
- 30
-0.0
- 40
-1.4
-  1
-2:LPWM
-  7
-CAD_BOLD
- 11
-255.2
- 21
-180.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1E5
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-255.2
- 20
-170.0
- 30
-0.0
- 40
-1.4
-  1
-3:R_EN
-  7
-CAD_BOLD
- 11
-255.2
- 21
-170.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1E6
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-255.2
- 20
-160.0
- 30
-0.0
- 40
-1.4
-  1
-4:L_EN
-  7
-CAD_BOLD
- 11
-255.2
- 21
-160.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1E7
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-255.2
- 20
-151.0
- 30
-0.0
- 40
-1.3
-  1
-5:R_IS
-  7
-CAD_TXT
- 11
-255.2
- 21
-151.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1E8
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-255.2
- 20
-145.0
- 30
-0.0
- 40
-1.3
-  1
-6:L_IS
-  7
-CAD_TXT
- 11
-255.2
- 21
-145.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LINE
-  5
-1E9
-330
-17
-100
-AcDbEntity
-  8
-GRID_TICK
-100
-AcDbLine
- 10
-254.0
- 20
-151.0
- 30
-0.0
- 11
-249.0
- 21
-151.0
- 31
-0.0
-  0
-TEXT
-  5
-1EA
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-248.0
- 20
-151.0
- 30
-0.0
- 40
-1.3
-  1
-× NC
-  7
-CAD_TXT
- 72
-2
- 11
-248.0
- 21
-151.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LINE
-  5
-1EB
-330
-17
-100
-AcDbEntity
-  8
-GRID_TICK
-100
-AcDbLine
- 10
-254.0
- 20
-145.0
- 30
-0.0
- 11
-249.0
- 21
-145.0
- 31
-0.0
-  0
-TEXT
-  5
-1EC
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-248.0
- 20
-145.0
- 30
-0.0
- 40
-1.3
-  1
-× NC
-  7
-CAD_TXT
- 72
-2
- 11
-248.0
- 21
-145.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-1ED
-330
-17
-100
-AcDbEntity
-  8
-GRID_TICK
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-272.0
- 20
-152.0
- 10
-291.0
- 20
-152.0
- 10
-291.0
- 20
-190.0
- 10
-272.0
- 20
-190.0
-  0
-TEXT
-  5
-1EE
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-281.5
- 20
-185.5
- 30
-0.0
- 40
-1.45
-  1
-H-BRIDGE
-  7
-CAD_BOLD
- 72
-1
- 11
-281.5
- 21
-185.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1EF
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-281.5
- 20
-179.5
- 30
-0.0
- 40
-1.3
-  1
-PWM=180
-  7
-CAD_TXT
- 72
-1
- 11
-281.5
- 21
-179.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1F0
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-281.5
- 20
-174.5
- 30
-0.0
- 40
-1.3
-  1
-Dead 150ms
-  7
-CAD_TXT
- 72
-1
- 11
-281.5
- 21
-174.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1F1
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-281.5
- 20
-169.5
- 30
-0.0
- 40
-1.3
-  1
-R/L_EN=1
-  7
-CAD_TXT
- 72
-1
- 11
-281.5
- 21
-169.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1F2
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-281.5
- 20
-162.5
- 30
-0.0
- 40
-1.3
-  1
-AntiPinch
-  7
-CAD_BOLD
- 72
-1
- 11
-281.5
- 21
-162.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1F3
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-281.5
- 20
-157.5
- 30
-0.0
- 40
-1.3
-  1
-Rev 1000ms
-  7
-CAD_TXT
- 72
-1
- 11
-281.5
- 21
-157.5
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-1F4
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-298.5
- 20
-184.0
- 30
-0.0
- 40
-1.5
-  1
-M+
-  7
-CAD_BOLD
- 72
-2
- 11
-298.5
- 21
-184.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1F5
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-298.5
- 20
-164.0
- 30
-0.0
- 40
-1.5
-  1
-M-
-  7
-CAD_BOLD
- 72
-2
- 11
-298.5
- 21
-164.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-1F6
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-288.0
- 20
-142.0
- 30
-0.0
- 40
-1.4
-  1
-B-
-  7
-CAD_BOLD
- 72
-1
- 11
-288.0
- 21
-142.0
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
 1F7
 330
 17
 100
 AcDbEntity
   8
-TAGS
+WIRES_GND
 100
-AcDbText
+AcDbLine
  10
-296.5
+33.0
  20
-142.0
+170.0
  30
 0.0
- 40
-1.35
-  1
-8:GND
-  7
-CAD_BOLD
- 72
-1
  11
-296.5
+37.7
  21
-142.0
+170.0
  31
 0.0
-100
-AcDbText
   0
 LINE
   5
@@ -16631,19 +15511,19 @@ WIRES_GND
 100
 AcDbLine
  10
-288.0
+48.0
  20
-140.0
+170.0
  30
 0.0
  11
-288.0
+40.3
  21
-134.0
+170.0
  31
 0.0
   0
-LINE
+ARC
   5
 1F9
 330
@@ -16653,19 +15533,21 @@ AcDbEntity
   8
 WIRES_GND
 100
-AcDbLine
+AcDbCircle
  10
-296.5
+39.0
  20
-140.0
+170.0
  30
 0.0
- 11
-296.5
- 21
-134.0
- 31
+ 40
+1.3
+100
+AcDbArc
+ 50
 0.0
+ 51
+180.0
   0
 LINE
   5
@@ -16679,15 +15561,15 @@ WIRES_GND
 100
 AcDbLine
  10
-288.0
+37.7
  20
-134.0
+170.0
  30
 0.0
  11
-314.0
+33.0
  21
-134.0
+170.0
  31
 0.0
   0
@@ -16731,6 +15613,3434 @@ SOLID
  72
 2
  10
+33.0
+ 20
+170.0
+ 40
+0.75
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+0
+  0
+INSERT
+  5
+1FC
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_LIMIT_NC
+ 10
+48.0
+ 20
+170.0
+ 30
+0.0
+  0
+LINE
+  5
+1FE
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+77.5
+ 20
+170.0
+ 30
+0.0
+ 11
+112.8
+ 21
+170.0
+ 31
+0.0
+  0
+TEXT
+  5
+1FF
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+52.0
+ 20
+174.5
+ 30
+0.0
+ 40
+1.8
+  1
+-S3
+  7
+CAD_BOLD
+ 11
+52.0
+ 21
+174.5
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+200
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+86.0
+ 20
+174.5
+ 30
+0.0
+ 40
+1.45
+  1
+LIMIT_TOP (NC)
+  7
+CAD_BOLD
+ 11
+86.0
+ 21
+174.5
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+201
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+74.0
+ 20
+163.5
+ 30
+0.0
+ 40
+1.3
+  1
+Thường đóng LOW • Chạm đỉnh HIGH
+  7
+CAD_TXT
+ 72
+1
+ 11
+74.0
+ 21
+163.5
+ 31
+0.0
+100
+AcDbText
+  0
+INSERT
+  5
+202
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_TERMINAL
+ 10
+114.0
+ 20
+170.0
+ 30
+0.0
+  0
+TEXT
+  5
+204
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+112.3
+ 20
+171.4
+ 30
+0.0
+ 40
+1.35
+  1
+-X2:3
+  7
+CAD_BOLD
+ 72
+2
+ 11
+112.3
+ 21
+171.4
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+205
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+115.2
+ 20
+170.0
+ 30
+0.0
+ 11
+168.0
+ 21
+170.0
+ 31
+0.0
+  0
+SOLID
+  5
+206
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbTrace
+ 10
+168.0
+ 20
+170.0
+ 30
+0.0
+ 11
+166.4
+ 21
+170.72
+ 31
+0.0
+ 12
+166.4
+ 22
+169.28
+ 32
+0.0
+ 13
+166.4
+ 23
+169.28
+ 33
+0.0
+  0
+TEXT
+  5
+207
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+141.0
+ 20
+171.6
+ 30
+0.0
+ 40
+1.45
+  1
+W07 (LIM_TOP)
+  7
+CAD_BOLD
+ 72
+1
+ 11
+141.0
+ 21
+171.6
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+208
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+48.0
+ 20
+148.0
+ 30
+0.0
+ 11
+40.3
+ 21
+148.0
+ 31
+0.0
+  0
+ARC
+  5
+209
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbCircle
+ 10
+39.0
+ 20
+148.0
+ 30
+0.0
+ 40
+1.3
+100
+AcDbArc
+ 50
+0.0
+ 51
+180.0
+  0
+LINE
+  5
+20A
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+37.7
+ 20
+148.0
+ 30
+0.0
+ 11
+33.0
+ 21
+148.0
+ 31
+0.0
+  0
+HATCH
+  5
+20B
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+ 62
+7
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+33.0
+ 20
+148.0
+ 40
+0.75
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+0
+  0
+INSERT
+  5
+20C
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_LIMIT_NC
+ 10
+48.0
+ 20
+148.0
+ 30
+0.0
+  0
+LINE
+  5
+20E
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+77.5
+ 20
+148.0
+ 30
+0.0
+ 11
+112.8
+ 21
+148.0
+ 31
+0.0
+  0
+TEXT
+  5
+20F
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+52.0
+ 20
+152.5
+ 30
+0.0
+ 40
+1.8
+  1
+-S4
+  7
+CAD_BOLD
+ 11
+52.0
+ 21
+152.5
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+210
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+86.0
+ 20
+152.5
+ 30
+0.0
+ 40
+1.45
+  1
+LIMIT_BOT (NC)
+  7
+CAD_BOLD
+ 11
+86.0
+ 21
+152.5
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+211
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+74.0
+ 20
+141.5
+ 30
+0.0
+ 40
+1.3
+  1
+Thường đóng LOW • Chạm đáy HIGH
+  7
+CAD_TXT
+ 72
+1
+ 11
+74.0
+ 21
+141.5
+ 31
+0.0
+100
+AcDbText
+  0
+INSERT
+  5
+212
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_TERMINAL
+ 10
+114.0
+ 20
+148.0
+ 30
+0.0
+  0
+TEXT
+  5
+214
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+112.3
+ 20
+149.4
+ 30
+0.0
+ 40
+1.35
+  1
+-X2:4
+  7
+CAD_BOLD
+ 72
+2
+ 11
+112.3
+ 21
+149.4
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+215
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+115.2
+ 20
+148.0
+ 30
+0.0
+ 11
+168.0
+ 21
+148.0
+ 31
+0.0
+  0
+SOLID
+  5
+216
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbTrace
+ 10
+168.0
+ 20
+148.0
+ 30
+0.0
+ 11
+166.4
+ 21
+148.72
+ 31
+0.0
+ 12
+166.4
+ 22
+147.28
+ 32
+0.0
+ 13
+166.4
+ 23
+147.28
+ 33
+0.0
+  0
+TEXT
+  5
+217
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+141.0
+ 20
+149.6
+ 30
+0.0
+ 40
+1.45
+  1
+W08 (LIM_BOT)
+  7
+CAD_BOLD
+ 72
+1
+ 11
+141.0
+ 21
+149.6
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+218
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+48.0
+ 20
+126.0
+ 30
+0.0
+ 11
+40.3
+ 21
+126.0
+ 31
+0.0
+  0
+ARC
+  5
+219
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbCircle
+ 10
+39.0
+ 20
+126.0
+ 30
+0.0
+ 40
+1.3
+100
+AcDbArc
+ 50
+0.0
+ 51
+180.0
+  0
+LINE
+  5
+21A
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+37.7
+ 20
+126.0
+ 30
+0.0
+ 11
+33.0
+ 21
+126.0
+ 31
+0.0
+  0
+HATCH
+  5
+21B
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+ 62
+7
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+33.0
+ 20
+126.0
+ 40
+0.75
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+0
+  0
+INSERT
+  5
+21C
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_PUSH_NO
+ 10
+48.0
+ 20
+126.0
+ 30
+0.0
+  0
+LINE
+  5
+21E
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+77.5
+ 20
+126.0
+ 30
+0.0
+ 11
+112.8
+ 21
+126.0
+ 31
+0.0
+  0
+TEXT
+  5
+21F
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+52.0
+ 20
+130.5
+ 30
+0.0
+ 40
+1.8
+  1
+-S5
+  7
+CAD_BOLD
+ 11
+52.0
+ 21
+130.5
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+220
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+86.0
+ 20
+130.5
+ 30
+0.0
+ 40
+1.45
+  1
+PTT VOICE (NO)
+  7
+CAD_BOLD
+ 11
+86.0
+ 21
+130.5
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+221
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+74.0
+ 20
+119.5
+ 30
+0.0
+ 40
+1.3
+  1
+Nhấn LOW (50ms) → Ngắt loa & thu 3s
+  7
+CAD_TXT
+ 72
+1
+ 11
+74.0
+ 21
+119.5
+ 31
+0.0
+100
+AcDbText
+  0
+INSERT
+  5
+222
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_TERMINAL
+ 10
+114.0
+ 20
+126.0
+ 30
+0.0
+  0
+TEXT
+  5
+224
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+112.3
+ 20
+127.4
+ 30
+0.0
+ 40
+1.35
+  1
+-X2:5
+  7
+CAD_BOLD
+ 72
+2
+ 11
+112.3
+ 21
+127.4
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+225
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+115.2
+ 20
+126.0
+ 30
+0.0
+ 11
+168.0
+ 21
+126.0
+ 31
+0.0
+  0
+SOLID
+  5
+226
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbTrace
+ 10
+168.0
+ 20
+126.0
+ 30
+0.0
+ 11
+166.4
+ 21
+126.72
+ 31
+0.0
+ 12
+166.4
+ 22
+125.28
+ 32
+0.0
+ 13
+166.4
+ 23
+125.28
+ 33
+0.0
+  0
+TEXT
+  5
+227
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+141.0
+ 20
+127.6
+ 30
+0.0
+ 40
+1.45
+  1
+W09 (PTT_BTN)
+  7
+CAD_BOLD
+ 72
+1
+ 11
+141.0
+ 21
+127.6
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+228
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+48.0
+ 20
+83.0
+ 10
+100.0
+ 20
+83.0
+ 10
+100.0
+ 20
+112.0
+ 10
+48.0
+ 20
+112.0
+  0
+TEXT
+  5
+229
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+48.0
+ 20
+113.4
+ 30
+0.0
+ 40
+1.85
+  1
+-B2
+  7
+CAD_BOLD
+ 11
+48.0
+ 21
+113.4
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+22A
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+56.0
+ 20
+113.4
+ 30
+0.0
+ 40
+1.45
+  1
+INMP441 (I2S 3.3V)
+  7
+CAD_BOLD
+ 11
+56.0
+ 21
+113.4
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+22B
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbCircle
+ 10
+74.0
+ 20
+98.0
+ 30
+0.0
+ 40
+4.2
+  0
+LINE
+  5
+22C
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+69.0
+ 20
+94.0
+ 30
+0.0
+ 11
+69.0
+ 21
+102.0
+ 31
+0.0
+  0
+TEXT
+  5
+22D
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+49.2
+ 20
+108.0
+ 30
+0.0
+ 40
+1.35
+  1
+1:VDD
+  7
+CAD_BOLD
+ 11
+49.2
+ 21
+108.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+22E
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+49.2
+ 20
+96.0
+ 30
+0.0
+ 40
+1.35
+  1
+2:GND
+  7
+CAD_BOLD
+ 11
+49.2
+ 21
+96.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+22F
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+49.2
+ 20
+88.0
+ 30
+0.0
+ 40
+1.35
+  1
+3:L/R
+  7
+CAD_BOLD
+ 11
+49.2
+ 21
+88.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+230
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+98.8
+ 20
+108.0
+ 30
+0.0
+ 40
+1.35
+  1
+SCK:5
+  7
+CAD_BOLD
+ 72
+2
+ 11
+98.8
+ 21
+108.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+231
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+98.8
+ 20
+98.0
+ 30
+0.0
+ 40
+1.35
+  1
+WS:4
+  7
+CAD_BOLD
+ 72
+2
+ 11
+98.8
+ 21
+98.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+232
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+98.8
+ 20
+88.0
+ 30
+0.0
+ 40
+1.35
+  1
+SD:6
+  7
+CAD_BOLD
+ 72
+2
+ 11
+98.8
+ 21
+88.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+233
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+74.0
+ 20
+85.2
+ 30
+0.0
+ 40
+1.25
+  1
+16kHz Mono Left
+  7
+CAD_TXT
+ 72
+1
+ 11
+74.0
+ 21
+85.2
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+234
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+48.0
+ 20
+96.0
+ 10
+43.0
+ 20
+96.0
+ 10
+43.0
+ 20
+88.0
+ 10
+48.0
+ 20
+88.0
+  0
+LINE
+  5
+235
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+43.0
+ 20
+92.0
+ 30
+0.0
+ 11
+40.3
+ 21
+92.0
+ 31
+0.0
+  0
+ARC
+  5
+236
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbCircle
+ 10
+39.0
+ 20
+92.0
+ 30
+0.0
+ 40
+1.3
+100
+AcDbArc
+ 50
+0.0
+ 51
+180.0
+  0
+LINE
+  5
+237
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+37.7
+ 20
+92.0
+ 30
+0.0
+ 11
+33.0
+ 21
+92.0
+ 31
+0.0
+  0
+HATCH
+  5
+238
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+ 62
+7
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+43.0
+ 20
+92.0
+ 40
+0.7
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+0
+  0
+HATCH
+  5
+239
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+ 62
+7
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+33.0
+ 20
+92.0
+ 40
+0.75
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+0
+  0
+LINE
+  5
+23A
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+100.0
+ 20
+108.0
+ 30
+0.0
+ 11
+112.8
+ 21
+108.0
+ 31
+0.0
+  0
+INSERT
+  5
+23B
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_TERMINAL
+ 10
+114.0
+ 20
+108.0
+ 30
+0.0
+  0
+TEXT
+  5
+23D
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+112.3
+ 20
+109.4
+ 30
+0.0
+ 40
+1.35
+  1
+-X2:6
+  7
+CAD_BOLD
+ 72
+2
+ 11
+112.3
+ 21
+109.4
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+23E
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+115.2
+ 20
+108.0
+ 30
+0.0
+ 11
+168.0
+ 21
+108.0
+ 31
+0.0
+  0
+SOLID
+  5
+23F
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbTrace
+ 10
+100.0
+ 20
+108.0
+ 30
+0.0
+ 11
+101.6
+ 21
+108.72
+ 31
+0.0
+ 12
+101.6
+ 22
+107.28
+ 32
+0.0
+ 13
+101.6
+ 23
+107.28
+ 33
+0.0
+  0
+TEXT
+  5
+240
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+141.0
+ 20
+109.5
+ 30
+0.0
+ 40
+1.4
+  1
+W11(SCK)
+  7
+CAD_BOLD
+ 72
+1
+ 11
+141.0
+ 21
+109.5
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+241
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+100.0
+ 20
+98.0
+ 30
+0.0
+ 11
+112.8
+ 21
+98.0
+ 31
+0.0
+  0
+INSERT
+  5
+242
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_TERMINAL
+ 10
+114.0
+ 20
+98.0
+ 30
+0.0
+  0
+TEXT
+  5
+244
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+112.3
+ 20
+99.4
+ 30
+0.0
+ 40
+1.35
+  1
+-X2:7
+  7
+CAD_BOLD
+ 72
+2
+ 11
+112.3
+ 21
+99.4
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+245
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+115.2
+ 20
+98.0
+ 30
+0.0
+ 11
+168.0
+ 21
+98.0
+ 31
+0.0
+  0
+SOLID
+  5
+246
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbTrace
+ 10
+100.0
+ 20
+98.0
+ 30
+0.0
+ 11
+101.6
+ 21
+98.72
+ 31
+0.0
+ 12
+101.6
+ 22
+97.28
+ 32
+0.0
+ 13
+101.6
+ 23
+97.28
+ 33
+0.0
+  0
+TEXT
+  5
+247
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+141.0
+ 20
+99.5
+ 30
+0.0
+ 40
+1.4
+  1
+W12(WS)
+  7
+CAD_BOLD
+ 72
+1
+ 11
+141.0
+ 21
+99.5
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+248
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+100.0
+ 20
+88.0
+ 30
+0.0
+ 11
+112.8
+ 21
+88.0
+ 31
+0.0
+  0
+INSERT
+  5
+249
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbBlockReference
+  2
+IEC_TERMINAL
+ 10
+114.0
+ 20
+88.0
+ 30
+0.0
+  0
+TEXT
+  5
+24B
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+112.3
+ 20
+89.4
+ 30
+0.0
+ 40
+1.35
+  1
+-X2:8
+  7
+CAD_BOLD
+ 72
+2
+ 11
+112.3
+ 21
+89.4
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+24C
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbLine
+ 10
+115.2
+ 20
+88.0
+ 30
+0.0
+ 11
+168.0
+ 21
+88.0
+ 31
+0.0
+  0
+SOLID
+  5
+24D
+330
+17
+100
+AcDbEntity
+  8
+WIRES_CTRL
+100
+AcDbTrace
+ 10
+168.0
+ 20
+88.0
+ 30
+0.0
+ 11
+166.4
+ 21
+88.72
+ 31
+0.0
+ 12
+166.4
+ 22
+87.28
+ 32
+0.0
+ 13
+166.4
+ 23
+87.28
+ 33
+0.0
+  0
+TEXT
+  5
+24E
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+141.0
+ 20
+89.5
+ 30
+0.0
+ 40
+1.4
+  1
+W13(SD)
+  7
+CAD_BOLD
+ 72
+1
+ 11
+141.0
+ 21
+89.5
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+24F
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+254.0
+ 20
+138.0
+ 10
+300.0
+ 20
+138.0
+ 10
+300.0
+ 20
+196.0
+ 10
+254.0
+ 20
+196.0
+  0
+TEXT
+  5
+250
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+254.0
+ 20
+197.4
+ 30
+0.0
+ 40
+1.85
+  1
+-A2
+  7
+CAD_BOLD
+ 11
+254.0
+ 21
+197.4
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+251
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+262.0
+ 20
+197.4
+ 30
+0.0
+ 40
+1.55
+  1
+BTS7960 (43A)
+  7
+CAD_BOLD
+ 11
+262.0
+ 21
+197.4
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+252
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+290.0
+ 20
+193.0
+ 30
+0.0
+ 40
+1.4
+  1
+B+
+  7
+CAD_BOLD
+ 72
+1
+ 11
+290.0
+ 21
+193.0
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+253
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+298.0
+ 20
+193.0
+ 30
+0.0
+ 40
+1.35
+  1
+VCC
+  7
+CAD_BOLD
+ 72
+1
+ 11
+298.0
+ 21
+193.0
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+254
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+255.2
+ 20
+190.0
+ 30
+0.0
+ 40
+1.4
+  1
+1:RPWM
+  7
+CAD_BOLD
+ 11
+255.2
+ 21
+190.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+255
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+255.2
+ 20
+180.0
+ 30
+0.0
+ 40
+1.4
+  1
+2:LPWM
+  7
+CAD_BOLD
+ 11
+255.2
+ 21
+180.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+256
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+255.2
+ 20
+170.0
+ 30
+0.0
+ 40
+1.4
+  1
+3:R_EN
+  7
+CAD_BOLD
+ 11
+255.2
+ 21
+170.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+257
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+255.2
+ 20
+160.0
+ 30
+0.0
+ 40
+1.4
+  1
+4:L_EN
+  7
+CAD_BOLD
+ 11
+255.2
+ 21
+160.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+258
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+255.2
+ 20
+150.0
+ 30
+0.0
+ 40
+1.3
+  1
+5:R_IS
+  7
+CAD_TXT
+ 11
+255.2
+ 21
+150.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+259
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+255.2
+ 20
+144.0
+ 30
+0.0
+ 40
+1.3
+  1
+6:L_IS
+  7
+CAD_TXT
+ 11
+255.2
+ 21
+144.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LINE
+  5
+25A
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+254.0
+ 20
+150.0
+ 30
+0.0
+ 11
+249.0
+ 21
+150.0
+ 31
+0.0
+  0
+TEXT
+  5
+25B
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+248.0
+ 20
+150.0
+ 30
+0.0
+ 40
+1.3
+  1
+× NC
+  7
+CAD_TXT
+ 72
+2
+ 11
+248.0
+ 21
+150.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LINE
+  5
+25C
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+254.0
+ 20
+144.0
+ 30
+0.0
+ 11
+249.0
+ 21
+144.0
+ 31
+0.0
+  0
+TEXT
+  5
+25D
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+248.0
+ 20
+144.0
+ 30
+0.0
+ 40
+1.3
+  1
+× NC
+  7
+CAD_TXT
+ 72
+2
+ 11
+248.0
+ 21
+144.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LINE
+  5
+25E
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+274.0
+ 20
+187.0
+ 30
+0.0
+ 11
+288.0
+ 21
+187.0
+ 31
+0.0
+  0
+LINE
+  5
+25F
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+274.0
+ 20
+153.0
+ 30
+0.0
+ 11
+288.0
+ 21
+153.0
+ 31
+0.0
+  0
+LINE
+  5
+260
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+274.0
+ 20
+187.0
+ 30
+0.0
+ 11
+274.0
+ 21
+180.0
+ 31
+0.0
+  0
+LINE
+  5
+261
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+274.0
+ 20
+180.0
+ 30
+0.0
+ 11
+276.5
+ 21
+174.0
+ 31
+0.0
+  0
+LINE
+  5
+262
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+274.0
+ 20
+174.0
+ 30
+0.0
+ 11
+274.0
+ 21
+166.0
+ 31
+0.0
+  0
+LINE
+  5
+263
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+274.0
+ 20
+166.0
+ 30
+0.0
+ 11
+276.5
+ 21
+160.0
+ 31
+0.0
+  0
+LINE
+  5
+264
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+274.0
+ 20
+160.0
+ 30
+0.0
+ 11
+274.0
+ 21
+153.0
+ 31
+0.0
+  0
+LINE
+  5
+265
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+288.0
+ 20
+187.0
+ 30
+0.0
+ 11
+288.0
+ 21
+180.0
+ 31
+0.0
+  0
+LINE
+  5
+266
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+288.0
+ 20
+180.0
+ 30
+0.0
+ 11
+290.5
+ 21
+174.0
+ 31
+0.0
+  0
+LINE
+  5
+267
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+288.0
+ 20
+174.0
+ 30
+0.0
+ 11
+288.0
+ 21
+166.0
+ 31
+0.0
+  0
+LINE
+  5
+268
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+288.0
+ 20
+166.0
+ 30
+0.0
+ 11
+290.5
+ 21
+160.0
+ 31
+0.0
+  0
+LINE
+  5
+269
+330
+17
+100
+AcDbEntity
+  8
+SYMS
+100
+AcDbLine
+ 10
+288.0
+ 20
+160.0
+ 30
+0.0
+ 11
+288.0
+ 21
+153.0
+ 31
+0.0
+  0
+LINE
+  5
+26A
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+274.0
+ 20
+172.0
+ 30
+0.0
+ 11
+280.0
+ 21
+172.0
+ 31
+0.0
+  0
+LINE
+  5
+26B
+330
+17
+100
+AcDbEntity
+  8
+GRID_TICK
+100
+AcDbLine
+ 10
+282.0
+ 20
+168.0
+ 30
+0.0
+ 11
+288.0
+ 21
+168.0
+ 31
+0.0
+  0
+TEXT
+  5
+26C
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+281.0
+ 20
+189.2
+ 30
+0.0
+ 40
+1.35
+  1
+H-BRIDGE
+  7
+CAD_BOLD
+ 72
+1
+ 11
+281.0
+ 21
+189.2
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+26D
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+281.0
+ 20
+148.8
+ 30
+0.0
+ 40
+1.25
+  1
+PWM 180
+  7
+CAD_TXT
+ 72
+1
+ 11
+281.0
+ 21
+148.8
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+26E
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+298.5
+ 20
+184.0
+ 30
+0.0
+ 40
+1.5
+  1
+M+
+  7
+CAD_BOLD
+ 72
+2
+ 11
+298.5
+ 21
+184.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+26F
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+298.5
+ 20
+164.0
+ 30
+0.0
+ 40
+1.5
+  1
+M-
+  7
+CAD_BOLD
+ 72
+2
+ 11
+298.5
+ 21
+164.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+270
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+288.0
+ 20
+140.0
+ 30
+0.0
+ 40
+1.4
+  1
+B-
+  7
+CAD_BOLD
+ 72
+1
+ 11
+288.0
+ 21
+140.0
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+271
+330
+17
+100
+AcDbEntity
+  8
+TAGS
+100
+AcDbText
+ 10
+296.5
+ 20
+140.0
+ 30
+0.0
+ 40
+1.35
+  1
+8:GND
+  7
+CAD_BOLD
+ 72
+1
+ 11
+296.5
+ 21
+140.0
+ 31
+0.0
+100
+AcDbText
+  0
+LINE
+  5
+272
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+288.0
+ 20
+138.0
+ 30
+0.0
+ 11
+288.0
+ 21
+134.0
+ 31
+0.0
+  0
+LINE
+  5
+273
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+296.5
+ 20
+138.0
+ 30
+0.0
+ 11
+296.5
+ 21
+134.0
+ 31
+0.0
+  0
+LINE
+  5
+274
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbLine
+ 10
+288.0
+ 20
+134.0
+ 30
+0.0
+ 11
+312.8
+ 21
+134.0
+ 31
+0.0
+  0
+HATCH
+  5
+275
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+ 62
+7
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
 296.5
  20
 134.0
@@ -16751,9 +19061,9 @@ SOLID
  98
 0
   0
-CIRCLE
+INSERT
   5
-1FC
+276
 330
 17
 100
@@ -16761,19 +19071,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbCircle
+AcDbBlockReference
+  2
+IEC_TERMINAL
  10
 314.0
  20
 134.0
  30
 0.0
- 40
-1.2
   0
 TEXT
   5
-1FD
+278
 330
 17
 100
@@ -16803,9 +19113,131 @@ CAD_BOLD
 100
 AcDbText
   0
+LWPOLYLINE
+  5
+279
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+100
+AcDbPolyline
+ 90
+3
+ 70
+0
+ 10
+315.2
+ 20
+134.0
+ 10
+395.0
+ 20
+134.0
+ 10
+395.0
+ 20
+74.0
+  0
+HATCH
+  5
+27A
+330
+17
+100
+AcDbEntity
+  8
+WIRES_GND
+ 62
+7
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+395.0
+ 20
+74.0
+ 40
+0.75
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+0
+  0
+TEXT
+  5
+27B
+330
+17
+100
+AcDbEntity
+  8
+WIRE_NO
+100
+AcDbText
+ 10
+358.0
+ 20
+135.6
+ 30
+0.0
+ 40
+1.4
+  1
+W00 (0V_PWR)
+  7
+CAD_BOLD
+ 72
+1
+ 11
+358.0
+ 21
+135.6
+ 31
+0.0
+100
+AcDbText
+  0
 LINE
   5
-1FE
+27C
 330
 17
 100
@@ -16829,7 +19261,7 @@ AcDbLine
   0
 SOLID
   5
-1FF
+27D
 330
 17
 100
@@ -16865,7 +19297,7 @@ AcDbTrace
   0
 TEXT
   5
-200
+27E
 330
 17
 100
@@ -16899,7 +19331,7 @@ AcDbText
   0
 LINE
   5
-201
+27F
 330
 17
 100
@@ -16923,7 +19355,7 @@ AcDbLine
   0
 SOLID
   5
-202
+280
 330
 17
 100
@@ -16959,7 +19391,7 @@ AcDbTrace
   0
 TEXT
   5
-203
+281
 330
 17
 100
@@ -16993,7 +19425,7 @@ AcDbText
   0
 LINE
   5
-204
+282
 330
 17
 100
@@ -17017,7 +19449,7 @@ AcDbLine
   0
 SOLID
   5
-205
+283
 330
 17
 100
@@ -17053,7 +19485,7 @@ AcDbTrace
   0
 TEXT
   5
-206
+284
 330
 17
 100
@@ -17087,7 +19519,7 @@ AcDbText
   0
 LINE
   5
-207
+285
 330
 17
 100
@@ -17111,7 +19543,7 @@ AcDbLine
   0
 SOLID
   5
-208
+286
 330
 17
 100
@@ -17147,7 +19579,7 @@ AcDbTrace
   0
 TEXT
   5
-209
+287
 330
 17
 100
@@ -17181,7 +19613,7 @@ AcDbText
   0
 LINE
   5
-20A
+288
 330
 17
 100
@@ -17203,9 +19635,9 @@ AcDbLine
  31
 0.0
   0
-CIRCLE
+INSERT
   5
-20B
+289
 330
 17
 100
@@ -17213,19 +19645,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbCircle
+AcDbBlockReference
+  2
+IEC_TERMINAL
  10
 314.0
  20
 184.0
  30
 0.0
- 40
-1.2
   0
 TEXT
   5
-20C
+28B
 330
 17
 100
@@ -17257,7 +19689,7 @@ AcDbText
   0
 LINE
   5
-20D
+28C
 330
 17
 100
@@ -17281,7 +19713,7 @@ AcDbLine
   0
 SOLID
   5
-20E
+28D
 330
 17
 100
@@ -17317,7 +19749,7 @@ AcDbTrace
   0
 TEXT
   5
-20F
+28E
 330
 17
 100
@@ -17351,7 +19783,7 @@ AcDbText
   0
 LINE
   5
-210
+28F
 330
 17
 100
@@ -17373,9 +19805,9 @@ AcDbLine
  31
 0.0
   0
-CIRCLE
+INSERT
   5
-211
+290
 330
 17
 100
@@ -17383,19 +19815,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbCircle
+AcDbBlockReference
+  2
+IEC_TERMINAL
  10
 314.0
  20
 164.0
  30
 0.0
- 40
-1.2
   0
 TEXT
   5
-212
+292
 330
 17
 100
@@ -17427,7 +19859,7 @@ AcDbText
   0
 LINE
   5
-213
+293
 330
 17
 100
@@ -17451,7 +19883,7 @@ AcDbLine
   0
 SOLID
   5
-214
+294
 330
 17
 100
@@ -17487,7 +19919,7 @@ AcDbTrace
   0
 TEXT
   5
-215
+295
 330
 17
 100
@@ -17519,9 +19951,9 @@ CAD_BOLD
 100
 AcDbText
   0
-LINE
+INSERT
   5
-216
+296
 330
 17
 100
@@ -17529,247 +19961,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbLine
- 10
-344.0
- 20
-184.0
- 30
-0.0
- 11
-355.0
- 21
-184.0
- 31
-0.0
-  0
-LINE
-  5
-217
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-344.0
- 20
-164.0
- 30
-0.0
- 11
-355.0
- 21
-164.0
- 31
-0.0
-  0
-LINE
-  5
-218
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-355.0
- 20
-184.0
- 30
-0.0
- 11
-360.0
- 21
-178.0
- 31
-0.0
-  0
-LINE
-  5
-219
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-355.0
- 20
-164.0
- 30
-0.0
- 11
-360.0
- 21
-170.0
- 31
-0.0
-  0
-CIRCLE
-  5
-21A
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbCircle
+AcDbBlockReference
+  2
+IEC_MOTOR_DC
  10
 368.0
  20
 174.0
  30
 0.0
- 40
-9.5
   0
 TEXT
   5
-21B
-330
-17
-100
-AcDbEntity
-  8
-TAGS
-100
-AcDbText
- 10
-368.0
- 20
-175.8
- 30
-0.0
- 40
-5.0
-  1
-M
-  7
-CAD_BOLD
- 72
-1
- 11
-368.0
- 21
-175.8
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LINE
-  5
-21C
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-363.5
- 20
-170.5
- 30
-0.0
- 11
-372.5
- 21
-170.5
- 31
-0.0
-  0
-LINE
-  5
-21D
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-363.5
- 20
-169.0
- 30
-0.0
- 11
-366.0
- 21
-169.0
- 31
-0.0
-  0
-LINE
-  5
-21E
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-367.0
- 20
-169.0
- 30
-0.0
- 11
-369.5
- 21
-169.0
- 31
-0.0
-  0
-LINE
-  5
-21F
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbLine
- 10
-370.5
- 20
-169.0
- 30
-0.0
- 11
-372.5
- 21
-169.0
- 31
-0.0
-  0
-TEXT
-  5
-220
+298
 330
 17
 100
@@ -17803,7 +20007,7 @@ AcDbText
   0
 TEXT
   5
-221
+299
 330
 17
 100
@@ -17837,7 +20041,7 @@ AcDbText
   0
 TEXT
   5
-222
+29A
 330
 17
 100
@@ -17871,7 +20075,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-223
+29B
 330
 17
 100
@@ -17903,7 +20107,7 @@ AcDbPolyline
   0
 TEXT
   5
-224
+29C
 330
 17
 100
@@ -17935,7 +20139,7 @@ AcDbText
   0
 TEXT
   5
-225
+29D
 330
 17
 100
@@ -17967,7 +20171,7 @@ AcDbText
   0
 TEXT
   5
-226
+29E
 330
 17
 100
@@ -18001,7 +20205,7 @@ AcDbText
   0
 TEXT
   5
-227
+29F
 330
 17
 100
@@ -18035,7 +20239,7 @@ AcDbText
   0
 TEXT
   5
-228
+2A0
 330
 17
 100
@@ -18069,7 +20273,7 @@ AcDbText
   0
 TEXT
   5
-229
+2A1
 330
 17
 100
@@ -18103,7 +20307,7 @@ AcDbText
   0
 TEXT
   5
-22A
+2A2
 330
 17
 100
@@ -18137,7 +20341,7 @@ AcDbText
   0
 LINE
   5
-22B
+2A3
 330
 17
 100
@@ -18161,7 +20365,7 @@ AcDbLine
   0
 TEXT
   5
-22C
+2A4
 330
 17
 100
@@ -18197,7 +20401,7 @@ AcDbText
   0
 LINE
   5
-22D
+2A5
 330
 17
 100
@@ -18221,7 +20425,7 @@ AcDbLine
   0
 TEXT
   5
-22E
+2A6
 330
 17
 100
@@ -18257,7 +20461,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-22F
+2A7
 330
 17
 100
@@ -18289,7 +20493,7 @@ AcDbPolyline
   0
 TEXT
   5
-230
+2A8
 330
 17
 100
@@ -18325,7 +20529,7 @@ AcDbText
   0
 TEXT
   5
-231
+2A9
 330
 17
 100
@@ -18359,7 +20563,7 @@ AcDbText
   0
 TEXT
   5
-232
+2AA
 330
 17
 100
@@ -18395,7 +20599,7 @@ AcDbText
   0
 TEXT
   5
-233
+2AB
 330
 17
 100
@@ -18431,7 +20635,7 @@ AcDbText
   0
 TEXT
   5
-234
+2AC
 330
 17
 100
@@ -18465,7 +20669,7 @@ AcDbText
   0
 TEXT
   5
-235
+2AD
 330
 17
 100
@@ -18499,7 +20703,7 @@ AcDbText
   0
 LINE
   5
-236
+2AE
 330
 17
 100
@@ -18523,7 +20727,7 @@ AcDbLine
   0
 HATCH
   5
-237
+2AF
 330
 17
 100
@@ -18583,7 +20787,7 @@ SOLID
   0
 LINE
   5
-238
+2B0
 330
 17
 100
@@ -18607,7 +20811,7 @@ AcDbLine
   0
 SOLID
   5
-239
+2B1
 330
 17
 100
@@ -18643,7 +20847,7 @@ AcDbTrace
   0
 TEXT
   5
-23A
+2B2
 330
 17
 100
@@ -18677,7 +20881,7 @@ AcDbText
   0
 LINE
   5
-23B
+2B3
 330
 17
 100
@@ -18701,7 +20905,7 @@ AcDbLine
   0
 SOLID
   5
-23C
+2B4
 330
 17
 100
@@ -18737,7 +20941,7 @@ AcDbTrace
   0
 TEXT
   5
-23D
+2B5
 330
 17
 100
@@ -18771,7 +20975,7 @@ AcDbText
   0
 LINE
   5
-23E
+2B6
 330
 17
 100
@@ -18795,7 +20999,7 @@ AcDbLine
   0
 SOLID
   5
-23F
+2B7
 330
 17
 100
@@ -18831,7 +21035,7 @@ AcDbTrace
   0
 TEXT
   5
-240
+2B8
 330
 17
 100
@@ -18865,7 +21069,7 @@ AcDbText
   0
 LINE
   5
-241
+2B9
 330
 17
 100
@@ -18887,9 +21091,9 @@ AcDbLine
  31
 0.0
   0
-CIRCLE
+INSERT
   5
-242
+2BA
 330
 17
 100
@@ -18897,19 +21101,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbCircle
+AcDbBlockReference
+  2
+IEC_TERMINAL
  10
 314.0
  20
 110.0
  30
 0.0
- 40
-1.2
   0
 TEXT
   5
-243
+2BC
 330
 17
 100
@@ -18941,7 +21145,7 @@ AcDbText
   0
 LINE
   5
-244
+2BD
 330
 17
 100
@@ -18965,7 +21169,7 @@ AcDbLine
   0
 SOLID
   5
-245
+2BE
 330
 17
 100
@@ -19001,7 +21205,7 @@ AcDbTrace
   0
 TEXT
   5
-246
+2BF
 330
 17
 100
@@ -19035,7 +21239,7 @@ AcDbText
   0
 LINE
   5
-247
+2C0
 330
 17
 100
@@ -19057,9 +21261,9 @@ AcDbLine
  31
 0.0
   0
-CIRCLE
+INSERT
   5
-248
+2C1
 330
 17
 100
@@ -19067,19 +21271,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbCircle
+AcDbBlockReference
+  2
+IEC_TERMINAL
  10
 314.0
  20
 96.0
  30
 0.0
- 40
-1.2
   0
 TEXT
   5
-249
+2C3
 330
 17
 100
@@ -19111,7 +21315,7 @@ AcDbText
   0
 LINE
   5
-24A
+2C4
 330
 17
 100
@@ -19135,7 +21339,7 @@ AcDbLine
   0
 SOLID
   5
-24B
+2C5
 330
 17
 100
@@ -19171,7 +21375,7 @@ AcDbTrace
   0
 TEXT
   5
-24C
+2C6
 330
 17
 100
@@ -19203,9 +21407,9 @@ CAD_BOLD
 100
 AcDbText
   0
-LWPOLYLINE
+INSERT
   5
-24D
+2C7
 330
 17
 100
@@ -19213,63 +21417,19 @@ AcDbEntity
   8
 SYMS
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbBlockReference
+  2
+IEC_SPEAKER
  10
 356.0
  20
-94.0
- 10
-363.0
- 20
-94.0
- 10
-363.0
- 20
-112.0
- 10
-356.0
- 20
-112.0
-  0
-LWPOLYLINE
-  5
-24E
-330
-17
-100
-AcDbEntity
-  8
-SYMS
-100
-AcDbPolyline
- 90
-4
- 70
-0
- 10
-363.0
- 20
-94.0
- 10
-373.0
- 20
-88.0
- 10
-373.0
- 20
-118.0
- 10
-363.0
- 20
-112.0
+103.0
+ 30
+0.0
   0
 TEXT
   5
-24F
+2C9
 330
 17
 100
@@ -19303,7 +21463,7 @@ AcDbText
   0
 TEXT
   5
-250
+2CA
 330
 17
 100
@@ -19337,7 +21497,7 @@ AcDbText
   0
 LINE
   5
-251
+2CB
 330
 17
 100
@@ -19361,7 +21521,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-252
+2CC
 330
 17
 100
@@ -19389,7 +21549,7 @@ AcDbPolyline
   0
 TEXT
   5
-253
+2CD
 330
 17
 100
@@ -19421,7 +21581,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-254
+2CE
 330
 17
 100
@@ -19453,7 +21613,7 @@ AcDbPolyline
   0
 TEXT
   5
-255
+2CF
 330
 17
 100
@@ -19469,9 +21629,9 @@ AcDbText
  30
 0.0
  40
-1.55
+1.5
   1
-KẾT NỐI KHÔNG DÂY & VOICE SERVER
+KẾT NỐI KHÔNG DÂY & THÔNG SỐ HT
   7
 CAD_BOLD
  72
@@ -19487,7 +21647,7 @@ AcDbText
   0
 LINE
   5
-256
+2D0
 330
 17
 100
@@ -19511,7 +21671,7 @@ AcDbLine
   0
 TEXT
   5
-257
+2D1
 330
 17
 100
@@ -19521,19 +21681,19 @@ DESC
 100
 AcDbText
  10
-329.5
+329.0
  20
 253.5
  30
 0.0
  40
-1.35
+1.25
   1
 Chế độ: WIFI_AP_STA (ESP32-S3)
   7
 CAD_BOLD
  11
-329.5
+329.0
  21
 253.5
  31
@@ -19543,7 +21703,7 @@ AcDbText
   0
 TEXT
   5
-258
+2D2
 330
 17
 100
@@ -19553,19 +21713,19 @@ DESC
 100
 AcDbText
  10
-329.5
+329.0
  20
 248.5
  30
 0.0
  40
-1.35
+1.25
   1
-• SoftAP: FORD-WINDOW-DEBUG
+• SoftAP: FORD-WINDOW-DEBUG (192.168.4.1)
   7
 CAD_TXT
  11
-329.5
+329.0
  21
 248.5
  31
@@ -19575,7 +21735,7 @@ AcDbText
   0
 TEXT
   5
-259
+2D3
 330
 17
 100
@@ -19585,51 +21745,51 @@ DESC
 100
 AcDbText
  10
-329.5
+329.0
  20
-244.0
+243.5
  30
 0.0
  40
-1.35
-  1
-  Dashboard: http://192.168.4.1
-  7
-CAD_TXT
- 11
-329.5
- 21
-244.0
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-25A
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-329.5
- 20
-238.5
- 30
-0.0
- 40
-1.35
+1.25
   1
 • STA Hotspot: IP 172.20.10.3/28
   7
 CAD_TXT
  11
-329.5
+329.0
+ 21
+243.5
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+2D4
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+329.0
+ 20
+238.5
+ 30
+0.0
+ 40
+1.25
+  1
+• Laptop Flask: 172.20.10.2:5000
+  7
+CAD_BOLD
+ 11
+329.0
  21
 238.5
  31
@@ -19639,7 +21799,7 @@ AcDbText
   0
 TEXT
   5
-25B
+2D5
 330
 17
 100
@@ -19649,21 +21809,21 @@ DESC
 100
 AcDbText
  10
-329.5
+329.0
  20
-233.0
+233.5
  30
 0.0
  40
-1.35
+1.25
   1
-• Laptop Flask: 172.20.10.2:5000
+  GET /ping | POST /recognize (PCM16 3s)
   7
-CAD_BOLD
+CAD_TXT
  11
-329.5
+329.0
  21
-233.0
+233.5
  31
 0.0
 100
@@ -19671,7 +21831,7 @@ AcDbText
   0
 TEXT
   5
-25C
+2D6
 330
 17
 100
@@ -19681,19 +21841,19 @@ DESC
 100
 AcDbText
  10
-329.5
+329.0
  20
 228.5
  30
 0.0
  40
-1.35
+1.25
   1
-  GET /ping → PONG
+• Google STT (vi-VN) + NLP (0.72) → 8 lệnh
   7
 CAD_TXT
  11
-329.5
+329.0
  21
 228.5
  31
@@ -19703,7 +21863,7 @@ AcDbText
   0
 TEXT
   5
-25D
+2D7
 330
 17
 100
@@ -19713,21 +21873,21 @@ DESC
 100
 AcDbText
  10
-329.5
+329.0
  20
-224.0
+223.5
  30
 0.0
  40
-1.35
+1.25
   1
-  POST /recognize (96KB PCM16 3s)
+• ADC GPIO1: REL≥2850, UP, A_UP, DN, A_DN
   7
 CAD_TXT
  11
-329.5
+329.0
  21
-224.0
+223.5
  31
 0.0
 100
@@ -19735,7 +21895,7 @@ AcDbText
   0
 TEXT
   5
-25E
+2D8
 330
 17
 100
@@ -19745,19 +21905,19 @@ DESC
 100
 AcDbText
  10
-329.5
+329.0
  20
 218.5
  30
 0.0
  40
-1.35
+1.25
   1
-• Google STT (vi-VN) + NLP (0.72)
+• CAL: A_DN 2s → REL → A_UP 2s
   7
 CAD_TXT
  11
-329.5
+329.0
  21
 218.5
  31
@@ -19767,7 +21927,7 @@ AcDbText
   0
 TEXT
   5
-25F
+2D9
 330
 17
 100
@@ -19777,53 +21937,53 @@ DESC
 100
 AcDbText
  10
-329.5
+329.0
  20
-214.0
+213.0
  30
 0.0
  40
-1.35
+1.25
   1
-  → 8 lệnh (UP bị khóa nếu chưa CAL)
-  7
-CAD_TXT
- 11
-329.5
- 21
-214.0
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-260
-330
-17
-100
-AcDbEntity
-  8
-DESC
-100
-AcDbText
- 10
-329.5
- 20
-208.5
- 30
-0.0
- 40
-1.35
-  1
-• Anti-Pinch: Base+20mV, Rev 1s
+• Anti-Pinch: Base+20mV | Rev 1s | Dead 150ms
   7
 CAD_BOLD
  11
-329.5
+329.0
  21
-208.5
+213.0
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+2DA
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+329.0
+ 20
+208.0
+ 30
+0.0
+ 40
+1.25
+  1
+• Chia áp GPIO10: R1=10Ω, R2=20Ω (2/3)
+  7
+CAD_BOLD
+ 11
+329.0
+ 21
+208.0
  31
 0.0
 100
@@ -19831,7 +21991,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-261
+2DB
 330
 17
 100
@@ -19863,7 +22023,7 @@ AcDbPolyline
   0
 LINE
   5
-262
+2DC
 330
 17
 100
@@ -19887,7 +22047,7 @@ AcDbLine
   0
 TEXT
   5
-263
+2DD
 330
 17
 100
@@ -19921,7 +22081,7 @@ AcDbText
   0
 LINE
   5
-264
+2DE
 330
 17
 100
@@ -19945,7 +22105,7 @@ AcDbLine
   0
 TEXT
   5
-265
+2DF
 330
 17
 100
@@ -19955,21 +22115,21 @@ DESC
 100
 AcDbText
  10
-29.0
+29.5
  20
-51.5
+51.8
  30
 0.0
  40
-1.45
+1.38
   1
 -G1 : Bình ắc quy 12V DC (+12V_BAT / 0V)
   7
 CAD_TXT
  11
-29.0
+29.5
  21
-51.5
+51.8
  31
 0.0
 100
@@ -19977,7 +22137,7 @@ AcDbText
   0
 TEXT
   5
-266
+2E0
 330
 17
 100
@@ -19987,21 +22147,53 @@ DESC
 100
 AcDbText
  10
-29.0
+29.5
  20
-47.0
+47.7
  30
 0.0
  40
-1.45
+1.38
+  1
+-F1 : Cầu chì bảo vệ tổng (+12V_BAT trước -S1)
+  7
+CAD_TXT
+ 11
+29.5
+ 21
+47.7
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+2E1
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+29.5
+ 20
+43.6
+ 30
+0.0
+ 40
+1.38
   1
 -S1 : Công tắc chìa khóa (+12V_BAT → +12V_SW)
   7
 CAD_TXT
  11
-29.0
+29.5
  21
-47.0
+43.6
  31
 0.0
 100
@@ -20009,7 +22201,7 @@ AcDbText
   0
 TEXT
   5
-267
+2E2
 330
 17
 100
@@ -20019,21 +22211,21 @@ DESC
 100
 AcDbText
  10
-29.0
+29.5
  20
-42.5
+39.5
  30
 0.0
  40
-1.45
+1.38
   1
 -T1 : Hạ áp Buck LM2596 (12V → ~5V cấp VXL & 5V)
   7
 CAD_TXT
  11
-29.0
+29.5
  21
-42.5
+39.5
  31
 0.0
 100
@@ -20041,7 +22233,7 @@ AcDbText
   0
 TEXT
   5
-268
+2E3
 330
 17
 100
@@ -20051,21 +22243,21 @@ DESC
 100
 AcDbText
  10
-29.0
+29.5
  20
-38.0
+35.4
  30
 0.0
  40
-1.45
+1.38
   1
--B1 : Cảm biến dòng ACS712 (đặt trước cầu H BTS7960)
+-B1 : Cảm biến dòng ACS712 (trước cầu H BTS7960)
   7
 CAD_TXT
  11
-29.0
+29.5
  21
-38.0
+35.4
  31
 0.0
 100
@@ -20073,7 +22265,7 @@ AcDbText
   0
 TEXT
   5
-269
+2E4
 330
 17
 100
@@ -20083,21 +22275,21 @@ DESC
 100
 AcDbText
  10
-29.0
+29.5
  20
-33.5
+31.3
  30
 0.0
  40
-1.45
+1.38
   1
--R1,-R2 : Cầu chia áp ACS712 OUT (5V→≤3.3V) → GPIO10
+-R1,-R2 : Cầu chia áp R1=10Ω, R2=20Ω (2/3) → GPIO10
   7
 CAD_TXT
  11
-29.0
+29.5
  21
-33.5
+31.3
  31
 0.0
 100
@@ -20105,7 +22297,7 @@ AcDbText
   0
 TEXT
   5
-26A
+2E5
 330
 17
 100
@@ -20115,21 +22307,21 @@ DESC
 100
 AcDbText
  10
-29.0
+29.5
  20
-29.0
+27.2
  30
 0.0
  40
-1.45
+1.38
   1
 -A1 : ESP32-S3 N16R8 (Core 1: Control | Core 0: Voice)
   7
 CAD_TXT
  11
-29.0
+29.5
  21
-29.0
+27.2
  31
 0.0
 100
@@ -20137,7 +22329,7 @@ AcDbText
   0
 TEXT
   5
-26B
+2E6
 330
 17
 100
@@ -20147,21 +22339,21 @@ DESC
 100
 AcDbText
  10
-29.0
+29.5
  20
-24.5
+23.1
  30
 0.0
  40
-1.45
+1.38
   1
 -A2 : Driver cầu H BTS7960 (GPIO4,5,6,7 | R_IS/L_IS=NC)
   7
 CAD_TXT
  11
-29.0
+29.5
  21
-24.5
+23.1
  31
 0.0
 100
@@ -20169,7 +22361,7 @@ AcDbText
   0
 TEXT
   5
-26C
+2E7
 330
 17
 100
@@ -20179,21 +22371,21 @@ DESC
 100
 AcDbText
  10
-29.0
+29.5
  20
-20.0
+19.0
  30
 0.0
  40
-1.45
+1.38
   1
 -A3 : Amp I2S MAX98357A (GPIO17,18,21 | SD/GAIN=NC)
   7
 CAD_TXT
  11
-29.0
+29.5
  21
-20.0
+19.0
  31
 0.0
 100
@@ -20201,7 +22393,7 @@ AcDbText
   0
 TEXT
   5
-26D
+2E8
 330
 17
 100
@@ -20211,21 +22403,21 @@ DESC
 100
 AcDbText
  10
-29.0
+29.5
  20
-15.5
+14.9
  30
 0.0
  40
-1.45
+1.38
   1
 -X1,-X2 : Cầu đấu dây nguồn, động lực & ngoại vi
   7
 CAD_TXT
  11
-29.0
+29.5
  21
-15.5
+14.9
  31
 0.0
 100
@@ -20233,7 +22425,7 @@ AcDbText
   0
 TEXT
   5
-26E
+2E9
 330
 17
 100
@@ -20243,21 +22435,21 @@ DESC
 100
 AcDbText
  10
-148.0
+149.0
  20
-51.5
+51.8
  30
 0.0
  40
-1.45
+1.38
   1
 -S2 : Công tắc kính 4 nấc → GPIO1 (3.3V / GND / SIG)
   7
 CAD_TXT
  11
-148.0
+149.0
  21
-51.5
+51.8
  31
 0.0
 100
@@ -20265,7 +22457,7 @@ AcDbText
   0
 TEXT
   5
-26F
+2EA
 330
 17
 100
@@ -20275,21 +22467,21 @@ DESC
 100
 AcDbText
  10
-148.0
+149.0
  20
-47.0
+47.7
  30
 0.0
  40
-1.45
+1.38
   1
 -S3 : Công tắc hành trình ĐỈNH (NC) → GPIO8
   7
 CAD_TXT
  11
-148.0
+149.0
  21
-47.0
+47.7
  31
 0.0
 100
@@ -20297,7 +22489,7 @@ AcDbText
   0
 TEXT
   5
-270
+2EB
 330
 17
 100
@@ -20307,21 +22499,21 @@ DESC
 100
 AcDbText
  10
-148.0
+149.0
  20
-42.5
+43.6
  30
 0.0
  40
-1.45
+1.38
   1
 -S4 : Công tắc hành trình ĐÁY (NC) → GPIO9
   7
 CAD_TXT
  11
-148.0
+149.0
  21
-42.5
+43.6
  31
 0.0
 100
@@ -20329,7 +22521,7 @@ AcDbText
   0
 TEXT
   5
-271
+2EC
 330
 17
 100
@@ -20339,21 +22531,21 @@ DESC
 100
 AcDbText
  10
-148.0
+149.0
  20
-38.0
+39.5
  30
 0.0
  40
-1.45
+1.38
   1
 -S5 : Nút nhấn giọng nói PTT (NO) → GPIO2
   7
 CAD_TXT
  11
-148.0
+149.0
  21
-38.0
+39.5
  31
 0.0
 100
@@ -20361,7 +22553,7 @@ AcDbText
   0
 TEXT
   5
-272
+2ED
 330
 17
 100
@@ -20371,21 +22563,21 @@ DESC
 100
 AcDbText
  10
-148.0
+149.0
  20
-33.5
+35.4
  30
 0.0
  40
-1.45
+1.38
   1
 -B2 : Micro I2S INMP441 (3.3V, L/R→GND, GPIO14,15,16)
   7
 CAD_TXT
  11
-148.0
+149.0
  21
-33.5
+35.4
  31
 0.0
 100
@@ -20393,7 +22585,7 @@ AcDbText
   0
 TEXT
   5
-273
+2EE
 330
 17
 100
@@ -20403,21 +22595,21 @@ DESC
 100
 AcDbText
  10
-148.0
+149.0
  20
-29.0
+31.3
  30
 0.0
  40
-1.45
+1.38
   1
 -M1 : Motor nâng/hạ kính 12V Ford Territory (M+ / M-)
   7
 CAD_TXT
  11
-148.0
+149.0
  21
-29.0
+31.3
  31
 0.0
 100
@@ -20425,7 +22617,7 @@ AcDbText
   0
 TEXT
   5
-274
+2EF
 330
 17
 100
@@ -20435,21 +22627,21 @@ DESC
 100
 AcDbText
  10
-148.0
+149.0
  20
-24.5
+27.2
  30
 0.0
  40
-1.45
+1.38
   1
 -H1 : Loa ngoài 4Ω 3W (SPK+ / SPK- từ MAX98357A)
   7
 CAD_TXT
  11
-148.0
+149.0
  21
-24.5
+27.2
  31
 0.0
 100
@@ -20457,7 +22649,7 @@ AcDbText
   0
 TEXT
   5
-275
+2F0
 330
 17
 100
@@ -20467,21 +22659,21 @@ DESC
 100
 AcDbText
  10
-148.0
+149.0
  20
-20.0
+23.1
  30
 0.0
  40
-1.45
+1.38
   1
 Lưu ý 1 : Ngắt 5V ngoài / kiểm tra cách ly khi cắm USB
   7
 CAD_TXT
  11
-148.0
+149.0
  21
-20.0
+23.1
  31
 0.0
 100
@@ -20489,7 +22681,7 @@ AcDbText
   0
 TEXT
   5
-276
+2F1
 330
 17
 100
@@ -20499,21 +22691,53 @@ DESC
 100
 AcDbText
  10
-148.0
+149.0
  20
-15.5
+19.0
  30
 0.0
  40
-1.45
+1.38
   1
-Lưu ý 2 : Chưa rõ trị số R1/R2, cầu trở -S2, mã ACS712
+Lưu ý 2 : Cần bổ sung trị số -F1 (A), trở -S2, mã ACS712
   7
 CAD_TXT
  11
-148.0
+149.0
  21
-15.5
+19.0
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+2F2
+330
+17
+100
+AcDbEntity
+  8
+DESC
+100
+AcDbText
+ 10
+149.0
+ 20
+14.9
+ 30
+0.0
+ 40
+1.38
+  1
+Lưu ý 3 : Kiểm tra dòng tải VIOUT với R1=10Ω, R2=20Ω
+  7
+CAD_TXT
+ 11
+149.0
+ 21
+14.9
  31
 0.0
 100
@@ -20521,7 +22745,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-277
+2F3
 330
 17
 100
@@ -20553,7 +22777,7 @@ AcDbPolyline
   0
 LINE
   5
-278
+2F4
 330
 17
 100
@@ -20577,7 +22801,7 @@ AcDbLine
   0
 LINE
   5
-279
+2F5
 330
 17
 100
@@ -20601,7 +22825,7 @@ AcDbLine
   0
 LINE
   5
-27A
+2F6
 330
 17
 100
@@ -20625,7 +22849,7 @@ AcDbLine
   0
 LINE
   5
-27B
+2F7
 330
 17
 100
@@ -20649,7 +22873,7 @@ AcDbLine
   0
 LINE
   5
-27C
+2F8
 330
 17
 100
@@ -20673,7 +22897,7 @@ AcDbLine
   0
 LINE
   5
-27D
+2F9
 330
 17
 100
@@ -20697,7 +22921,7 @@ AcDbLine
   0
 LINE
   5
-27E
+2FA
 330
 17
 100
@@ -20721,7 +22945,7 @@ AcDbLine
   0
 TEXT
   5
-27F
+2FB
 330
 17
 100
@@ -20755,7 +22979,7 @@ AcDbText
   0
 TEXT
   5
-280
+2FC
 330
 17
 100
@@ -20773,7 +22997,7 @@ AcDbText
  40
 1.3
   1
-Firmware ref: main @ eb58bb4 • Tiêu chuẩn ký hiệu: IEC 60617 / TCVN
+Firmware ref: main @ eb58bb4 • Chuẩn IEC 60617 / TCVN • REV 2.0
   7
 CAD_TXT
  72
@@ -20789,7 +23013,7 @@ AcDbText
   0
 TEXT
   5
-281
+2FD
 330
 17
 100
@@ -20823,7 +23047,7 @@ AcDbText
   0
 TEXT
   5
-282
+2FE
 330
 17
 100
@@ -20857,7 +23081,7 @@ AcDbText
   0
 TEXT
   5
-283
+2FF
 330
 17
 100
@@ -20891,7 +23115,7 @@ AcDbText
   0
 TEXT
   5
-284
+300
 330
 17
 100
@@ -20925,7 +23149,7 @@ AcDbText
   0
 TEXT
   5
-285
+301
 330
 17
 100
@@ -20959,7 +23183,7 @@ AcDbText
   0
 TEXT
   5
-286
+302
 330
 17
 100
@@ -20977,7 +23201,7 @@ AcDbText
  40
 1.35
   1
-28/11/2026
+29/11/2026
   7
 CAD_TXT
  72
@@ -20993,7 +23217,7 @@ AcDbText
   0
 TEXT
   5
-287
+303
 330
 17
 100
@@ -21027,7 +23251,7 @@ AcDbText
   0
 TEXT
   5
-288
+304
 330
 17
 100
@@ -21061,7 +23285,7 @@ AcDbText
   0
 TEXT
   5
-289
+305
 330
 17
 100
@@ -21095,7 +23319,7 @@ AcDbText
   0
 TEXT
   5
-28A
+306
 330
 17
 100
@@ -21129,7 +23353,7 @@ AcDbText
   0
 TEXT
   5
-28B
+307
 330
 17
 100
@@ -21163,7 +23387,7 @@ AcDbText
   0
 TEXT
   5
-28C
+308
 330
 17
 100
@@ -21197,7 +23421,7 @@ AcDbText
   0
 TEXT
   5
-28D
+309
 330
 17
 100
@@ -21231,7 +23455,7 @@ AcDbText
   0
 TEXT
   5
-28E
+30A
 330
 17
 100
@@ -21265,7 +23489,7 @@ AcDbText
   0
 TEXT
   5
-28F
+30B
 330
 17
 100
@@ -21299,7 +23523,7 @@ AcDbText
   0
 TEXT
   5
-290
+30C
 330
 17
 100
@@ -21333,7 +23557,7 @@ AcDbText
   0
 TEXT
   5
-291
+30D
 330
 17
 100
@@ -21367,7 +23591,7 @@ AcDbText
   0
 TEXT
   5
-292
+30E
 330
 17
 100
@@ -21401,7 +23625,7 @@ AcDbText
   0
 TEXT
   5
-293
+30F
 330
 17
 100
@@ -21435,7 +23659,7 @@ AcDbText
   0
 TEXT
   5
-294
+310
 330
 17
 100
@@ -22557,7 +24781,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-298
+314
   0
 DICTIONARYVAR
   5
@@ -22569,7 +24793,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-11-28T04:17:56.964299+00:00
+1.4.5 @ 2026-11-29T10:32:12.736558+00:00
   0
 VISUALSTYLE
   5
@@ -23273,7 +25497,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-298
+314
 330
 2D
 100
@@ -23281,7 +25505,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-11-28T04:17:56.985319+00:00
+1.4.5 @ 2026-11-29T10:32:12.757862+00:00
   0
 ENDSEC
   0

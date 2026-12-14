@@ -15,7 +15,7 @@ Hệ thống dùng nguồn chính **12V DC từ bình ắc quy** (2 dây: `+12V`
    ├── (-) GND ──────────────────────────────────────────────────────────► MASS CHUNG TOÀN HỆ THỐNG (Common GND)
    │                                                                        (LM2596, ESP32-S3, BTS7960, ACS712,
    │                                                                         INMP441, MAX98357A, Limits, PTT)
-   └── (+) +12V ──► [ Công tắc chìa khóa (Key Switch) ]
+   └── (+) +12V ──► [ Cầu chì (-F1) ] ──► [ Công tắc chìa khóa (-S1) ]
                        │
                        ├──► [NHÁNH 1: NGUỒN LOGIC / VI XỬ LÝ]
                        │       └──► [ Module Buck LM2596 ] (12V ──► ~5V DC)
@@ -31,12 +31,12 @@ Hệ thống dùng nguồn chính **12V DC từ bình ắc quy** (2 dây: `+12V`
 ```
 
 ### Ý nghĩa thiết kế của mạch nguồn này
-1. **Cách ly công tắc chìa khóa:** Khi tắt khóa điện, cả mạch động lực (`BTS7960`) lẫn mạch điều khiển (`LM2596` → `ESP32-S3`) đều được ngắt nguồn an toàn, tránh tiêu hao bình ắc quy.
+1. **Bảo vệ cầu chì & cách ly công tắc chìa khóa:** Cầu chì bảo vệ đặt nối tiếp ngay phía trước công tắc chìa khóa để bảo vệ quá dòng/ngắn mạch cho toàn bộ đường `+12V`. Khi tắt khóa điện, cả mạch động lực (`BTS7960`) lẫn mạch điều khiển (`LM2596` → `ESP32-S3`) đều được ngắt nguồn an toàn, tránh tiêu hao bình ắc quy.
 2. **Tách riêng nhánh động lực 12V và nhánh điều khiển qua LM2596:** Motor kính kéo dòng lớn và sụt áp tức thời khi khởi động/kẹt kính; việc cấp nguồn logic qua buck `LM2596` giúp ổn định điện áp cho ESP32-S3, cảm biến và mạch âm thanh.
 3. **Vị trí mắc nối tiếp ACS712 trước BTS7960 (`+12V sau khóa -> ACS712 -> BTS7960`):**
    - `ACS712` nằm trên **đường cấp nguồn DC phía trước cầu H `BTS7960`** (không mắc trực tiếp lên 2 dây đảo chiều của motor).
    - Nhờ vậy, dòng điện qua `IP+/IP-` luôn chạy một chiều từ nguồn vào `BTS7960` bất kể motor quay `UP` hay `DOWN`.
-   - Theo cấu hình đấu thực tế đã đảo chiều `IP+/IP-`, khi motor nâng kính chịu tải nặng hơn, điện áp ngõ `OUT` của `ACS712` **tăng lên** (đưa qua cầu chia áp về `GPIO10`).
+   - Theo cấu hình đấu thực tế đã đảo chiều `IP+/IP-`, khi motor nâng kính chịu tải nặng hơn, điện áp ngõ `OUT` của `ACS712` **tăng lên** (đưa qua cầu chia áp `R1 = 10Ω / R2 = 20Ω` về `GPIO10`).
 
 > ⚠️ **Lưu ý bảo vệ nguồn 3.3V & khi nạp code USB:**
 > - **INMP441** là micro chạy **3.3V** (lấy từ chân `3V3` của ESP32-S3 hoặc nguồn 3.3V, không cấp 5V trực tiếp từ LM2596).
@@ -51,7 +51,7 @@ Hệ thống dùng nguồn chính **12V DC từ bình ắc quy** (2 dây: `+12V`
 | 1 | **ESP32-S3 N16R8** | MCU trung tâm (16 MB Flash, 8 MB PSRAM); Core 1 chạy điều khiển motor/switch/anti-pinch/CAL/web, Core 0 chạy thu âm I2S & gửi HTTP sang Laptop | 5V từ `LM2596` (hoặc USB khi nạp) | Trung tâm điều phối toàn bộ hệ thống |
 | 2 | **LM2596 (Buck DC-DC)** | Hạ áp từ `+12V` sau khóa xuống nguồn logic (~5V) nuôi khối vi xử lý & các module phụ trợ | Vào: `+12V` sau khóa; Ra: ~5V | Không giao tiếp tín hiệu |
 | 3 | **BTS7960 (H-Bridge 43A)** | Mạch cầu H công suất cao đóng cắt & điều xung PWM (duty `180/255` ~70%) đổi chiều motor kính | Động lực `12V` (qua ACS712); Logic `5V` (`LM2596`) | 4 chân Digital/PWM (`GPIO4, 5, 6, 7`) |
-| 4 | **ACS712 (Hall Current Sensor)** | Đo cường độ dòng điện chạy vào `BTS7960` để học baseline (`CAL`) và phát hiện kẹt kính (`Anti-Pinch`) | Logic `5V` (`LM2596`); Dòng đo `12V` nối tiếp `IP+/IP-` | 1 chân Analog `OUT` qua cầu chia áp → `GPIO10` |
+| 4 | **ACS712 (Hall Current Sensor)** | Đo cường độ dòng điện chạy vào `BTS7960` để học baseline (`CAL`) và phát hiện kẹt kính (`Anti-Pinch`) | Logic `5V` (`LM2596`); Dòng đo `12V` nối tiếp `IP+/IP-` | 1 chân Analog `OUT` qua cầu chia áp `R1=10Ω / R2=20Ω` → `GPIO10` |
 | 5 | **Công tắc kính 4 nấc (zin/analog)** | Đọc 5 trạng thái (`RELEASED`, `UP`, `AUTO UP`, `DOWN`, `AUTO DOWN`) qua thang chia điện áp | Mạch chia áp tham chiếu | 1 chân Analog ADC → `GPIO1` |
 | 6 | **Công tắc hành trình TOP & BOTTOM** | Phát hiện kính chạm giới hạn đỉnh/đáy (ưu tiên ngắt motor tuyệt đối) | Pull-up nội `3.3V` trên ESP32-S3 | 2 chân Digital `INPUT_PULLUP` (`GPIO8, 9`) |
 | 7 | **INMP441 (I²S MEMS Mic)** | Micro số thu giọng nói tiếng Việt (`16 kHz`, 3 giây/lượt) | `3.3V` (từ ESP32-S3) | 3 chân I²S (`GPIO14, 15, 16`) |
@@ -100,9 +100,10 @@ Hệ thống dùng nguồn chính **12V DC từ bình ắc quy** (2 dây: `+12V`
 
 ---
 
-## 5. Các thông số phần cứng phụ trợ cần bổ sung sau (nếu làm schematic chi tiết)
+## 5. Các thông số phần cứng phụ trợ cần bổ sung / xác nhận thêm
 
-- Giá trị cụ thể các điện trở cầu chia áp tại `ACS712 OUT -> GPIO10` và cụm điện trở công tắc 4 nấc `-> GPIO1`.
+- **Cầu chia áp `ACS712 OUT -> GPIO10`:** Theo thông số xác nhận là `R1 = 10Ω` (nối tiếp từ `VIOUT`) và `R2 = 20Ω` (kéo `GND`), cho tỉ lệ chia áp `2/3` (`5.0V → 3.33V`). *(Lưu ý kỹ thuật: nên đo kiểm tra dòng tải ngõ ra `ACS712` hoặc xác nhận xem trở thực tế là `10 Ω / 20 Ω` hay `10 kΩ / 20 kΩ`).*
+- Giá trị cụ thể cụm điện trở bên trong công tắc kính 4 nấc `-> GPIO1`.
 - Mã cảm biến `ACS712` thực tế đang lắp (`5A` / `20A` / `30A`) và điện áp đầu ra đo chính xác của `LM2596` (`5.0V`).
-- Thông số cầu chì bảo vệ / công tắc ngắt khẩn cấp (`E-stop`) trên đường `+12V` (nếu có bổ sung).
-- Cách nối chân `GAIN` và `SD` trên board `MAX98357A`, cũng như diode/cách ly nguồn 5V giữa `LM2596` và USB khi nạp code.
+- Trị số dòng danh định (Ampe) của **cầu chì bảo vệ (`-F1`)** đặt tại công tắc chìa khóa trên đường `+12V`.
+- Cách nối chân `GAIN` và `SD` trên board `MAX98357A` (hiện mặc định thả nổi), cũng như diode/cách ly nguồn 5V giữa `LM2596` và USB khi nạp code.
