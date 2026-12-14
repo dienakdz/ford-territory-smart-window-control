@@ -95,8 +95,8 @@ const size_t LOG_LINE_LEN = 148;
 
 // --- WI-FI STATION CHO IPHONE HOTSPOT (GIAI PHAP 1 - IP TINH) ---
 // Thay doi SSID va PASSWORD ben duoi neu ban doi ten Hotspot iPhone
-const char * const STA_SSID = "Diệnn";
-const char * const STA_PASSWORD = "39393939";
+const char * const STA_SSID = "Minhtoan";
+const char * const STA_PASSWORD = "18092004";
 
 // IP tinh co dinh cho ESP32 trong mang iPhone Hotspot (Mo Dashboard: http://172.20.10.3)
 // LUU Y: iPhone Hotspot su dung Subnet Mask /28 (255.255.255.240), dai IP hop le chi tu 172.20.10.1 den 172.20.10.14
@@ -106,7 +106,7 @@ const IPAddress STA_SUBNET(255, 255, 255, 240);
 const IPAddress STA_DNS(172, 20, 10, 1);
 
 // Dia chi Flask Voice Server chay tren Laptop (cung mang iPhone Hotspot)
-const char * const FLASK_SERVER_BASE = "http://172.20.10.2:5000";
+const char * const FLASK_SERVER_BASE = "http://172.20.10.4:5000";
 
 // --- DIEU KHIEN TOC DO MOTOR (PWM BTS7960) ---
 // 255: 100% dien ap (chay cuc nhanh ~2.64s, qua nhanh doi voi kinh oto)
